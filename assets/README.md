@@ -2,19 +2,26 @@
 
 > Where Code Sparkles ✦
 
-Visual direction: cozy space girl, kawaii anime, playful pastel technology.
+Cozy space girl · Kawaii anime · Playful pastel technology
 
-## Asset inventory
+## Individual sticker collections
 
-The following paths describe the prepared local asset pack. PNG uploads are pending; this manifest does not imply that the images are already committed.
+- [Daijin expressions](mascot/individual/) — mascot reactions for the playground, execution feedback and easter eggs.
+- [Cosmic stickers](stickers/individual/) — programming and space-themed decorations for the UI, documentation and presentations.
+
+The initial pack includes 26 individual PNG illustrations. Keep their original proportions and sticker outlines. Review transparency and readability at the intended display size.
+
+## Original artwork catalog
+
+The following paths are reserved for the original artwork; files may be added separately from the individual stickers.
 
 | Path (relative to assets/) | Purpose |
 | --- | --- |
 | `brand/astra-logo.png` | Primary logo |
 | `characters/astra-girl.png` | Anime hero illustration |
 | `mascot/daijin.png` | Daijin, Chief Sparkle Officer |
-| `stickers/daijin-expressions.png` | Mascot expression sheet |
-| `stickers/astra-cosmic-stickers.png` | Cosmic and programming sticker sheet |
+| `stickers/daijin-expressions.png` | Original mascot expression sheet |
+| `stickers/astra-cosmic-stickers.png` | Original cosmic sticker sheet |
 | `references/cozy-space-girl.png` | Visual direction reference |
 
 ## Stardust UI
@@ -30,4 +37,10 @@ The following paths describe the prepared local asset pack. PNG uploads are pend
 
 Typography: Poppins for headings, Nunito for UI, Fira Code for source code.
 
-Preserve original artwork. Sticker sheets should be individually extracted and transparency checked before production use. Use descriptive English filenames and accessible alt text. Decorative artwork must not obscure source code or diagnostics.
+## Usage guidelines
+
+- Preserve original artwork and use descriptive English filenames.
+- Provide accessible alt text for meaningful illustrations; use empty alt text for purely decorative images.
+- Keep decorations away from source code and diagnostics.
+- Pair mascot reactions with real execution states and clear technical messages.
+- Use the original sheets as design sources and individual PNGs as application assets.
