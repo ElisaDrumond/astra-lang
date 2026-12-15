@@ -166,13 +166,35 @@ Environment: Node.js 22.23.2, npm 10.9.8. Added exact @vitest/coverage-v8 3.2.7 
 
 Corrections before final verification: removed an incorrect PRId64 expectation for C programs without print; moved cleanup path validation before finally to satisfy lint; actual Python depth tests exposed redundant-parenthesis and indentation failures. Emission now uses wrapping calls for grouping and static body helpers sharing main's slots, preserving all 128 approved levels. Focused depth runs intentionally filtered unrelated cases; the final complete native run had no skips. TD-009 records the new transitive glob warning; audit/dependency debt was not silently changed. WAT/WASM, CLI distribution, playground integration, browser evidence and security audit remain outside this stage.
 
-## Stage 08 implementation — December 15, 2026
+## Stage 08 evidence — December 15, 2026
 
-Added 53 standard test cases (20 WAT generation, 4 assembly, 29 WASM runtime), with the 16 shared target fixtures exercised using original and optimized ASTs. Tests assert real binary magic/version, imports/exports, output equivalence, canonical output, fresh execution, invalid WAT/binary, missing run export, linking/traps and output-cap boundaries. No silent infinite loop is executed on the main test thread. Browser worker termination and browser T15 evidence remain pending.
+Added 55 standard test cases (21 WAT generation, 4 assembly, 30 WASM runtime), preserving all 399 distinct Stage 07 tests. The final Windows runs reported 419 standard and 35 native tests passed (454 distinct tests total, zero final failures or skips). Coverage reruns the standard suite and is not counted twice.
 
-The remote development environment cannot access the npm registry directly. WABT 1.0.39 was pinned and its lock entry was constructed from matching published lockfile metadata; GitHub Actions npm ci successfully verified installation. The first two branch CI attempts found formatting differences; the third increment corrected them. At commit 2bf8cb0, CI confirmed installation, lint, formatting, typecheck and the 35-test native suite; the full standard suite/coverage/build results were pending at the time of this record. No local test execution is claimed. Record final metrics after verification.
+The 16 shared fixtures verify actual WebAssembly execution of original and optimized ASTs against both interpreters; native C11 and Python verification passed for the same fixtures. The canonical output is [12, 10, 8, 6, 4, 2, 0]. T14 tests cover real binary magic/version, imports/exports, i32 operations, signed comparisons, identifier mangling, depth 128, fresh instances, output caps and assembly/execution diagnostics.
 
-Stage 08 debugging: the local canonical WASM tests passed (2 cases); the 128-loop fixture stalled in assembly on Windows and the full CI test job timed out. Compact WAT emission changed the observed failure to W001 ("null function or function signature mismatch") rather than a stall. The next implementation outlines deep control bodies into private functions with shared storage, retaining all 128 loops and adding a nested assignment/condition regression. This is a proposed backend compatibility fix; full verification remains pending.
+Debugging history: the initial CI attempts failed formatting; subsequent test runs stalled on the maximum-loop-depth fixture during assembly. The canonical focused tests passed. Compact indentation reduced the generated WAT to 43766 characters for the deep fixture, but assembly still returned W001 ("null function or function signature mismatch"). Outlining deep control bodies into private functions with shared private i32 global slots (reset at run entry) resolved the observed failure without reducing the 128-level source limit. The focused original/optimized maximum-loop-depth test then passed in 145 ms locally. The full suite also passed, including a regression for shared assignments and condition reevaluation across outlined bodies. These observations establish the effectiveness of the backend change, not the precise internal cause of the WABT failure.
+
+Local verification reported by the developer on Windows:
+
+| Command | Actual result |
+|---|---|
+| npm run test | 11 files, 419 passed; 7.35 s |
+| npm run test:coverage | 11 files, 419 passed; 10.03 s; all thresholds met |
+| npm run test:native | 1 file, 35 passed; 40.81 s; GCC 15.2.0 and Python 3.14.2 |
+| npm run build | Command started; completion not shown in the supplied local log |
+
+| Metric | Stage 07 | Stage 08 local | Enforced threshold |
+|---|---|---|---|
+| Statements | 98.89% | 99.08% | 90% |
+| Branches | 98.10% | 97.86% | 85% |
+| Functions | 100% | 100% | 90% |
+| Lines | 98.89% | 99.08% | 90% |
+
+WASM module coverage: statements 100%, branches 96.49%, functions 100%, lines 100%. The WAT generator achieved 100% in all four metrics. No threshold was lowered.
+
+Remote verification: [Astra quality #24](https://github.com/ElisaDrumond/astra-lang/actions/runs/49640560286) completed successfully for commit 76630b03ae743f0cbf991aed5a40d10f579ee98a, covering npm ci, lint, formatting, typecheck, standard tests, coverage, native verification and the web production build. WABT 1.0.39 is pinned; its installation was verified by CI. The remote development session did not independently run the Windows commands.
+
+T14 is verified in the Node host. Browser worker termination, cancellation, stale-result handling, actual browser execution evidence (T15), CLI distribution (T16), and dependency security audit remain pending. No silent infinite loop is executed on the main test thread.
 
 | ID | Test | Expected |
 |---|---|---|

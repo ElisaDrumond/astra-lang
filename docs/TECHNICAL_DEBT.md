@@ -26,6 +26,8 @@ Stage 07 review (December 15, 2026): TD-001–TD-008 remain open; TD-009 records
 
 Stage 08 implementation review (December 15, 2026): TD-001–TD-009 remain open; no unrelated debt resolved. Browser worker isolation and its timeout evidence remain an explicit integration requirement, not a completed runtime safeguard.
 
+Stage 08 final review (December 15, 2026): the deep-control assembly blocker was corrected and verified by 454 passing local tests and CI #24. TD-001–TD-009 remain open; no unrelated debt was marked resolved. Browser isolation and actual browser evidence remain required integration work.
+
 ## Maintenance
 
 Append findings with stable TD identifiers, origin, evidence, priority, status and proposed resolution. Use Open, In progress, Resolved or Deferred. For resolved items, record the implementing commit and actual verification; for deferred items, document the reason and residual risk. Do not duplicate existing entries.

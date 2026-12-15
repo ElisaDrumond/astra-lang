@@ -1,6 +1,6 @@
 # Astra Architecture
 
-v0.1 implementation baseline. Stages 02–07 implement the frontend, semantic validator, i32 interpreter with bounded trace, constant folding and C/Python generation; WAT/WASM and integrations remain planned.
+v0.1 implementation baseline. Stages 02–08 implement the frontend, semantic validator, i32 interpreter with bounded trace, constant folding, C/Python generation, direct WAT lowering, WABT assembly and WebAssembly execution. Node-host verification passed; CLI and browser integration remain pending.
 
 ```mermaid
 flowchart TD
@@ -32,7 +32,7 @@ flowchart TD
 | src/core/transpilers/c | Standalone C generation |
 | src/core/transpilers/python | Standalone Python generation |
 | src/core/transpilers/target-names.ts | Revalidation boundary and shared deterministic name mapping |
-| src/core/wasm | WAT generation and separate WABT adapter |
+| src/core/wasm | WAT generation, WABT assembly and bounded-output WASM host adapter |
 | src/core/toolchain.ts | Orchestrate pipeline; no UI or filesystem |
 | src/cli | Node input/output and exit codes |
 | src/playground | React UI, workers, state and styles |

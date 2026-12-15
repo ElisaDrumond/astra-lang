@@ -14,7 +14,7 @@ Stage 01 (December 15, 2026): the canonical source for R03 exists in `examples/m
 | R06 | C/C++ in Part 3 | C11 generator and native T13 verified | 32 strict compilations/runs; tests/native/equivalence.test.ts |
 | R07 | Python/C# in deliverables/rubric | Python 3 generator and native T13 verified | 32 fixture executions; tests/native/equivalence.test.ts |
 | R08 | Optimization before/after, preserved meaning | T12 folding and full execution/trace equivalence verified | tests/optimizer.test.ts; visual/report evidence planned |
-| R09 | WAT/WASM locals, initialization, multiplication, loop, subtraction | T14 implementation; verification pending | tests/wat.test.ts, tests/wasm-assembly.test.ts, tests/wasm-runtime.test.ts |
+| R09 | WAT/WASM locals, initialization, multiplication, loop, subtraction | T14 verified in Node host | tests/wat.test.ts, tests/wasm-assembly.test.ts, tests/wasm-runtime.test.ts |
 | R10 | Browser WASM execution | T15 | Actual browser screenshot |
 | R11 | Automated flow and distribution | T16 | Commands/build log |
 | R12 | Five technical reflection questions | Report | Written answers |
@@ -34,7 +34,7 @@ Stage 06 (December 15, 2026): R08 constant folding and interpreter equivalence a
 
 Stage 07 (December 15, 2026): R06/R07 have standalone generation and actual native equivalence evidence for 16 original/optimized fixtures, including canonical stdout 12,10,8,6,4,2,0 and depth 128. All 399 distinct tests passed (77 new, zero final failures/skips). Core coverage is statements/lines 98.89%, branches 98.10%, functions 100%, meeting unchanged 90/85/90/90 thresholds. R08 equivalence now also includes native target output. R11's final CLI/distribution build and all WAT/WASM/browser/report deliverables remain pending. See [Stage 07 evidence](TESTING.md#stage-07-evidence--december-15-2026).
 
-Stage 08 implementation (December 15, 2026): R09 has direct WAT lowering, WABT binary assembly and a real WebAssembly host adapter. T14 tests cover shared original/optimized fixtures, binary contracts, canonical output and diagnostics. Full CI/local verification is pending; R10 browser execution and R11 CLI distribution are not claimed complete.
+Stage 08 (December 15, 2026): R09 is verified through direct WAT lowering, WABT binary assembly and actual WebAssembly execution in Node. T14 covers original/optimized fixtures, depth 128, binary contracts, canonical output and diagnostics. All 454 distinct local tests passed (419 standard and 35 native); core coverage is statements/lines 99.08%, branches 97.86% and functions 100%. [CI #24](https://github.com/ElisaDrumond/astra-lang/actions/runs/49640560286) passed. R08 output equivalence now includes WASM. R10 browser execution and R11 CLI distribution remain pending. See [Stage 08 evidence](TESTING.md#stage-08-evidence--december-15-2026).
 
 ## Reflection and rubric
 Explain hardest stage and why; compare advantages/disadvantages of interpreting, transpiling and compiling to WASM; relate AST-based transformation to Babel; explain build automation versus bundling; propose improvements. Connect OOP/module design and imperative paradigm to course concepts. Explain direct WAT lowering rather than imply C was compiled to WASM. Cover both inconsistent target-language requirements. Capture source, trace, before/after optimization, generated C/Python/WAT, actual browser WASM and build execution. PDF is primary submission; repository link is supplementary. Use Brazilian Portuguese academic format, code in monospaced blocks and only real screenshots.

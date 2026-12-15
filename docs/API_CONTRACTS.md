@@ -1,6 +1,6 @@
 # Internal API contracts
 
-Normative v0.1 design. Stages 02–07 implement shared contracts, the frontend, semantic validation, interpreted execution/trace, constant folding and C/Python generation; WAT/WASM adapters are implemented in Stage 08; integration and verification remain pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
+Normative v0.1 design. Stages 02–07 implement shared contracts, the frontend, semantic validation, interpreted execution/trace, constant folding and C/Python generation; WAT/WASM adapters are implemented and verified in the Node host in Stage 08; CLI and browser integration remain pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
 
 Implemented entry point: `tokenize` from `src/core/lexer/tokenize.ts`, returning `Result<readonly Token[]>`. Token types live in `src/core/lexer/token.ts`; shared contracts live in `src/core/source-span.ts`, `src/core/diagnostic.ts` and `src/core/result.ts`. Fields and arrays are readonly in the TypeScript API; only INTEGER tokens carry a numeric value.
 
