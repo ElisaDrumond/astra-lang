@@ -102,15 +102,15 @@ export function generateWat(program: Program): string {
   emit(0, '(module');
   emit(1, '(import "env" "print" (func $print (param i32)))');
   if (shared) {
-    for (const name of names.values()) emit(1, `(global ${name} (mut i32) (i32.const 0))`);
+    for (const name of names.values()) emit(1, `(global $${name} (mut i32) (i32.const 0))`);
   }
   emit(1, '(func (export "run")');
   for (const name of names.values()) {
     if (shared) {
       emit(2, 'i32.const 0');
-      emit(2, `global.set ${name}`);
+      emit(2, `global.set $${name}`);
     } else {
-      emit(2, `(local ${name} i32)`);
+      emit(2, `(local $${name} i32)`);
     }
   }
   statements(program.statements, 2);
