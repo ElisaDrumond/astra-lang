@@ -6,7 +6,7 @@
 
 Stage 07 initial baseline, before target generation: all 322 existing tests passed; statements/lines 98.67%, branches 98.09%, functions 100%. The requested targets were met without lowering thresholds or adding artificial coverage tests.
 
-T01–T10 and T12 constant folding are verified through Stage 06. T11 source-size, parser-nesting and interpreter budgets are verified; browser responsiveness/termination and T13–T17 remain planned. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
+T01–T10, T12 constant folding and T13 C/Python generation/native equivalence are verified through Stage 07. T11 source-size, parser-nesting and interpreter budgets are verified; browser responsiveness/termination and T14–T17 remain planned. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
 
 ## Stage 01 evidence — December 15, 2026
 
@@ -118,6 +118,53 @@ Environment/dependencies are unchanged. Branch feature/astra-optimizer was creat
 | `git diff --check` | 0 | No whitespace errors |
 
 All npm quality commands ran outside the restricted filesystem sandbox, as supported by previous verification. No failures required correction. Earlier-stage remote CI success was reported by the user; Stage 06 remote CI was not run. Security audit, generated targets, browser/WASM execution and playground visualization remain unverified/unimplemented in this scope. The debt register was reviewed; no new non-blocking finding was identified.
+
+## Stage 07 evidence — December 15, 2026
+
+Added 42 platform-independent generator tests and 35 dedicated native tests: 399 distinct tests in total (364 standard + 35 native), 77 new, preserving all 322 earlier tests. Final runs: 399 passed, 0 failed, 0 skipped. Coverage re-runs the same 364 standard tests; it is not an additional distinct test count. The two suites are isolated by vite.config.ts and vitest.native.config.ts.
+
+The shared 16 fixtures cover both original/optimized ASTs, all arithmetic/comparison operators, overflow/underflow, precise multiplication, minimum negation, nested/empty controls, body-only storage, unused targets, target keywords/helpers/prototype names, reassignment and the canonical source. Four fixtures exercise maximum binary, unary, if and while depth 128. Generator tests verify complete final-newline source, deterministic names/output, frozen AST preservation and typed validation failures. Native harness tests verify cleanup on failure, actual timeout termination and captured-output bounds.
+
+Local native tools: GCC 15.2.0 (MinGW-W64 x86_64-ucrt-posix-seh r7) and Python 3.14.2, discovered via py and resolved to its interpreter executable. cc/clang were absent; Windows python/python3 aliases were unusable, so the verified gcc/py paths were used. With `ASTRA_NATIVE_REQUIRED=1`, all 35 native tests passed. Each of 16 fixtures compiled and ran both C variants with `-std=c11 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion`: 32 successful compilations and binary runs, plus 32 successful Python fixture runs. Ordered native stdout matched both interpreters; final-variable state was compared between interpreters. Canonical stdout was exactly:
+
+```text
+12
+10
+8
+6
+4
+2
+0
+```
+
+The final newline is asserted. Temporary native files are cleaned, not committed or distributed. No native compiler is needed for the standard tests, coverage or web build. Missing local tools cause explicit skips/reasons; the Ubuntu CI native job requires both tools and forbids skipping them.
+
+Coverage (13 executable core modules, six documented type-only exclusions above):
+
+| Metric | Initial Stage 07 baseline | Final | Enforced threshold |
+|---|---|---|---|
+| Statements | 98.67% | 98.89% (897/907) | 90% |
+| Branches | 98.09% | 98.10% (310/316) | 85% |
+| Functions | 100% | 100% (67/67) | 90% |
+| Lines | 98.67% | 98.89% (897/907) | 90% |
+
+No threshold was lowered and no executable code was excluded or suppressed. HTML, LCOV, text and JSON-summary reports were generated; coverage/ is ignored by Git, ESLint and Prettier. CI verification, artifact upload and actual-metric job summaries are configured, but Stage 07 remote CI has not run.
+
+Environment: Node.js 22.23.2, npm 10.9.8. Added exact @vitest/coverage-v8 3.2.7 matching Vitest 3.2.7; lockfile comparison found no changed existing package versions and 49 added dependency entries. Initial installation and clean `npm ci --no-audit --no-fund` both succeeded. Final checks ran outside the restricted filesystem sandbox:
+
+| Command | Exit code | Actual result |
+|---|---|---|
+| `npm.cmd ci --no-audit --no-fund` | 0 | Clean installation, 277 packages |
+| `npm.cmd run lint` | 0 | No errors or warnings |
+| `npm.cmd run format:check` | 0 | All matched files conform |
+| `npm.cmd run typecheck` | 0 | Strict checks pass, including native config/tests |
+| `npm.cmd run test` | 0 | 8 files, 364 passed; 0 failed/skipped |
+| `npm.cmd run test:coverage` | 0 | 364 passed; all requested coverage thresholds met |
+| `npm.cmd run build` | 0 | Typecheck and web-only build; 29 modules, dist/web |
+| `npm.cmd run test:native` with required tools | 0 | 1 file, 35 passed; 0 failed/skipped |
+| `git diff --check` | 0 | No whitespace errors |
+
+Corrections before final verification: removed an incorrect PRId64 expectation for C programs without print; moved cleanup path validation before finally to satisfy lint; actual Python depth tests exposed redundant-parenthesis and indentation failures. Emission now uses wrapping calls for grouping and static body helpers sharing main's slots, preserving all 128 approved levels. Focused depth runs intentionally filtered unrelated cases; the final complete native run had no skips. TD-009 records the new transitive glob warning; audit/dependency debt was not silently changed. WAT/WASM, CLI distribution, playground integration, browser evidence and security audit remain outside this stage.
 
 | ID | Test | Expected |
 |---|---|---|

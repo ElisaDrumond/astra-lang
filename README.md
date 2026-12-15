@@ -9,7 +9,7 @@
 ## About
 Astra demonstrates lexical analysis, recursive descent parsing, AST interpretation, constant folding, source-to-source translation and WebAssembly. Individual Programming Languages capstone at Jala University by Elisa Samara de Jesus Viana Drumond.
 
-**Status:** Stage 06 frontend, semantic validator, i32 interpreter with bounded trace and constant folding implemented and tested. Compiler artifacts and the final playground remain planned.
+**Status:** Stage 07 frontend, interpreter/trace, constant folding and standalone C/Python generation implemented and tested, with core coverage gates. WAT/WASM, CLI distribution and the final playground remain planned.
 
 ## A little Astra program
 ```astra

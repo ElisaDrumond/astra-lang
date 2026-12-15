@@ -14,12 +14,15 @@ This register tracks non-blocking findings from development and audits. Fix bloc
 | TD-006 | Documentation | Stage evidence contains historical statements about remote CI not yet running; Foundation and Lexer CI success was confirmed after push. | Medium | Open | Add actual remote run links/results without misrepresenting earlier local evidence. |
 | TD-007 | Semantic validation | Parenthesized Variable spans are widened by the existing parser contract; S001 highlights the complete group in `print ((missing));` (offsets 6–17), not only the identifier. Verified in tests/semantic.test.ts. | Low | Open | At final integration, assess whether diagnostics need a separate identifier span while preserving grouped AST spans. Current highlighting remains accurate to the Variable node and does not affect validation. |
 | TD-008 | Interpreter | The fixed 1000000 snapshot-unit safeguard bounds retained records/entries, not exact heap bytes. Boundary tests pass; JavaScript object overhead varies by engine. | Low | Open | Profile actual worker heap/resource use during integration and assess whether this structural budget needs calibration. Keep existing accounting explicit and regression-tested. |
+| TD-009 | Coverage infrastructure | Installing the required @vitest/coverage-v8 3.2.7 emitted an npm deprecation/security warning for transitive glob 10.5.0. No audit finding was established in this stage. | Medium | Open | Assess the actual dependency advisory during TD-001 audit and a compatible provider/Vitest upgrade path; preserve the required exact provider match and reproducible lockfile. |
 
 Stage 04 review (December 15, 2026): TD-001–TD-006 remain open; no unrelated debt was remediated or marked verified. TD-007 is non-blocking and deferred for assessment during final integration.
 
 Stage 05 review (December 15, 2026): TD-001–TD-007 remain open. Runtime Execution/trace/snapshots are now frozen and tested; TD-004 still applies to existing token/AST contracts, so it is not marked resolved. TD-008 is non-blocking and scheduled for final integration assessment. Browser timeout/termination is still intentionally outside the core interpreter stage.
 
 Stage 06 review (December 15, 2026): TD-001–TD-008 remain open; no new non-blocking finding was identified. Optimizer AST/records use readonly contracts and disjoint input/output graphs, without extending the scope to resolve TD-004 or other existing debt. No unverified fixes are claimed.
+
+Stage 07 review (December 15, 2026): TD-001–TD-008 remain open; TD-009 records the new transitive dependency warning. No unrelated dependency, parser or immutability debt was silently remediated. The generator APIs remain strings with an explicit typed contract-error boundary; no source-language feature was added.
 
 ## Maintenance
 

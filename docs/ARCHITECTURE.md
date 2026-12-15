@@ -1,6 +1,6 @@
 # Astra Architecture
 
-v0.1 implementation baseline. Stages 02–06 implement the frontend, semantic validator, i32 interpreter with bounded trace and constant folding; targets and integrations remain planned.
+v0.1 implementation baseline. Stages 02–07 implement the frontend, semantic validator, i32 interpreter with bounded trace, constant folding and C/Python generation; WAT/WASM and integrations remain planned.
 
 ```mermaid
 flowchart TD
@@ -31,6 +31,7 @@ flowchart TD
 | src/core/optimizer | Pure bottom-up constant folding and records |
 | src/core/transpilers/c | Standalone C generation |
 | src/core/transpilers/python | Standalone Python generation |
+| src/core/transpilers/target-names.ts | Revalidation boundary and shared deterministic name mapping |
 | src/core/wasm | WAT generation and separate WABT adapter |
 | src/core/toolchain.ts | Orchestrate pipeline; no UI or filesystem |
 | src/cli | Node input/output and exit codes |
@@ -42,6 +43,8 @@ Core imports no DOM, React or Node filesystem APIs. Use explicit interfaces/clas
 `ast/nodes.ts` separates arithmetic Expression from Compare conditions. `parser/parse.ts` owns fresh per-call descent state and bounded AST depth bookkeeping; `parser/token-stream.ts` validates the typed input stream before descent. Binary chains are parsed iteratively with left associativity. LANGUAGE.md defines the shared nesting convention; no semantic validation or evaluation occurs in parsing.
 
 ## Backend lowering
+`transpilers/c/generate-c.ts` and `transpilers/python/generate-python.ts` return standalone source. `transpilers/target-names.ts` revalidates and shares deterministic v0/v1 name maps. Native filesystem/process handling exists only under tests/native; npm build does not invoke a C compiler or Python. API_CONTRACTS.md defines the typed generator contract error and lowering details.
+
 `optimizer/optimize.ts` performs a pure bottom-up rewrite using the same i32 arithmetic as the interpreter. `optimizer/optimization.ts` defines readonly result and local before/after record types. It clones the input graph, preserves Compare/control nodes, and neither invokes execution nor imports host APIs. Record order and the caller's validation boundary are defined in API_CONTRACTS.md.
 
 `semantic/validate.ts` checks definite assignment with per-call Sets and independent copies for control bodies. It returns the same Program on success; `semantic/collect-assigned-names.ts` separately collects all targets in deterministic first-encounter source order for future lowering. Neither module evaluates expressions or imports host APIs. The successful Result is the explicit validation boundary described in API_CONTRACTS.md.
