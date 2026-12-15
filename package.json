@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:native": "vitest run --config vitest.native.config.ts",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview"
   },

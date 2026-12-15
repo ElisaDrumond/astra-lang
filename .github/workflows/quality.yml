@@ -44,3 +44,18 @@ jobs:
           path: coverage/
           retention-days: 14
       - run: npm run build
+
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASTRA_NATIVE_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: cc --version && python3 --version
+      - run: npm run test:native
