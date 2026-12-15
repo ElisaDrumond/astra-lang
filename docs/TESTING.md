@@ -25,3 +25,10 @@ All checks are planned, not executed. Use Vitest for unit and integration tests;
 Use parameterized valid fixtures across original interpreter, optimized interpreter, generated C, Python and WASM. Compare ordered integer output; compare final variable state for both interpreters. Native compiler checks require an available C compiler and Python 3; skip explicitly with reason if missing, never mark as pass. Run with timeout and compare normalized newline-delimited stdout. Test identifiers such as int, class, constructor and __proto__ to detect name collisions. Capture real terminal build/test logs, browser WASM run, trace and optimization view for report. Do not fabricate screenshots.
 
 Definition of done: typecheck, unit tests, build and manual browser evidence completed or failures explicitly tracked; academic requirement IDs updated with evidence references.
+
+---
+
+<div align="center">
+  <img src="../assets/brand/astra-footer.png" alt="Astra programmer and Daijin in a cozy cosmic coding space" width="100%">
+  <p><em>Powered by logic. Supervised by Daijin.</em></p>
+</div>
