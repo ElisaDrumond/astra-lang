@@ -1,6 +1,14 @@
 # Build and execution contract
 
-Proposed commands; not runnable until implementation. Use Node.js 22 LTS, npm, strict TypeScript, React, Vite, Vitest and WABT. Pin compatible package versions in package.json and commit package-lock.json. Record exact installed versions in evidence. No Emscripten needed because WAT is generated directly.
+Use Node.js 22 LTS and npm 10. Foundation provides strict TypeScript, React, Vite and Vitest; WABT is deferred to Stage 08. Exact dependency versions are pinned in package.json and package-lock.json. No Emscripten needed because WAT will be generated directly.
+
+## Foundation command availability
+
+Stage 01 provides `dev`, `lint`, `format`, `format:check`, `typecheck`, `test`, `build` and `preview`. Its build runs typechecking and the production web build into `dist/web` only. `toolchain` is intentionally unavailable until Stage 08; no compiler artifacts are generated yet. The table below preserves the final command contract, including the eventual toolchain step in `build`.
+
+Formatting commands cover the new workspace files. Existing documentation and artwork are excluded to preserve approved content; format changed documentation explicitly when appropriate.
+
+The lockfile uses explicit overrides for `update-browserslist-db` (1.1.3) and `js-yaml` (4.1.1): the registry advertised newer transitive versions that failed with `ETARGET` during Foundation installation. These pins keep clean installation reproducible.
 
 | Command | Purpose |
 |---|---|

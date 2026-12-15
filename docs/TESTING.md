@@ -1,6 +1,24 @@
 # Verification strategy
 
-All checks are planned, not executed. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
+Language checks T01–T17 remain planned. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
+
+## Stage 01 evidence — December 15, 2026
+
+Environment: Windows, Node.js 22.23.2, npm 10.9.8. Exact installed dependencies are pinned in package.json and package-lock.json; `npm.cmd ls --depth=0` exited 0 with no missing or invalid dependencies.
+
+| Command | Exit code | Actual result |
+|---|---|---|
+| `npm.cmd ci --no-audit --no-fund` | 0 | Clean installation, 228 packages |
+| `npm.cmd run lint` | 0 | No lint errors or warnings |
+| `npm.cmd run format:check` | 0 | All matched files conform |
+| `npm.cmd run typecheck` | 0 | Strict TypeScript checks pass |
+| `npm.cmd run test` | 0 | 1 file, 1 infrastructure smoke test passes |
+| `npm.cmd run build` | 0 | Typecheck and Vite production bundle in dist/web; 29 modules transformed |
+| `git diff --check` | 0 | No whitespace errors |
+
+The smoke test server-renders the actual React entry component and checks its heading and availability message. It does not verify browser interaction or language execution. Vitest and Vite required execution outside the restricted filesystem sandbox to load the bundled configuration.
+
+The unmodified `npm.cmd ci` was interrupted while registry audit requests stalled; clean installation was repeated successfully with audit and funding requests disabled. Security audit is not verified. npm reports ESLint 9.39.5 as unsupported; lint itself passes. Initial installs failed with registry `ETARGET` errors before the documented dependency overrides and clean reinstall. GitHub Actions is configured but has not been run remotely. No language tests, native target checks, compiler artifacts or WASM/browser evidence exist at this stage.
 
 | ID | Test | Expected |
 |---|---|---|

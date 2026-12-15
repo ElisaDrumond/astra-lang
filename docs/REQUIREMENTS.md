@@ -1,6 +1,8 @@
 # Academic requirements traceability
 
-Jala University Programming Languages Capstone Final, MiniLang Toolchain. Due December 16, 2026, 23:59; 200 points. Individual live defense in English, 5–10 minutes. All statuses planned until actual evidence is linked.
+Jala University Programming Languages Capstone Final, MiniLang Toolchain. Due December 16, 2026, 23:59; 200 points. Individual live defense in English, 5–10 minutes. Academic requirements remain planned; the Stage 01 infrastructure evidence below is partial progress only.
+
+Stage 01 (December 15, 2026): the canonical source for R03 exists in `examples/main.astra` but has not been executed. For R11, clean dependency installation, strict typechecking, lint, formatting, one React smoke test and the web-only production build are verified in [TESTING.md](TESTING.md#stage-01-evidence--december-15-2026). Toolchain automation, T16 and the complete R11 requirement remain planned.
 
 | ID | Requirement | Implementation / verification | Evidence |
 |---|---|---|---|

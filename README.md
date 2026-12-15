@@ -9,7 +9,7 @@
 ## About
 Astra demonstrates lexical analysis, recursive descent parsing, AST interpretation, constant folding, source-to-source translation and WebAssembly. Individual Programming Languages capstone at Jala University by Elisa Samara de Jesus Viana Drumond.
 
-**Status:** specification phase. Commands and features below are planned, not yet verified.
+**Status:** Stage 01 Foundation scaffold. Language execution, compiler artifacts and the final playground remain planned.
 
 ## A little Astra program
 ```astra
@@ -28,8 +28,8 @@ Expected output: 12, 10, 8, 6, 4, 2, 0 (one value per line).
 
 Source → tokens → AST → validation → interpreter / optimizer → C, Python, WAT → WASM. The browser playground exposes the actual artifacts and execution, with Stardust UI and Daijin.
 
-## Planned workflow
-After implementation: Node.js 22, npm ci, npm run test, npm run build, npm run dev. See [build contract](docs/BUILD.md).
+## Foundation workflow
+Use Node.js 22 and npm 10: `npm ci`, `npm run test`, `npm run build`, `npm run dev`. On PowerShell systems that block `npm.ps1`, use `npm.cmd`. The current build produces only the web bundle; the final toolchain contract remains in [BUILD.md](docs/BUILD.md).
 
 ## Documentation
 - [Specification](docs/SPECIFICATION.md)
