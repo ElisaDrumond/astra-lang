@@ -9,6 +9,7 @@ import excited from '../../assets/mascot/individual/daijin-excited.png';
 import { EXAMPLES, SAFETY_DEMOS, getSafetyDemo } from './examples';
 import { ArtifactPanel } from './ArtifactPanel';
 import { CodeEditor } from './CodeEditor';
+import { StarGuide } from './StarGuide';
 import { usePlayground } from './use-playground';
 
 const REACTIONS = {
@@ -40,11 +41,15 @@ export function App() {
         <nav aria-label="Main navigation">
           <button aria-pressed={view === 'playground'} onClick={() => setView('playground')}>Playground</button>
           <button onClick={() => { setView('playground'); document.getElementById('constellations')?.scrollIntoView(); }}>Constellations</button>
-          <button aria-pressed={view === 'guide'} onClick={() => setView('guide')}>Star Guide</button>
+          <button aria-pressed={view === 'guide'} disabled={state.busy} onClick={() => setView('guide')}>Star Guide</button>
         </nav>
         <span className="version">v0.1 · MiniLang</span>
       </header>
       <main id="main">
+        {view === 'guide' ? (
+          <StarGuide onBack={() => setView('playground')} />
+        ) : (
+          <>
         <section className="hero">
           <div><p className="eyebrow">✦ YOUR COSMIC CODING SPACE</p><h1>Astra Language</h1><p>Write a little code. Discover an entire universe.</p></div>
           <span className="hero-sticker" aria-hidden="true">✧</span>
@@ -63,17 +68,6 @@ export function App() {
           </aside>
           <div className="editor-stack">
           <section className="panel editor-panel">
-            {view === 'guide' ? (
-              <div className="guide"><p className="eyebrow">STAR GUIDE</p><h2>A little language, a big universe</h2>
-                <p>Astra is an imperative educational language with signed 32-bit integer arithmetic.</p>
-                <h3>Syntax</h3><pre>{'x = 2 + 3 * 4;\nprint x;\nif (x > 0) { print x; }\nwhile (x > 0) { x = x - 1; }'}</pre>
-                <p>Assign before reading variables. Use semicolons for assignments and print, parentheses for comparisons, and braces for control bodies. Comments begin with //.</p>
-                <p>Operators: +, -, *, unary -, &gt;, &lt;, ==. Arithmetic wraps to signed i32. No strings, arrays, division or user-defined functions.</p>
-                <p>New variables assigned only within a conditional or loop are not definitely assigned outside it. Execution has resource limits.</p>
-                <button onClick={() => setView('playground')}>Back to Playground</button>
-              </div>
-            ) : (
-              <>
                 <div className="panel-heading"><div><p className="eyebrow">02 / CREATE</p><h2>Source Editor</h2></div><span className="file-tag">{EXAMPLES[state.example]?.file}</span></div>
                 {demo && <p className="safety-hint"><strong>Safety Demo · Expected diagnostic</strong><br />{demo.explanation}</p>}
                 <CodeEditor source={state.source} diagnostics={state.diagnostics} onChange={state.invalidate} />
@@ -97,8 +91,6 @@ export function App() {
                   <button disabled={!state.busy} onClick={state.stop}>Stop ■</button>
                   {!state.artifacts && <small>Run Astra first to unlock standalone WASM execution.</small>}
                 </div>
-              </>
-            )}
           </section>
         <section className="console" aria-label="Cosmic Console">
           <div className="panel-heading"><h2>✦ Cosmic Console</h2><span role="status">{safetyPassed ? 'Safety check passed' : state.status}</span></div>
@@ -132,6 +124,8 @@ export function App() {
           </section>
           </aside>
         </div>
+          </>
+        )}
         <footer>Powered by logic. Supervised by Daijin. ✦</footer>
       </main>
     </div>
