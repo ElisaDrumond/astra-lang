@@ -26,3 +26,10 @@ Syntax Universe: expandable actual AST tree with node type, fields and source sp
 
 ## Acceptance
 A user can load the main fixture, run it, see 12,10,8,6,4,2,0, inspect the trace and generated code, run actual WASM and compare outputs, then edit source and obtain updated results. Invalid source reports a diagnostic; infinite loops can be stopped or timed out. Keyboard access and readable mobile layout are required; animations and theme toggle are secondary.
+
+---
+
+<div align="center">
+  <img src="../assets/brand/astra-footer.png" alt="Astra programmer and Daijin in a cozy cosmic coding space" width="100%">
+  <p><em>Powered by logic. Supervised by Daijin.</em></p>
+</div>
