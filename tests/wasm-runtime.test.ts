@@ -17,9 +17,12 @@ async function programBinary(source: string): Promise<Uint8Array> {
 }
 
 describe('T14 real WebAssembly execution', () => {
-  it.each(TARGET_PROGRAMS)('matches both interpreters for $name', async ({ source }) => {
+  it.each(TARGET_PROGRAMS)('matches both interpreters for $name', async ({ source, name }) => {
+    const deep = name === 'maximum-loop-depth';
+    if (deep) console.info('Depth probe: frontend');
     const original = validatedTargetProgram(source);
     const optimized = optimize(original).program;
+    if (deep) console.info('Depth probe: interpret original and optimized');
     const originalExecution = interpret(original);
     const optimizedExecution = interpret(optimized);
     if (!originalExecution.ok || !optimizedExecution.ok) {
@@ -27,8 +30,13 @@ describe('T14 real WebAssembly execution', () => {
     }
     expect(optimizedExecution.value.output).toEqual(originalExecution.value.output);
     for (const ast of [original, optimized]) {
-      const bytes = await binary(generateWat(ast));
+      if (deep) console.info('Depth probe: generate WAT');
+      const wat = generateWat(ast);
+      if (deep) console.info('Depth probe: assemble WAT');
+      const bytes = await binary(wat);
+      if (deep) console.info('Depth probe: compile, instantiate and run WASM');
       const result = await runWasm(bytes);
+      if (deep) console.info('Depth probe: execution returned');
       expect(result).toEqual({ ok: true, value: originalExecution.value.output });
     }
   });
