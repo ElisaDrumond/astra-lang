@@ -54,12 +54,8 @@ export function App() {
                 </button>
               ))}
             </section>
-            <section className="panel mascot">
-              <img src={mascot} alt="Daijin, astronaut cat" />
-              <h2>Daijin</h2><p className="eyebrow">CHIEF SPARKLE OFFICER</p>
-              <p role="status">{message}</p>
-            </section>
           </aside>
+          <div className="editor-stack">
           <section className="panel editor-panel">
             {view === 'guide' ? (
               <div className="guide"><p className="eyebrow">STAR GUIDE</p><h2>A little language, a big universe</h2>
@@ -85,6 +81,23 @@ export function App() {
               </>
             )}
           </section>
+        <section className="console" aria-label="Cosmic Console">
+          <div className="panel-heading"><h2>✦ Cosmic Console</h2><span role="status">{state.status}</span></div>
+          <div className="console-grid">
+            <div><h3>Interpreter output</h3><pre>{state.artifacts ? state.artifacts.execution.output.join('\n') || '(no output)' : 'Run Astra to begin.'}</pre></div>
+            <div><h3>WebAssembly output</h3><pre>{state.wasmOutput ? state.wasmOutput.join('\n') || '(no output)' : 'Run WASM after building.'}</pre></div>
+          </div>
+          {state.wasmOutput !== undefined && <p className="equivalence">{state.equivalent ? '✓ Outputs match exactly' : '⚠ Output mismatch'}</p>}
+          {state.diagnostics.length > 0 && <div role="alert" className="diagnostics">{state.diagnostics.map((diagnostic, index) => <p key={index}><strong>{diagnostic.code}</strong>{diagnostic.span && <button onClick={() => {setView('playground'); requestAnimationFrame(() => {const editor = document.querySelector<HTMLTextAreaElement>('#source'); editor?.focus(); editor?.setSelectionRange(diagnostic.span?.start ?? 0, diagnostic.span?.end ?? 0);});}}>Line {diagnostic.span.line}, column {diagnostic.span.column}</button>} — {diagnostic.message}</p>)}</div>}
+        </section>
+        <ArtifactPanel artifacts={state.artifacts} />
+          </div>
+          <aside className="right-sidebar">
+            <section className="panel mascot">
+              <img src={mascot} alt="Daijin, astronaut cat" />
+              <h2>Daijin</h2><p className="eyebrow">CHIEF SPARKLE OFFICER</p>
+              <p role="status">{message}</p>
+            </section>
           <section className="panel analysis">
             <p className="eyebrow">03 / DISCOVER</p><h2>Cosmic Pipeline</h2>
             {['Lexer', 'Parser & AST', 'Semantic validation', 'Interpreter', 'Constant folding', 'C / Python / WAT', 'WASM assembly'].map((stage) => (
@@ -97,17 +110,8 @@ export function App() {
               <div><strong>{state.artifacts?.wasm.length ?? '—'}</strong><small>WASM bytes</small></div>
             </div>
           </section>
+          </aside>
         </div>
-        <section className="console" aria-label="Cosmic Console">
-          <div className="panel-heading"><h2>✦ Cosmic Console</h2><span role="status">{state.status}</span></div>
-          <div className="console-grid">
-            <div><h3>Interpreter output</h3><pre>{state.artifacts ? state.artifacts.execution.output.join('\n') || '(no output)' : 'Run Astra to begin.'}</pre></div>
-            <div><h3>WebAssembly output</h3><pre>{state.wasmOutput ? state.wasmOutput.join('\n') || '(no output)' : 'Run WASM after building.'}</pre></div>
-          </div>
-          {state.wasmOutput !== undefined && <p className="equivalence">{state.equivalent ? '✓ Outputs match exactly' : '⚠ Output mismatch'}</p>}
-          {state.diagnostics.length > 0 && <div role="alert" className="diagnostics">{state.diagnostics.map((diagnostic, index) => <p key={index}><strong>{diagnostic.code}</strong>{diagnostic.span && <button onClick={() => {setView('playground'); requestAnimationFrame(() => {const editor = document.querySelector<HTMLTextAreaElement>('#source'); editor?.focus(); editor?.setSelectionRange(diagnostic.span?.start ?? 0, diagnostic.span?.end ?? 0);});}}>Line {diagnostic.span.line}, column {diagnostic.span.column}</button>} — {diagnostic.message}</p>)}</div>}
-        </section>
-        <ArtifactPanel artifacts={state.artifacts} />
         <footer>Powered by logic. Supervised by Daijin. ✦</footer>
       </main>
     </div>
