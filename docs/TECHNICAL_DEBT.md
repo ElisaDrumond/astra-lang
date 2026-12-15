@@ -19,6 +19,8 @@ Stage 04 review (December 15, 2026): TD-001–TD-006 remain open; no unrelated d
 
 Stage 05 review (December 15, 2026): TD-001–TD-007 remain open. Runtime Execution/trace/snapshots are now frozen and tested; TD-004 still applies to existing token/AST contracts, so it is not marked resolved. TD-008 is non-blocking and scheduled for final integration assessment. Browser timeout/termination is still intentionally outside the core interpreter stage.
 
+Stage 06 review (December 15, 2026): TD-001–TD-008 remain open; no new non-blocking finding was identified. Optimizer AST/records use readonly contracts and disjoint input/output graphs, without extending the scope to resolve TD-004 or other existing debt. No unverified fixes are claimed.
+
 ## Maintenance
 
 Append findings with stable TD identifiers, origin, evidence, priority, status and proposed resolution. Use Open, In progress, Resolved or Deferred. For resolved items, record the implementing commit and actual verification; for deferred items, document the reason and residual risk. Do not duplicate existing entries.

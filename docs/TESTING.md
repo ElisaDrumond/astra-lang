@@ -1,6 +1,6 @@
 # Verification strategy
 
-T01–T10, including T03 numerical execution, are verified through Stage 05. T11 source-size, parser-nesting and interpreter budgets are verified; browser responsiveness/termination and T12–T17 remain planned. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
+T01–T10 and T12 constant folding are verified through Stage 06. T11 source-size, parser-nesting and interpreter budgets are verified; browser responsiveness/termination and T13–T17 remain planned. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
 
 ## Stage 01 evidence — December 15, 2026
 
@@ -93,6 +93,25 @@ Environment/dependencies are unchanged. The branch was created from approved `fe
 | `git diff --check` | 0 | No whitespace errors |
 
 Vitest/Vite used the existing sandbox exception. A stalled sandboxed lint run was interrupted; lint/format/typecheck then passed outside the restricted filesystem sandbox. Earlier lint/typecheck runs also passed. Stage 05 remote CI, security audit, browser timeout/termination and cross-target equivalence were not run. No optimizer, target generation, CLI or playground integration is implemented. TD-008 records heap-profiling follow-up for the structural snapshot safeguard; prior debt remains open.
+
+## Stage 06 evidence — December 15, 2026
+
+`tests/optimizer.test.ts` adds 44 deterministic T12 cases. Coverage includes all arithmetic rules, nested postorder records, signed overflow/underflow and precise multiplication, minimum-integer negation, partial constant subexpressions, preserved Compare/control structures and unreachable bodies, exclusions for variable algebra/propagation, original UTF-16 spans, frozen input, disjoint input/output graphs, no-op/empty programs, repeatability/idempotence and parser-approved depth 128. An infinite loop is transformed without executing it; bounded interpreter results still agree.
+
+Equivalence tests use the actual lexer, parser, validator and interpreter. They compare ordered output, final variables and complete trace events (including steps, kinds, relevant fields, snapshots and original spans). The real canonical fixture folds only factor's `2+2` to Integer 4 and preserves `[12, 10, 8, 6, 4, 2, 0]`, base=3/factor=4/energy=0 and all 24 trace events.
+
+Environment/dependencies are unchanged. Branch feature/astra-optimizer was created from clean main at f12d824. Final verification:
+
+| Command | Exit code | Actual result |
+|---|---|---|
+| `npm.cmd run lint` | 0 | No errors or warnings |
+| `npm.cmd run format:check` | 0 | All matched files conform |
+| `npm.cmd run typecheck` | 0 | Strict TypeScript checks pass |
+| `npm.cmd run test` | 0 | 7 files, 322 tests pass: 44 optimizer + all 278 existing |
+| `npm.cmd run build` | 0 | Typecheck and web-only Vite build, 29 modules, dist/web |
+| `git diff --check` | 0 | No whitespace errors |
+
+All npm quality commands ran outside the restricted filesystem sandbox, as supported by previous verification. No failures required correction. Earlier-stage remote CI success was reported by the user; Stage 06 remote CI was not run. Security audit, generated targets, browser/WASM execution and playground visualization remain unverified/unimplemented in this scope. The debt register was reviewed; no new non-blocking finding was identified.
 
 | ID | Test | Expected |
 |---|---|---|

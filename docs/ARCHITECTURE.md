@@ -1,6 +1,6 @@
 # Astra Architecture
 
-v0.1 implementation baseline. Stages 02–05 implement the frontend, semantic validator and i32 interpreter with bounded trace; optimizer, targets and integrations remain planned.
+v0.1 implementation baseline. Stages 02–06 implement the frontend, semantic validator, i32 interpreter with bounded trace and constant folding; targets and integrations remain planned.
 
 ```mermaid
 flowchart TD
@@ -42,6 +42,8 @@ Core imports no DOM, React or Node filesystem APIs. Use explicit interfaces/clas
 `ast/nodes.ts` separates arithmetic Expression from Compare conditions. `parser/parse.ts` owns fresh per-call descent state and bounded AST depth bookkeeping; `parser/token-stream.ts` validates the typed input stream before descent. Binary chains are parsed iteratively with left associativity. LANGUAGE.md defines the shared nesting convention; no semantic validation or evaluation occurs in parsing.
 
 ## Backend lowering
+`optimizer/optimize.ts` performs a pure bottom-up rewrite using the same i32 arithmetic as the interpreter. `optimizer/optimization.ts` defines readonly result and local before/after record types. It clones the input graph, preserves Compare/control nodes, and neither invokes execution nor imports host APIs. Record order and the caller's validation boundary are defined in API_CONTRACTS.md.
+
 `semantic/validate.ts` checks definite assignment with per-call Sets and independent copies for control bodies. It returns the same Program on success; `semantic/collect-assigned-names.ts` separately collects all targets in deterministic first-encounter source order for future lowering. Neither module evaluates expressions or imports host APIs. The successful Result is the explicit validation boundary described in API_CONTRACTS.md.
 
 Collect variable names deterministically and map to safe generated identifiers v0, v1, etc. Preserve program-global storage; do not accidentally introduce target block scopes. Parenthesize generated expressions. JavaScript uses signed bitwise coercion for addition/subtraction/negation and Math.imul for multiplication. Python wraps every arithmetic operation using signed i32 helper. C stores uint32_t, performs arithmetic using uint64_t intermediates then converts to uint32_t (avoiding signed overflow even on unusual integer-promotion targets); signed interpretation uses int64_t and subtracts 4294967296 for high bit set; compare signed values and print with portable inttypes format macros. Declare locals upfront; validator prevents uninitialized reads.

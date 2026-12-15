@@ -13,7 +13,7 @@ Stage 01 (December 15, 2026): the canonical source for R03 exists in `examples/m
 | R05 | Interpreter and trace | T07–T10 and core T11 verified | All 24 canonical events asserted; report/browser capture pending |
 | R06 | C/C++ in Part 3 | C generator; T13 | Complete generated C |
 | R07 | Python/C# in deliverables/rubric | Python generator; T13 | Complete generated Python |
-| R08 | Optimization before/after, preserved meaning | T12 | Actual diff/equivalence |
+| R08 | Optimization before/after, preserved meaning | T12 folding and full execution/trace equivalence verified | tests/optimizer.test.ts; visual/report evidence planned |
 | R09 | WAT/WASM locals, initialization, multiplication, loop, subtraction | T14 | Module/binary |
 | R10 | Browser WASM execution | T15 | Actual browser screenshot |
 | R11 | Automated flow and distribution | T16 | Commands/build log |
@@ -29,6 +29,8 @@ Stage 03 (December 15, 2026): R01 syntax and parser nesting safety and R04's int
 Stage 04 (December 15, 2026): T05/T06 definite assignment and assignment-target collection are verified by 60 semantic tests (204 total), extending R01's language-rule evidence. R02/R03's canonical fixture validates, without claiming runtime output or completing their execution acceptance. No interpreter, trace, generator, WASM or complete academic deliverable is marked implemented. See [Stage 04 evidence](TESTING.md#stage-04-evidence--december-15-2026).
 
 Stage 05 (December 15, 2026): R02/R03 execution and R05 interpreter/trace have verified local evidence in 74 new tests (278 total). Canonical output is `[12, 10, 8, 6, 4, 2, 0]`, final variables are base=3/factor=4/energy=0 and the trace has 24 events. Step/output/trace and cumulative snapshot budgets are verified. Browser worker behavior, screenshots, optimizer/target equivalence and complete academic deliverables remain pending. See [Stage 05 evidence](TESTING.md#stage-05-evidence--december-15-2026).
+
+Stage 06 (December 15, 2026): R08 constant folding and interpreter equivalence are verified in 44 new T12 tests (322 total). The canonical fixture has one fold (factor 2+2 to 4), unchanged output/final state and all 24 trace events. Ordered structured records are implemented; playground visualization, report evidence and cross-target equivalence remain planned. See [Stage 06 evidence](TESTING.md#stage-06-evidence--december-15-2026).
 
 ## Reflection and rubric
 Explain hardest stage and why; compare advantages/disadvantages of interpreting, transpiling and compiling to WASM; relate AST-based transformation to Babel; explain build automation versus bundling; propose improvements. Connect OOP/module design and imperative paradigm to course concepts. Explain direct WAT lowering rather than imply C was compiled to WASM. Cover both inconsistent target-language requirements. Capture source, trace, before/after optimization, generated C/Python/WAT, actual browser WASM and build execution. PDF is primary submission; repository link is supplementary. Use Brazilian Portuguese academic format, code in monospaced blocks and only real screenshots.
