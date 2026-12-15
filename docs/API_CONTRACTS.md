@@ -1,6 +1,6 @@
 # Internal API contracts
 
-Normative v0.1 design. Stages 02–03 implement shared contracts, lexical tokens, readonly AST nodes and parsing; validation/execution/generation APIs remain pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
+Normative v0.1 design. Stages 02–04 implement shared contracts, lexical tokens, readonly AST nodes, parsing and semantic validation; execution/generation APIs remain pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
 
 Implemented entry point: `tokenize` from `src/core/lexer/tokenize.ts`, returning `Result<readonly Token[]>`. Token types live in `src/core/lexer/token.ts`; shared contracts live in `src/core/source-span.ts`, `src/core/diagnostic.ts` and `src/core/result.ts`. Fields and arrays are readonly in the TypeScript API; only INTEGER tokens carry a numeric value.
 
@@ -29,6 +29,14 @@ type Limits = { maxSteps: number; maxOutput: number; maxTrace: number };
 Offsets are zero-based UTF-16 indices, end exclusive; line and column are one-based. Tabs count as one column; CRLF is one newline. Source spans refer to original input even after optimization. Tokens carry kind, lexeme and span; integer tokens additionally carry a validated numeric value. EOF has a zero-length span.
 
 AST nodes use a discriminant kind and span. Program has statements; Assign has name and value; Print has value; If/While have condition and body; Integer has value; Variable has name; Unary has operator and operand; Binary/Compare have operator, left, right. Expressions exclude Compare; conditions require Compare. Arrays and fields are readonly.
+
+## Semantic validation boundary
+
+Stage 04 exports `validate(program: Program): Result<Program>` from `src/core/semantic/validate.ts`. Input is a typed, parser-produced Program with the documented nesting bounds, not unknown JSON or a cyclic/unchecked object graph. On success, the returned value is the exact original Program reference; no AST fields, nodes or arrays are rewritten, annotated or frozen. There is no branded Program type or persistent validation registry: callers must check `ok` and use the successful value before later execution/generation.
+
+Validation starts with a fresh empty Set of definitely assigned names, processes statements sequentially, and checks assignment RHS before adding the target. Arithmetic and comparison reads are visited left to right; unary operands, print values and control conditions are checked. Each control body receives a copy of its incoming set, and its new names are discarded on exit. Neither literal conditions nor possible loop iterations are evaluated or proved. The first unassigned read returns one ASTRA-S001 diagnostic with phase `semantic`, the variable name in an actionable message, and its original Variable node span, without a successful Program payload. Grouped Variable spans retain the parentheses established by the parser; see TD-007.
+
+`collectAssignedNames(program: Program): readonly string[]` in `src/core/semantic/collect-assigned-names.ts` independently collects all assignment targets, deduplicated in first-encounter source order (depth-first through control bodies). This includes targets that are not definitely assigned after a control body. Read-only names are excluded. Collection is structural, does not imply successful validation, and returns a fresh list per call; future generators must call it only after successful validation. Neither API shares mutable state between calls.
 
 ## Functions
 | Function | Contract |
