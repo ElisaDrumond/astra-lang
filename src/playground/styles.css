@@ -806,3 +806,48 @@ footer {
     height: 85px;
   }
 }
+
+.editor-text-layer {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+.editor-text-layer .syntax-preview {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 16px;
+  pointer-events: none;
+  font: 14px/1.7 'Fira Code', Consolas, monospace;
+  white-space: pre;
+  tab-size: 2;
+  color: var(--ink);
+}
+.syntax-content {
+  display: block;
+  width: max-content;
+}
+.editor-stack .editor-text-layer textarea {
+  position: relative;
+  width: 100%;
+  color: transparent;
+  background: transparent;
+  caret-color: var(--ink);
+  font: 14px/1.7 'Fira Code', Consolas, monospace;
+}
+.editor-text-layer textarea::selection {
+  background: #c9a7ff66;
+}
+.syntax-keyword {
+  color: #a72d70;
+}
+.syntax-number {
+  color: #176e9b;
+}
+.syntax-operator {
+  color: #6b4acb;
+}
+.syntax-comment {
+  color: #706383;
+}

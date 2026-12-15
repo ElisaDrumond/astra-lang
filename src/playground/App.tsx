@@ -72,6 +72,11 @@ export function App() {
       <main id="main">
         {view === 'guide' ? (
           <StarGuide
+            onTry={(source) => {
+              state.selectExample(0);
+              state.invalidate(source);
+              setView('playground');
+            }}
             onBack={() => {
               setView('playground');
             }}
@@ -132,10 +137,13 @@ export function App() {
                     source={state.source}
                     diagnostics={state.diagnostics}
                     onChange={state.invalidate}
+                    onRun={() => {
+                      if (!state.busy) void state.run(true);
+                    }}
                   />
                   <div className="editor-footer">
                     <span>{state.source.split('\n').length} lines · Astra v0.1</span>
-                    <span>UTF-8</span>
+                    <span>Ctrl / ⌘ + Enter · Run All · UTF-8</span>
                   </div>
                   <div className="execution-options" aria-label="Execution modes">
                     <button

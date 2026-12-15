@@ -67,7 +67,13 @@ const CHAPTERS = [
   },
 ] as const;
 
-export function StarGuide({ onBack }: { onBack: () => void }) {
+export function StarGuide({
+  onBack,
+  onTry,
+}: {
+  onBack: () => void;
+  onTry?: (source: string) => void;
+}) {
   const [chapter, setChapter] = useState(0);
   const current = CHAPTERS[chapter] ?? CHAPTERS[0];
   return (
@@ -104,6 +110,16 @@ export function StarGuide({ onBack }: { onBack: () => void }) {
         <p>{current.body}</p>
         <h2>Explore the example</h2>
         <pre>{current.code}</pre>
+        {onTry && chapter !== 5 && chapter !== 7 && chapter !== 8 && (
+          <button
+            className="primary"
+            onClick={() => {
+              onTry(current.code);
+            }}
+          >
+            ✦ Try in Playground
+          </button>
+        )}
         <div className="guide-note">
           <strong>✦ Daijin's notes</strong>
           <p>{current.note}</p>
