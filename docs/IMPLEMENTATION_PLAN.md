@@ -11,13 +11,18 @@ Deadline: December 16, 2026, 23:59. Prioritize executable academic requirements 
 | 5 | Interpreter and trace | T07–T11 | feat(core): execute Astra programs |
 | 6 | Constant folding | T12 | feat(core): fold constant expressions |
 | 7 | C and Python generators | T13 | feat(toolchain): add source generators |
-| 8 | WAT/WASM and CLI automation | T14, T16 | feat(toolchain): compile and package wasm |
-| 9 | Playground with actual execution | T15, T17 | feat(playground): integrate toolchain |
-| 10 | Evidence, report, English defense | R01–R14 reviewed | docs: record capstone evidence |
+| 8 | WAT/WASM | T14 | feat(wasm): generate and execute modules |
+| 9 | CLI automation | T16 | feat(cli): integrate toolchain |
+| 10 | Playground with actual execution | T15, T17 | feat(playground): integrate toolchain |
+| 11 | Final integration, debt, evidence, report and English defense | R01–R14 reviewed | docs: record capstone evidence |
 
 Use a feature branch and small commits. Agent reads all docs first, implements one stage, runs checks and reports exact results. Do not push automatically. Stage dependencies are sequential except UI shell may be built independently. If deadline pressure occurs, use plain textarea, simple AST tree and trace table; defer dark mode, rich editor, animation and easter eggs. Do not defer browser WASM evidence, optimization demonstration, build automation or report.
 
 Report in Brazilian Portuguese following provided academic standard; PDF is main submission. Include source excerpts, actual screenshots, trace, both target languages, WAT, build command, limitations and five reflection answers based on work performed. Defense in English, 5–10 minutes: goal, architecture, source demo, trace, optimization, targets, browser WASM, tests and lessons. Reserve time for actual capture and rehearsal.
+
+## Release status
+
+Stages 01–10 are implemented; the automated release baseline is green at [Astra quality #49](https://github.com/ElisaDrumond/astra-lang/actions/runs/49655082113). Stage 11 is in progress. The original plan combined WAT/WASM and CLI; the executed roadmap separates those gates. Feature freeze applies: only release-blocking corrections, security, documentation and delivery evidence remain in scope. Final manual browser acceptance, report, English defense and authorized merge are not marked complete.
 
 ---
 

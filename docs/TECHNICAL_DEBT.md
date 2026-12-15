@@ -1,49 +1,33 @@
-# Astra — Technical debt and audit follow-up
+# Astra — Technical debt and release review
 
-This register tracks non-blocking findings from development and audits. Fix blockers immediately within the authorized scope; defer other work to the final integration and quality review (Stage 11 in the session roadmap), unless explicitly prioritized earlier. Priorities reflect impact, not implementation order.
+Final integration review, December 15, 2026. Baseline commit 6e83aa0; [Astra quality #49](https://github.com/ElisaDrumond/astra-lang/actions/runs/49655082113) passed all automated gates. Security findings are evaluated against the supplied local npm audit logs, not assumed from package warnings alone. Deferred items remain visible and have explicit residual risk.
 
-## Open register
-
-| ID | Origin | Finding / evidence | Priority | Status | Proposed resolution |
+| ID | Origin | Finding / evidence | Priority | Status | Resolution or follow-up |
 |---|---|---|---|---|---|
-| TD-001 | Foundation | Local npm security audit stalled and was not verified; clean installation succeeded with audit disabled. | Medium | Open | Run npm audit, assess actual findings and remediate relevant vulnerabilities. |
-| TD-002 | Foundation | npm reported ESLint 9.39.5 as unsupported during installation; lint passes. | Medium | Open | Investigate the warning and verify compatible supported versions before changing dependencies. |
-| TD-003 | Foundation | Overrides for update-browserslist-db and js-yaml were introduced after registry ETARGET errors. | Low | Open | Recheck registry availability and compatibility; remove overrides only if clean installation and checks still pass. |
-| TD-004 | Lexer | readonly contracts provide compile-time immutability, not runtime freezing. No defect demonstrated. | Low | Open | Assess whether runtime immutability is necessary for tokens, AST and trace snapshots; avoid unnecessary freezing. |
-| TD-005 | Parser | token-stream.ts repeats lexical rules and fixed lexemes from the lexer. | Medium | Open | Centralize appropriate definitions without introducing coupling; preserve token validation and run regression tests. |
-| TD-006 | Documentation | Stage evidence contains historical statements about remote CI not yet running; Foundation and Lexer CI success was confirmed after push. | Medium | Open | Add actual remote run links/results without misrepresenting earlier local evidence. |
-| TD-007 | Semantic validation | Parenthesized Variable spans are widened by the existing parser contract; S001 highlights the complete group in `print ((missing));` (offsets 6–17), not only the identifier. Verified in tests/semantic.test.ts. | Low | Open | At final integration, assess whether diagnostics need a separate identifier span while preserving grouped AST spans. Current highlighting remains accurate to the Variable node and does not affect validation. |
-| TD-008 | Interpreter | The fixed 1000000 snapshot-unit safeguard bounds retained records/entries, not exact heap bytes. Boundary tests pass; JavaScript object overhead varies by engine. | Low | Open | Profile actual worker heap/resource use during integration and assess whether this structural budget needs calibration. Keep existing accounting explicit and regression-tested. |
-| TD-009 | Coverage infrastructure | Installing the required @vitest/coverage-v8 3.2.7 emitted an npm deprecation/security warning for transitive glob 10.5.0. No audit finding was established in this stage. | Medium | Open | Assess the actual dependency advisory during TD-001 audit and a compatible provider/Vitest upgrade path; preserve the required exact provider match and reproducible lockfile. |
+| TD-001 | Foundation | Audit stalled initially; later 15 affected packages, including 2 critical | High | Resolved | Local full and production audits report zero after commit 6e83aa0; continue periodic auditing |
+| TD-002 | Foundation | ESLint 9.39.5 unsupported warning | Medium | Deferred | Lint passes and local audit is clear; supported-major migration requires compatibility review; avoid unrelated release changes |
+| TD-003 | Foundation | Overrides introduced after registry ETARGET | Low | Deferred | js-yaml updated to 4.3.2; update-browserslist-db remains 1.1.3; clean CI passes. Reassess removing pins in a separate maintenance task |
+| TD-004 | Lexer | Readonly tokens/AST not runtime frozen | Low | Deferred | No demonstrated defect; optimizer preserves input; execution snapshots are frozen. Consider runtime freezing only with a concrete requirement |
+| TD-005 | Parser | Token preflight repeats lexical rules | Medium | Deferred | Boundary tests pass; centralization would risk a late parser regression; retain explicit validation |
+| TD-006 | Documentation | Earlier CI evidence missing or historical | Medium | Mitigated | Stage 08, 09 and final CI evidence linked; earlier historical local records retained; exact early run links not reconstructed |
+| TD-007 | Semantic | Grouped variable span covers parentheses | Low | Deferred | Current span contract is documented and tested; identifier-only highlight would require additional source metadata |
+| TD-008 | Interpreter | Snapshot units bound structure, not exact heap bytes | Low | Deferred | Exact accounting tests pass, browser timeout implemented; heap profiling and calibration not performed |
+| TD-009 | Coverage | Deprecated/vulnerable glob 10.5.0 chain | Medium | Resolved (audit finding) | Vitest/provider 5.1.2 migration; local audit zero, all suites and CI pass. No claim that every deprecated transitive dependency was removed |
+| TD-010 | Browser build | WABT internal fs import externalized by Vite | Medium | Open | Build passes and development UI has run WASM; verify actual production preview and record result |
+| TD-011 | Browser verification | Full manual interaction/accessibility evidence incomplete | Medium | Open | Test production Run All, errors, Stop, reset/edit, ZIP extraction, theme reload, shortcut, narrow viewport and capture evidence |
+| TD-012 | Playground | Large artifact previews and rendering cost | Low | Deferred | Diagram, trace, optimization and code previews bounded; full JSON/detail rendering and ZIP serialization may still cost memory/time. Profile large allowed inputs before further expansion |
 
-Stage 04 review (December 15, 2026): TD-001–TD-006 remain open; no unrelated debt was remediated or marked verified. TD-007 is non-blocking and deferred for assessment during final integration.
+## Security remediation record
 
-Stage 05 review (December 15, 2026): TD-001–TD-007 remain open. Runtime Execution/trace/snapshots are now frozen and tested; TD-004 still applies to existing token/AST contracts, so it is not marked resolved. TD-008 is non-blocking and scheduled for final integration assessment. Browser timeout/termination is still intentionally outside the core interpreter stage.
+- Initial audit: 15 affected package entries (12 moderate, 1 high, 2 critical); production-only audit: zero.
+- Updated js-yaml override 4.1.1 → 4.3.2 and typescript-eslint 8.41.0 → 8.76.0: seven entries remained.
+- Updated Vitest and coverage provider 3.2.7 → 5.1.2 together; removed obsolete coverage.all while preserving explicit includes and thresholds.
+- Final local audit (full and production): zero reported vulnerabilities. Windows tests/build and Linux CI #49 pass. No forced npm audit fix, no unrelated major upgrade, no lowered coverage gate.
+- The audit is point-in-time; unsupported software and new advisories still require monitoring.
 
-Stage 06 review (December 15, 2026): TD-001–TD-008 remain open; no new non-blocking finding was identified. Optimizer AST/records use readonly contracts and disjoint input/output graphs, without extending the scope to resolve TD-004 or other existing debt. No unverified fixes are claimed.
+## Release decision
 
-Stage 07 review (December 15, 2026): TD-001–TD-008 remain open; TD-009 records the new transitive dependency warning. No unrelated dependency, parser or immutability debt was silently remediated. The generator APIs remain strings with an explicit typed contract-error boundary; no source-language feature was added.
-
-Stage 08 implementation review (December 15, 2026): TD-001–TD-009 remain open; no unrelated debt resolved. Browser worker isolation and its timeout evidence remain an explicit integration requirement, not a completed runtime safeguard.
-
-Stage 08 final review (December 15, 2026): the deep-control assembly blocker was corrected and verified by 454 passing local tests and CI #24. TD-001–TD-009 remain open; no unrelated debt was marked resolved. Browser isolation and actual browser evidence remain required integration work.
-
-Stage 09 implementation review: TD-001–TD-009 remain open. CLI uses the already locked vite-node runner instead of adding tsx; no unrelated dependency upgrade was made. Verification remains pending.
-
-## Maintenance
-
-Append findings with stable TD identifiers, origin, evidence, priority, status and proposed resolution. Use Open, In progress, Resolved or Deferred. For resolved items, record the implementing commit and actual verification; for deferred items, document the reason and residual risk. Do not duplicate existing entries.
-
-## Final integration checklist
-
-- Review every open debt item and resolve or explicitly justify deferral.
-- Review module boundaries, duplication, dead code, naming and readability.
-- Verify security, dependency compatibility and resource limits.
-- Verify accessibility, responsiveness and design consistency.
-- Run integration and regression tests, including interpreter/optimized/C/Python/WASM equivalence.
-- Verify clean installation, complete toolchain build and actual browser WASM execution.
-- Consolidate technical documentation, CI evidence, academic traceability and report/defense evidence.
-- Record actual checks, failures, skipped checks and remaining limitations.
+Feature freeze: no additional language/UI features. Remaining manual acceptance and academic deliverables are release tasks, not silently waived. Deferred refactors have no demonstrated correctness failure in the verified scope. Review again if a new regression, advisory or production-browser failure is discovered.
 
 ---
 

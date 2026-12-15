@@ -1,6 +1,6 @@
 # Astra — functional and technical specification
 
-Proposed v0.1 baseline; no implementation or test results claimed. An educational imperative language with a browser playground and CLI, demonstrating course concepts rather than a production compiler.
+v0.1 functional baseline; current verification and academic evidence are tracked separately in REQUIREMENTS.md and TESTING.md. An educational imperative language with a browser playground and CLI, demonstrating course concepts rather than a production compiler.
 
 ## Functional requirements and acceptance
 | ID | Requirement | Acceptance |
@@ -32,7 +32,7 @@ if (energy == 0) {
   print 0;
 }
 ```
-Expected stdout: 12,10,8,6,4,2,0, one per line. Final variables base=3, factor=4, energy=0. Fold factor expression to 4. Expected results are predictions until executed.
+Expected stdout: 12,10,8,6,4,2,0, one per line. Final variables base=3, factor=4, energy=0. Fold factor expression to 4. These canonical predictions are verified by the interpreter, optimizer, native target and WASM test suites.
 
 ## Nonfunctional requirements
 Deterministic output, reproducible installation, no eval or remote code execution, bounded worker resources, keyboard accessibility and responsive readable layout. Use source spans for diagnostics. Never display fabricated success. See API_CONTRACTS, TESTING and BUILD for measurable limits and verification.
@@ -41,7 +41,7 @@ Deterministic output, reproducible installation, no eval or remote code executio
 No strings, functions, division, arrays, floats, else, break, authentication, database, remote backend or persistent file system. Rich editor, dark mode, elaborate animations and easter eggs optional. The GUI is optional academically except actual WASM browser evidence; the chosen playground is our integration strategy.
 
 ## Academic outputs
-Source repository, actual generated code and trace, optimization comparison, WASM browser evidence, build evidence, condensed PDF with code excerpts and technical reflection, English defense of 5–10 minutes. See REQUIREMENTS.md. Status remains planned until evidence exists.
+Source repository, actual generated code and trace, optimization comparison, WASM browser evidence, build evidence, condensed PDF with code excerpts and technical reflection, English defense of 5–10 minutes. See REQUIREMENTS.md. Implementation and automated verification are recorded; report, final browser acceptance and defense remain delivery tasks.
 
 ---
 

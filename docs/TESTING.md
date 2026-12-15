@@ -6,7 +6,7 @@
 
 Stage 07 initial baseline, before target generation: all 322 existing tests passed; statements/lines 98.67%, branches 98.09%, functions 100%. The requested targets were met without lowering thresholds or adding artificial coverage tests.
 
-T01–T10, T12 constant folding and T13 C/Python generation/native equivalence are verified through Stage 07. T11 source-size, parser-nesting and interpreter budgets are verified; browser responsiveness/termination and T14–T17 remain planned. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
+T01–T14 core and native checks and T16 clean build are verified. T15 has worker-client tests and development-browser screenshots; T17 has static rendering and shortcut/model tests, with full manual browser/accessibility acceptance pending. Earlier stage sections below are historical snapshots, not current outstanding status. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
 
 ## Stage 01 evidence — December 15, 2026
 
@@ -196,9 +196,39 @@ Remote verification: [Astra quality #24](https://github.com/ElisaDrumond/astra-l
 
 T14 is verified in the Node host. Browser worker termination, cancellation, stale-result handling, actual browser execution evidence (T15), CLI distribution (T16), and dependency security audit remain pending. No silent infinite loop is executed on the main test thread.
 
-## Stage 09 implementation — December 15, 2026
+## Stage 09 evidence — December 15, 2026
 
-Added integration tests for the canonical toolchain artifacts, real WASM output, diagnostic propagation, empty programs, deterministic generation, CLI artifact publication, stale-output removal and preservation of unrelated directories. Ten new standard tests are implemented; final results and coverage await CI/local verification. Build now invokes the CLI before Vite. The CLI uses the existing pinned vite-node 3.2.4 dependency as a direct development dependency instead of introducing a second TypeScript runner. No browser execution evidence is claimed.
+Added integration tests for the canonical toolchain artifacts, real WASM output, diagnostic propagation, empty programs, deterministic generation, CLI artifact publication, stale-output removal and preservation of unrelated directories. Ten new standard tests passed in CI #30 (429 standard + 35 native = 464 distinct; 99.11% core line coverage, 97.67% branches, 100% functions). Windows CLI and build generated ten artifacts and separate web output with the canonical output. See [CI #30](https://github.com/ElisaDrumond/astra-lang/actions/runs/49642119857). Build now invokes the CLI before Vite. The CLI uses the existing pinned vite-node 3.2.4 dependency as a direct development dependency instead of introducing a second TypeScript runner. No browser execution evidence is claimed.
+
+## Stage 10–11 release evidence — December 15, 2026
+
+Baseline commit: `6e83aa0b0affa8edf8b9708f32347a286c0cacec`. [Astra quality #49](https://github.com/ElisaDrumond/astra-lang/actions/runs/49655082113) completed both quality and native jobs successfully on Linux.
+
+Stage 10 adds 19 standard tests covering worker client isolation, expected safety diagnostics, numbered editor, standalone guide, syntax highlighting, shortcuts, ZIP archive structure, AST layout and theme/fit helpers. The existing shell test is updated. Total: 448 standard tests across 22 files and 35 native tests across one file, 483 distinct; no failures or skips in the supplied final runs. Coverage reruns the standard suite, not additional tests.
+
+| Gate | Windows evidence | Linux CI #49 |
+|---|---|---|
+| Clean installation | dependency migration completed | pass |
+| Lint / format / typecheck | pass | pass |
+| Standard tests | 448 passed, 12.48 s | 448 passed |
+| Coverage rerun | 448 passed, 10.75 s after config correction | 448 passed |
+| Native tests | 35 passed, 36.13 s; GCC 15.2.0 / Python 3.14.2 | 35 passed |
+| Complete build | ten artifacts + web bundle; Vite 4.78 s | ten artifacts + web bundle |
+| git diff --check | no output (pass) | not a separate CI step |
+| npm audit / npm audit --omit=dev | 0 / 0 reported vulnerabilities | not a separately enforced audit gate |
+
+| Core metric | Windows and CI #49 | Threshold |
+|---|---|---|
+| Statements | 98.86% | 90% |
+| Branches | 96.97% | 85% |
+| Functions | 100% | 90% |
+| Lines | 99.20% | 90% |
+
+Vitest and coverage provider migrated from 3.2.7 to 5.1.2; coverage accounting differs across provider versions, so historical percentages are not directly comparable. No thresholds were lowered and explicit core includes/exclusions remain unchanged. The removed coverage.all option initially blocked typecheck/build; after removal both passed and coverage stayed at the values above.
+
+Security audit progression: 15 reported affected packages (12 moderate, 1 high, 2 critical) → 7 (5 moderate, 2 critical) after js-yaml 4.3.2 and typescript-eslint 8.76.0 → 0 after Vitest/provider migration. Production audit reported zero before and after. These are local point-in-time audit results, not a guarantee against all vulnerabilities.
+
+Development-browser screenshots supplied by the developer show Daydream and Midnight, AST maps, Star Guide and WASM completion. Earlier Endless Orbit screenshot shows ASTRA-R001. Fake-worker tests verify timeout, cancellation and stale reply handling, but are not end-to-end browser tests. Production preview, actual ZIP extraction, theme reload, complete keyboard/narrow-viewport checks and manual Stop/timeout evidence remain to be captured. Vite warns that WABT's internal fs module is externalized; the bundle succeeds. See technical debt register.
 
 | ID | Test | Expected |
 |---|---|---|

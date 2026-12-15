@@ -1,6 +1,6 @@
 # Astra Architecture
 
-v0.1 implementation baseline. Stages 02–08 implement the frontend, semantic validator, i32 interpreter with bounded trace, constant folding, C/Python generation, direct WAT lowering, WABT assembly and WebAssembly execution. Node-host verification passed; CLI and browser integration remain pending.
+v0.1 implementation baseline. Stages 02–08 implement the frontend, semantic validator, i32 interpreter with bounded trace, constant folding, C/Python generation, direct WAT lowering, WABT assembly and WebAssembly execution. Node-host verification passed. Stage 09 integrates the core pipeline and CLI; Stage 10 adds the worker-isolated React Playground and its educational views. The release baseline passes automated checks locally and in Linux CI.
 
 ```mermaid
 flowchart TD
@@ -75,12 +75,33 @@ WAT module imports env.print with i32 parameter and exports run with no paramete
       end
     end))
 ```
-This example is illustrative, not generated evidence. Stage 08 implements direct lowering in wasm/generate-wat.ts, WABT assembly and module cleanup in wasm/assemble-wat.ts, and real fresh-instance execution with a host print cap in wasm/run-wasm.ts. Deep control trees use private outlined body functions and shared private i32 global slots reset at run entry; shallow programs retain locals. This bounds per-function control nesting without changing Astra's source limit. Browser workers must wrap user execution; timeout/cancellation and browser proof remain pending.
+This example is illustrative, not generated evidence. Stage 08 implements direct lowering in wasm/generate-wat.ts, WABT assembly and module cleanup in wasm/assemble-wat.ts, and real fresh-instance execution with a host print cap in wasm/run-wasm.ts. Deep control trees use private outlined body functions and shared private i32 global slots reset at run entry; shallow programs retain locals. This bounds per-function control nesting without changing Astra's source limit. Browser execution is wrapped in terminable workers, with timeout/cancellation and stale-response rejection. Worker-client behavior is tested with fake ports; browser screenshots show the actual UI and WASM completion, while production-preview and exhaustive manual interaction checks remain pending.
 
 ## Safety and equivalence
-`interpreter/evaluate.ts` evaluates expressions left to right using i32.ts. `interpreter/interpret.ts` revalidates the AST, checks limits and runs control flow with fresh Map storage. `interpreter/execution.ts` defines readonly execution/trace contracts and frozen default limits. Trace snapshots and final variables are independently copied null-prototype records; runtime results are frozen. API_CONTRACTS.md documents exact step accounting and the cumulative snapshot safeguard. Core execution remains synchronous; browser isolation is not implemented in this stage.
+`interpreter/evaluate.ts` evaluates expressions left to right using i32.ts. `interpreter/interpret.ts` revalidates the AST, checks limits and runs control flow with fresh Map storage. `interpreter/execution.ts` defines readonly execution/trace contracts and frozen default limits. Trace snapshots and final variables are independently copied null-prototype records; runtime results are frozen. API_CONTRACTS.md documents exact step accounting and the cumulative snapshot safeguard. Core interpreter execution remains synchronous; the browser runs it in a separate worker.
 
 Interpreter budgets and worker timeout per API_CONTRACTS. WASM has wall-clock worker termination and host print cap; no claim of identical instruction counting across backends. C/Python are generated for local execution, not browser eval. WAT is lowered directly from the AST, not through either native source target. Native verification with timeouts. Compare ordered stdout across all available targets, interpreter final state before/after optimization. Build and test contracts in BUILD and TESTING.
+
+## Host integration
+
+```mermaid
+flowchart LR
+  CLI[Node CLI] --> TC[Core buildToolchain]
+  TC --> ART[Toolchain artifacts]
+  CLI --> FS[Owned output directory]
+  UI[React Playground] --> WC[Worker client]
+  WC --> BW[Fresh build worker]
+  BW --> TC
+  ART --> BW
+  BW --> WC
+  WC --> WB[Fresh WASM worker]
+  WB --> WR[runWasm and env.print]
+  WR --> WB
+  WB --> WC
+  WC --> UI
+```
+
+The CLI publishes a complete artifact set via a temporary sibling directory; the UI does not access the filesystem. A build worker returns the actual artifact payload, and a separate fresh worker executes the binary. Each request has a five-second deadline, matching ID/kind and termination on completion, cancellation or timeout. Source edits advance the revision and invalidate results. The main thread renders data only; ZIP serialization, AST diagram layout and syntax highlighting are presentation utilities, not compiler phases. The optimized interpreter path in the first architecture diagram is exercised by equivalence tests, not by each UI build.
 
 ---
 

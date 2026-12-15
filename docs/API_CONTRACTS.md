@@ -1,6 +1,6 @@
 # Internal API contracts
 
-Normative v0.1 design. Stages 02–07 implement shared contracts, the frontend, semantic validation, interpreted execution/trace, constant folding and C/Python generation; WAT/WASM adapters are implemented and verified in the Node host in Stage 08; CLI and browser integration remain pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
+Normative v0.1 design. Stages 02–07 implement shared contracts, the frontend, semantic validation, interpreted execution/trace, constant folding and C/Python generation; WAT/WASM adapters are implemented and verified in the Node host in Stage 08; CLI and browser integration are implemented in Stages 09–10. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
 
 Implemented entry point: `tokenize` from `src/core/lexer/tokenize.ts`, returning `Result<readonly Token[]>`. Token types live in `src/core/lexer/token.ts`; shared contracts live in `src/core/source-span.ts`, `src/core/diagnostic.ts` and `src/core/result.ts`. Fields and arrays are readonly in the TypeScript API; only INTEGER tokens carry a numeric value.
 
@@ -94,7 +94,7 @@ Stage 08 exports `generateWat(program: Program): string` from `src/core/wasm/gen
 
 `assembleWat(wat: string): Promise<Result<Uint8Array>>` uses pinned WABT 1.0.39, resolves names, validates, assembles and copies the binary before destroying the parsed module. Parse/validation/assembly failures return ASTRA-W001 with phase wasm and no partial binary.
 
-`runWasm(bytes: Uint8Array, limits: Pick<Limits, 'maxOutput'> = DEFAULT_LIMITS): Promise<Result<readonly number[]>>` compiles and instantiates a fresh actual WebAssembly module, calls its run function and captures ordered signed output through env.print. The host enforces a nonnegative safe-integer output limit, default 10000. Invalid limits return R004; exceeding the print cap returns R001; compilation, linking, missing entry point or execution failure returns W002. Successful output is frozen; no failed execution returns a successful partial output. This low-level host adapter must be invoked in a terminable worker for user programs: print caps cannot stop silent loops. The browser worker timeout, cancellation, stale-result handling and browser proof are deferred to playground integration; no equivalent WASM instruction/trace counting is claimed.
+`runWasm(bytes: Uint8Array, limits: Pick<Limits, 'maxOutput'> = DEFAULT_LIMITS): Promise<Result<readonly number[]>>` compiles and instantiates a fresh actual WebAssembly module, calls its run function and captures ordered signed output through env.print. The host enforces a nonnegative safe-integer output limit, default 10000. Invalid limits return R004; exceeding the print cap returns R001; compilation, linking, missing entry point or execution failure returns W002. Successful output is frozen; no failed execution returns a successful partial output. This low-level host adapter must be invoked in a terminable worker for user programs: print caps cannot stop silent loops. The browser worker timeout, cancellation and stale-result handling are implemented in Stage 10; no equivalent WASM instruction/trace counting is claimed.
 
 ## Integrated toolchain
 
@@ -133,7 +133,11 @@ Default limits: 100000 statement/condition steps, 10000 outputs, 100000 trace ev
 | ASTRA-R004 | Invalid execution limit configuration |
 | ASTRA-R005 | Interpreter semantic validation contract violation |
 
-Messages contain actionable text and source location where available. Worker messages carry requestId, operation, and Result payload; ignore stale responses. Reset or edits invalidate prior artifacts. Never reuse a previous success state for new source.
+Messages contain actionable text and source location where available. Worker messages carry id, kind (build or wasm), and Result payload; ignore stale responses. Reset or edits invalidate prior artifacts. Never reuse a previous success state for new source.
+
+## Browser host protocol
+
+`worker-protocol.ts` defines requests { id, kind: 'build', source } or { id, kind: 'wasm', bytes }; replies carry matching id/kind and the corresponding Result. `worker-client.ts` creates a fresh worker per request, terminates it on every settled outcome, returns cancellation separately, and reports R002 on timeout or W002 on worker creation/execution failure. `use-playground.ts` tracks a monotonically increasing revision to reject old responses even after asynchronous completion. Run All executes the second request only after a successful current build. The five-second budget applies per request, not to the combined Run All sequence. No instruction-equivalent budget is claimed for WASM.
 
 ---
 
