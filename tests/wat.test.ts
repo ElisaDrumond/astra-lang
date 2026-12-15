@@ -57,6 +57,9 @@ describe('T14 WAT generation', () => {
     expect(wat.match(/\bloop \$loop\d+/g)).toHaveLength(128);
     expect(wat.match(/\bblock \$exit\d+/g)).toHaveLength(128);
     expect(wat.length).toBeLessThan(60_000);
+    expect(wat).toContain('(global $v0 (mut i32) (i32.const 0))');
+    expect(wat).toContain('(func $body0');
+    expect(wat).toContain('call $body0');
   });
 
   it('emits signed optimized constants', () => {

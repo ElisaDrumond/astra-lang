@@ -75,7 +75,7 @@ WAT module imports env.print with i32 parameter and exports run with no paramete
       end
     end))
 ```
-This example is illustrative, not generated evidence. Stage 08 implements direct lowering in wasm/generate-wat.ts, WABT assembly and module cleanup in wasm/assemble-wat.ts, and real fresh-instance execution with a host print cap in wasm/run-wasm.ts. Browser workers must wrap user execution; timeout/cancellation and browser proof remain pending.
+This example is illustrative, not generated evidence. Stage 08 implements direct lowering in wasm/generate-wat.ts, WABT assembly and module cleanup in wasm/assemble-wat.ts, and real fresh-instance execution with a host print cap in wasm/run-wasm.ts. Deep control trees use private outlined body functions and shared private i32 global slots reset at run entry; shallow programs retain locals. This bounds per-function control nesting without changing Astra's source limit. Browser workers must wrap user execution; timeout/cancellation and browser proof remain pending.
 
 ## Safety and equivalence
 `interpreter/evaluate.ts` evaluates expressions left to right using i32.ts. `interpreter/interpret.ts` revalidates the AST, checks limits and runs control flow with fresh Map storage. `interpreter/execution.ts` defines readonly execution/trace contracts and frozen default limits. Trace snapshots and final variables are independently copied null-prototype records; runtime results are frozen. API_CONTRACTS.md documents exact step accounting and the cumulative snapshot safeguard. Core execution remains synchronous; browser isolation is not implemented in this stage.

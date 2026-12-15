@@ -172,6 +172,8 @@ Added 53 standard test cases (20 WAT generation, 4 assembly, 29 WASM runtime), w
 
 The remote development environment cannot access the npm registry directly. WABT 1.0.39 was pinned and its lock entry was constructed from matching published lockfile metadata; GitHub Actions npm ci successfully verified installation. The first two branch CI attempts found formatting differences; the third increment corrected them. At commit 2bf8cb0, CI confirmed installation, lint, formatting, typecheck and the 35-test native suite; the full standard suite/coverage/build results were pending at the time of this record. No local test execution is claimed. Record final metrics after verification.
 
+Stage 08 debugging: the local canonical WASM tests passed (2 cases); the 128-loop fixture stalled in assembly on Windows and the full CI test job timed out. Compact WAT emission changed the observed failure to W001 ("null function or function signature mismatch") rather than a stall. The next implementation outlines deep control bodies into private functions with shared storage, retaining all 128 loops and adding a nested assignment/condition regression. This is a proposed backend compatibility fix; full verification remains pending.
+
 | ID | Test | Expected |
 |---|---|---|
 | T01 | Lexer keywords, identifiers, comments, CRLF, EOF | Correct kinds and spans |
