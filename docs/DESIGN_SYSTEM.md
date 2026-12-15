@@ -39,4 +39,11 @@ Relative to assets/mascot/individual/:
 - daijin-love.png — acknowledgement.
 - daijin-hug-star.png, daijin-badge.png — decorations.
 
-Use original proportions; decorative stickers get empty alt text, meaningful art descriptive alt. Keep code legible, no decoration behind text. Respect prefers-reduced-motion. Optional dark mode uses plum/purple surfaces, not gray; optional animations never block interaction. Footer banner replacement is pending approved file upload; retain current README art until then.
+Use original proportions; decorative stickers get empty alt text, meaningful art descriptive alt. Keep code legible, no decoration behind text. Respect prefers-reduced-motion. Optional dark mode uses plum/purple surfaces, not gray; optional animations never block interaction. Use assets/brand/astra-footer.png as the panoramic documentation footer; preserve the original character artwork for other uses.
+
+---
+
+<div align="center">
+  <img src="../assets/brand/astra-footer.png" alt="Astra programmer and Daijin in a cozy cosmic coding space" width="100%">
+  <p><em>Powered by logic. Supervised by Daijin.</em></p>
+</div>
