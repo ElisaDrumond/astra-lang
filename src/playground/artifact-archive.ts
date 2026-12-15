@@ -18,10 +18,7 @@ function json(value: unknown): string {
 }
 
 /** Standard ZIP STORE archive, no compression or external dependency. */
-export function archiveArtifacts(
-  data: ToolchainArtifacts,
-  exportedAt = new Date(),
-): Uint8Array {
+export function archiveArtifacts(data: ToolchainArtifacts, exportedAt = new Date()): Uint8Array {
   const year = exportedAt.getFullYear();
   if (!Number.isFinite(year) || year < 1980 || year > 2107) {
     throw new Error('Export date outside ZIP timestamp range.');
