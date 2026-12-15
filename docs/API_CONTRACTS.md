@@ -1,6 +1,6 @@
 # Internal API contracts
 
-Normative v0.1 design. Stages 02–04 implement shared contracts, lexical tokens, readonly AST nodes, parsing and semantic validation; execution/generation APIs remain pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
+Normative v0.1 design. Stages 02–05 implement shared contracts, lexical tokens, readonly AST nodes, parsing, semantic validation and interpreted execution/trace; optimization/generation APIs remain pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
 
 Implemented entry point: `tokenize` from `src/core/lexer/tokenize.ts`, returning `Result<readonly Token[]>`. Token types live in `src/core/lexer/token.ts`; shared contracts live in `src/core/source-span.ts`, `src/core/diagnostic.ts` and `src/core/result.ts`. Fields and arrays are readonly in the TypeScript API; only INTEGER tokens carry a numeric value.
 
@@ -38,6 +38,18 @@ Validation starts with a fresh empty Set of definitely assigned names, processes
 
 `collectAssignedNames(program: Program): readonly string[]` in `src/core/semantic/collect-assigned-names.ts` independently collects all assignment targets, deduplicated in first-encounter source order (depth-first through control bodies). This includes targets that are not definitely assigned after a control body. Read-only names are excluded. Collection is structural, does not imply successful validation, and returns a fresh list per call; future generators must call it only after successful validation. Neither API shares mutable state between calls.
 
+## Interpreter boundary, trace and budgets
+
+Stage 05 exports `interpret(program: Program, limits: Limits = DEFAULT_LIMITS): Result<Execution>` from `src/core/interpreter/interpret.ts`. Execution/Snapshot/TraceEvent/Limits and constants live in `src/core/interpreter/execution.ts`. Input remains a typed, parser-produced, depth-bounded AST; it is not an unknown/JSON or cyclic graph decoder. Because validation has no persistent brand/registry, interpret calls validate again before creating its execution environment. Semantic failure returns ASTRA-R005 with phase runtime, the offending Variable span and the original semantic explanation, and executes nothing. A previous validation success does not authorize a subsequently modified AST. Unexpected internal failures remain separate exceptions.
+
+Limits are a complete object of nonnegative safe integers: maxSteps, maxOutput and maxTrace. Zero is valid, including all-zero budgets for an empty program. Missing fields, negative/fractional/nonfinite/unsafe values and malformed limit objects return ASTRA-R004 with phase runtime and Program span, before validation/execution. Omitting the whole argument uses frozen DEFAULT_LIMITS (100000, 10000, 100000 respectively); larger valid custom budgets are permitted, subject to the independent snapshot safeguard below.
+
+Every assignment, print and condition reserves a step before evaluation. Then trace capacity and, for print, output capacity are checked. Failure priority is steps, trace, output. Conditions use the Compare span, statements use the whole assignment/print span, and false while-exit conditions consume a step/event. Conditions/prints do not change variables; assignment snapshots reflect the completed write. Indices start at 1. Events contain only their relevant name/value, output or condition fields. Each call has a fresh global Map; executed control bodies share it. The returned Execution, arrays, events, copied spans and independent snapshots are frozen. Snapshots/final variables are null-prototype records; later events/calls cannot mutate previous results. The original AST is neither mutated nor frozen.
+
+Additional fixed host safeguard: MAX_SNAPSHOT_UNITS = 1000000. Each retained snapshot costs one record unit plus one unit per variable entry, including the independently retained final-variable snapshot. Cost is checked before snapshot allocation and exact capacity is permitted. This bounds the quadratic cumulative copying risk from many growing environments, as well as empty snapshot record counts. It is a structural allocation bound, not an exact JavaScript heap-byte measurement (TD-008). Exceeding it returns ASTRA-R001 with phase runtime and current event span; a final-snapshot failure uses Program span. This may reject an execution below the three configurable event/output budgets; it is an explicit host resource limit, not truncation or a grammar change. No failure returns partial successful output/trace. Browser wall-clock timeouts and termination remain deferred to integration.
+
+Reusable arithmetic lives in `src/core/i32.ts`: addI32, subtractI32, multiplyI32, negateI32 and compareI32. Operands are signed i32 numbers; addition/subtraction/negation coerce signed low 32 bits, multiplication uses Math.imul and comparisons use signed numeric operands. Expression and comparison operands are evaluated left to right. No optimizer is implemented yet.
+
 ## Functions
 | Function | Contract |
 |---|---|
@@ -62,11 +74,13 @@ Default limits: 100000 statement/condition steps, 10000 outputs, 100000 trace ev
 | ASTRA-P001 | Unexpected token or EOF |
 | ASTRA-P002 | Missing semicolon |
 | ASTRA-S001 | Variable not definitely assigned |
-| ASTRA-R001 | Step/trace/output budget exceeded |
+| ASTRA-R001 | Step/trace/output/cumulative snapshot budget exceeded |
 | ASTRA-R002 | Worker timeout |
 | ASTRA-W001 | WAT assembly failure |
 | ASTRA-W002 | WASM instantiation or execution failure |
 | ASTRA-R003 | Source size or nesting limit exceeded |
+| ASTRA-R004 | Invalid interpreter limit configuration |
+| ASTRA-R005 | Interpreter semantic validation contract violation |
 
 Messages contain actionable text and source location where available. Worker messages carry requestId, operation, and Result payload; ignore stale responses. Reset or edits invalidate prior artifacts. Never reuse a previous success state for new source.
 
