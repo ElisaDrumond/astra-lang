@@ -33,3 +33,10 @@ Program, Assign, Print, If, While, Integer, Variable, Unary, Binary, Compare; fi
 
 ## Errors and trace
 Fail on invalid characters, range violations, syntax errors and unassigned reads. Runtime resource limits are host errors. Trace every assignment, print and condition evaluation including false loop exit, per API_CONTRACTS. No fabricated partial success.
+
+---
+
+<div align="center">
+  <img src="../assets/brand/astra-footer.png" alt="Astra programmer and Daijin in a cozy cosmic coding space" width="100%">
+  <p><em>Powered by logic. Supervised by Daijin.</em></p>
+</div>

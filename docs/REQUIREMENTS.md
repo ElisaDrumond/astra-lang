@@ -23,3 +23,10 @@ See TESTING.md for test IDs. Link actual evidence and status after implementatio
 
 ## Reflection and rubric
 Explain hardest stage and why; compare advantages/disadvantages of interpreting, transpiling and compiling to WASM; relate AST-based transformation to Babel; explain build automation versus bundling; propose improvements. Connect OOP/module design and imperative paradigm to course concepts. Explain direct WAT lowering rather than imply C was compiled to WASM. Cover both inconsistent target-language requirements. Capture source, trace, before/after optimization, generated C/Python/WAT, actual browser WASM and build execution. PDF is primary submission; repository link is supplementary. Use Brazilian Portuguese academic format, code in monospaced blocks and only real screenshots.
+
+---
+
+<div align="center">
+  <img src="../assets/brand/astra-footer.png" alt="Astra programmer and Daijin in a cozy cosmic coding space" width="100%">
+  <p><em>Powered by logic. Supervised by Daijin.</em></p>
+</div>

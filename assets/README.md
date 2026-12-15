@@ -18,6 +18,7 @@ The following paths are reserved for the original artwork; files may be added se
 | Path (relative to assets/) | Purpose |
 | --- | --- |
 | `brand/astra-logo.png` | Primary logo |
+| `brand/astra-footer.png` | Panoramic documentation footer |
 | `characters/astra-girl.png` | Anime hero illustration |
 | `mascot/daijin.png` | Daijin, Chief Sparkle Officer |
 | `stickers/daijin-expressions.png` | Original mascot expression sheet |
@@ -44,3 +45,10 @@ Typography: Poppins for headings, Nunito for UI, Fira Code for source code.
 - Keep decorations away from source code and diagnostics.
 - Pair mascot reactions with real execution states and clear technical messages.
 - Use the original sheets as design sources and individual PNGs as application assets.
+
+---
+
+<div align="center">
+  <img src="brand/astra-footer.png" alt="Astra programmer and Daijin in a cozy cosmic coding space" width="100%">
+  <p><em>Powered by logic. Supervised by Daijin.</em></p>
+</div>
