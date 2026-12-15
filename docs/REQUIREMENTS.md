@@ -6,11 +6,11 @@ Stage 01 (December 15, 2026): the canonical source for R03 exists in `examples/m
 
 | ID | Requirement | Implementation / verification | Evidence |
 |---|---|---|---|
-| R01 | Own language, inspiration, syntax, limits | T01–T06 lexical/syntax/semantic checks verified; execution pending | Lexer/parser/semantic tests; PDF planned |
-| R02 | At least five features | All eight; T03–T08 | Source/tests |
-| R03 | Three variables, arithmetic, loop, comparison, print | Main fixture; T08 | Actual output |
+| R01 | Own language, inspiration, syntax, limits | T01–T10 and core T11 verified | Frontend/runtime tests; PDF planned |
+| R02 | At least five features | Syntax, semantics and execution verified; T03–T08 | tests/interpreter.test.ts; report planned |
+| R03 | Three variables, arithmetic, loop, comparison, print | Main fixture T08 verified | Output 12,10,8,6,4,2,0; base=3/factor=4/energy=0 |
 | R04 | Internal representation | Readonly AST and T03–T04 syntax verified | tests/parser.test.ts; report/tree UI planned |
-| R05 | Interpreter and trace | T07–T11 | Terminal and trace |
+| R05 | Interpreter and trace | T07–T10 and core T11 verified | All 24 canonical events asserted; report/browser capture pending |
 | R06 | C/C++ in Part 3 | C generator; T13 | Complete generated C |
 | R07 | Python/C# in deliverables/rubric | Python generator; T13 | Complete generated Python |
 | R08 | Optimization before/after, preserved meaning | T12 | Actual diff/equivalence |
@@ -27,6 +27,8 @@ See TESTING.md for test IDs. Link actual evidence and status after implementatio
 Stage 03 (December 15, 2026): R01 syntax and parser nesting safety and R04's internal AST representation are implemented and verified by 84 parser/AST tests (144 total). R02/R03 have canonical program parsing evidence, without semantic or execution verification. No complete academic deliverable is marked done. See [Stage 03 evidence](TESTING.md#stage-03-evidence--december-15-2026); interpreter-based T03 numerical assertions and T08 execution remain pending.
 
 Stage 04 (December 15, 2026): T05/T06 definite assignment and assignment-target collection are verified by 60 semantic tests (204 total), extending R01's language-rule evidence. R02/R03's canonical fixture validates, without claiming runtime output or completing their execution acceptance. No interpreter, trace, generator, WASM or complete academic deliverable is marked implemented. See [Stage 04 evidence](TESTING.md#stage-04-evidence--december-15-2026).
+
+Stage 05 (December 15, 2026): R02/R03 execution and R05 interpreter/trace have verified local evidence in 74 new tests (278 total). Canonical output is `[12, 10, 8, 6, 4, 2, 0]`, final variables are base=3/factor=4/energy=0 and the trace has 24 events. Step/output/trace and cumulative snapshot budgets are verified. Browser worker behavior, screenshots, optimizer/target equivalence and complete academic deliverables remain pending. See [Stage 05 evidence](TESTING.md#stage-05-evidence--december-15-2026).
 
 ## Reflection and rubric
 Explain hardest stage and why; compare advantages/disadvantages of interpreting, transpiling and compiling to WASM; relate AST-based transformation to Babel; explain build automation versus bundling; propose improvements. Connect OOP/module design and imperative paradigm to course concepts. Explain direct WAT lowering rather than imply C was compiled to WASM. Cover both inconsistent target-language requirements. Capture source, trace, before/after optimization, generated C/Python/WAT, actual browser WASM and build execution. PDF is primary submission; repository link is supplementary. Use Brazilian Portuguese academic format, code in monospaced blocks and only real screenshots.

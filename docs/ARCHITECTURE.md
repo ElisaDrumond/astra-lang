@@ -1,6 +1,6 @@
 # Astra Architecture
 
-v0.1 implementation baseline. Stages 02–04 implement the lexer, shared contracts, readonly AST, recursive descent parser and semantic validator; later pipeline modules remain planned.
+v0.1 implementation baseline. Stages 02–05 implement the frontend, semantic validator and i32 interpreter with bounded trace; optimizer, targets and integrations remain planned.
 
 ```mermaid
 flowchart TD
@@ -26,6 +26,7 @@ flowchart TD
 | src/core/parser | Recursive descent, precedence, AST creation |
 | src/core/ast | Readonly discriminated node types |
 | src/core/semantic | Definite assignment and name collection |
+| src/core/i32.ts | Reusable signed i32 arithmetic and comparisons |
 | src/core/interpreter | Environment, i32 arithmetic, trace, budgets |
 | src/core/optimizer | Pure bottom-up constant folding and records |
 | src/core/transpilers/c | Standalone C generation |
@@ -72,6 +73,8 @@ WAT module imports env.print with i32 parameter and exports run with no paramete
 This is illustrative, not generated evidence. WABT assembles WAT into bytes; browser instantiates with host print callback. Use fresh instance each run and actual ordered output.
 
 ## Safety and equivalence
+`interpreter/evaluate.ts` evaluates expressions left to right using i32.ts. `interpreter/interpret.ts` revalidates the AST, checks limits and runs control flow with fresh Map storage. `interpreter/execution.ts` defines readonly execution/trace contracts and frozen default limits. Trace snapshots and final variables are independently copied null-prototype records; runtime results are frozen. API_CONTRACTS.md documents exact step accounting and the cumulative snapshot safeguard. Core execution remains synchronous; browser isolation is not implemented in this stage.
+
 Interpreter budgets and worker timeout per API_CONTRACTS. WASM has wall-clock worker termination and host print cap; no claim of identical instruction counting across backends. C/Python are generated for local execution, not browser eval. Native verification with timeouts. Compare ordered stdout across all available targets, interpreter final state before/after optimization. Build and test contracts in BUILD and TESTING.
 
 ---

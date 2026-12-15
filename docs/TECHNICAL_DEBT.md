@@ -13,8 +13,11 @@ This register tracks non-blocking findings from development and audits. Fix bloc
 | TD-005 | Parser | token-stream.ts repeats lexical rules and fixed lexemes from the lexer. | Medium | Open | Centralize appropriate definitions without introducing coupling; preserve token validation and run regression tests. |
 | TD-006 | Documentation | Stage evidence contains historical statements about remote CI not yet running; Foundation and Lexer CI success was confirmed after push. | Medium | Open | Add actual remote run links/results without misrepresenting earlier local evidence. |
 | TD-007 | Semantic validation | Parenthesized Variable spans are widened by the existing parser contract; S001 highlights the complete group in `print ((missing));` (offsets 6–17), not only the identifier. Verified in tests/semantic.test.ts. | Low | Open | At final integration, assess whether diagnostics need a separate identifier span while preserving grouped AST spans. Current highlighting remains accurate to the Variable node and does not affect validation. |
+| TD-008 | Interpreter | The fixed 1000000 snapshot-unit safeguard bounds retained records/entries, not exact heap bytes. Boundary tests pass; JavaScript object overhead varies by engine. | Low | Open | Profile actual worker heap/resource use during integration and assess whether this structural budget needs calibration. Keep existing accounting explicit and regression-tested. |
 
 Stage 04 review (December 15, 2026): TD-001–TD-006 remain open; no unrelated debt was remediated or marked verified. TD-007 is non-blocking and deferred for assessment during final integration.
+
+Stage 05 review (December 15, 2026): TD-001–TD-007 remain open. Runtime Execution/trace/snapshots are now frozen and tested; TD-004 still applies to existing token/AST contracts, so it is not marked resolved. TD-008 is non-blocking and scheduled for final integration assessment. Browser timeout/termination is still intentionally outside the core interpreter stage.
 
 ## Maintenance
 

@@ -1,6 +1,6 @@
 # Verification strategy
 
-T01/T02, T03/T04 syntax structure and T05/T06 semantic validation are verified through Stage 04. Numerical execution for T03 and T07–T17 remain planned except the source-size/parser-nesting portions of T11. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
+T01–T10, including T03 numerical execution, are verified through Stage 05. T11 source-size, parser-nesting and interpreter budgets are verified; browser responsiveness/termination and T12–T17 remain planned. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
 
 ## Stage 01 evidence — December 15, 2026
 
@@ -73,11 +73,32 @@ Environment/dependencies are unchanged. All final quality gates passed without i
 
 Vitest/Vite used the same sandbox exception as prior stages. Stage 04 remote CI, security audit, runtime/trace/equivalence checks and browser execution were not run. TD-001–TD-006 were reviewed without unrelated remediation; TD-007 records grouped-read highlighting as a non-blocking limitation of existing AST spans.
 
+## Stage 05 evidence — December 15, 2026
+
+`tests/i32.test.ts` adds 21 unit cases; `tests/interpreter.test.ts` adds 53 frontend-to-interpreter cases. They complete T03 numerical assertions and T07–T10 plus the interpreter part of T11: signed overflow/underflow, precise multiplication, minimum-integer negation, comparisons, nested/global control storage, false/empty bodies, prototype-sensitive names, trace fields/order/spans, frozen independent snapshots/results, unchanged AST, fresh calls and revalidation after AST changes. All 204 earlier tests remain unchanged.
+
+The actual canonical fixture produces output `[12, 10, 8, 6, 4, 2, 0]`, final variables `{base: 3, factor: 4, energy: 0}` and exactly 24 trace events. The test compares every event's step, kind, relevant fields, full snapshot and original span, including the final false loop condition. Execution occurs through the actual lexer, parser and successful semantic validation.
+
+Budget tests cover empty programs with zero limits, invalid limit objects/values, exact step/output/trace completion, the default 10000-output capacity, infinite empty/printing loops and R001 spans. Snapshot accounting succeeds at exactly 1000000 units; separate cases reject a final snapshot or another event beyond capacity without returning a successful partial execution. R004/R005 contract failures are tested. Two initial boundary tests had incorrect expected source offsets; those expectations were corrected before final verification.
+
+Environment/dependencies are unchanged. The branch was created from approved `feature/astra-semantic` at 8405de9 because local main had not incorporated Stage 04; no merge was performed.
+
+| Command | Exit code | Actual result |
+|---|---|---|
+| `npm.cmd run lint` | 0 | No errors or warnings |
+| `npm.cmd run format:check` | 0 | All matched files conform |
+| `npm.cmd run typecheck` | 0 | Strict TypeScript checks pass |
+| `npm.cmd run test` | 0 | 6 files, 278 tests pass: 21 i32 + 53 interpreter + 204 existing |
+| `npm.cmd run build` | 0 | Typecheck and web-only Vite build, 29 modules, dist/web |
+| `git diff --check` | 0 | No whitespace errors |
+
+Vitest/Vite used the existing sandbox exception. A stalled sandboxed lint run was interrupted; lint/format/typecheck then passed outside the restricted filesystem sandbox. Earlier lint/typecheck runs also passed. Stage 05 remote CI, security audit, browser timeout/termination and cross-target equivalence were not run. No optimizer, target generation, CLI or playground integration is implemented. TD-008 records heap-profiling follow-up for the structural snapshot safeguard; prior debt remains open.
+
 | ID | Test | Expected |
 |---|---|---|
 | T01 | Lexer keywords, identifiers, comments, CRLF, EOF | Correct kinds and spans |
 | T02 | Invalid character and 2147483648 | L001/L002 |
-| T03 | 2+3*4; (2+3)*4; 8-3-2; -2*3 | AST grouping verified; execution predictions 14,20,3,-6 pending |
+| T03 | 2+3*4; (2+3)*4; 8-3-2; -2*3 | AST grouping and execution 14,20,3,-6 verified |
 | T04 | Missing semicolon, brace, chained comparison | Parser diagnostic |
 | T05 | Read before assignment, self assignment on new name | S001 |
 | T06 | Assignment inside if/while then read outside | Reject unless initialized before block |
