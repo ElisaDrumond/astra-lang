@@ -51,3 +51,10 @@ Default limits: 100000 statement/condition steps, 10000 outputs, 100000 trace ev
 | ASTRA-R003 | Source size or nesting limit exceeded |
 
 Messages contain actionable text and source location where available. Worker messages carry requestId, operation, and Result payload; ignore stale responses. Reset or edits invalidate prior artifacts. Never reuse a previous success state for new source.
+
+---
+
+<div align="center">
+  <img src="../assets/brand/astra-footer.png" alt="Astra programmer and Daijin in a cozy cosmic coding space" width="100%">
+  <p><em>Powered by logic. Supervised by Daijin.</em></p>
+</div>
