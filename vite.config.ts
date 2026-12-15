@@ -12,7 +12,6 @@ export default defineConfig({
     exclude: ['tests/native/**'],
     coverage: {
       provider: 'v8',
-      all: true,
       include: ['src/core/**/*.ts'],
       exclude: [
         'src/core/ast/nodes.ts',
