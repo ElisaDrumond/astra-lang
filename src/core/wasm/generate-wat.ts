@@ -1,6 +1,8 @@
 import type { Compare, Expression, Program, Statement } from '../ast/nodes';
 import { createTargetNames, targetName } from '../transpilers/target-names';
 
+// Bound presentation-only indentation so deeply nested modules remain compact.
+const MAX_INDENT_DEPTH = 12;
 const BINARY_INSTRUCTIONS = { '+': 'i32.add', '-': 'i32.sub', '*': 'i32.mul' } as const;
 const COMPARE_INSTRUCTIONS = { '>': 'i32.gt_s', '<': 'i32.lt_s', '==': 'i32.eq' } as const;
 
@@ -11,7 +13,7 @@ export function generateWat(program: Program): string {
   let nextLoop = 0;
 
   function emit(depth: number, instruction: string): void {
-    lines.push(`${'  '.repeat(depth)}${instruction}`);
+    lines.push(`${'  '.repeat(Math.min(depth, MAX_INDENT_DEPTH))}${instruction}`);
   }
 
   function expression(node: Expression, depth: number): void {

@@ -32,7 +32,7 @@ describe('T14 real WebAssembly execution', () => {
     for (const ast of [original, optimized]) {
       if (deep) console.info('Depth probe: generate WAT');
       const wat = generateWat(ast);
-      if (deep) console.info('Depth probe: assemble WAT');
+      if (deep) console.info('Depth probe: assemble WAT', wat.length);
       const bytes = await binary(wat);
       if (deep) console.info('Depth probe: compile, instantiate and run WASM');
       const result = await runWasm(bytes);

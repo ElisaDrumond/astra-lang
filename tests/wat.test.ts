@@ -51,6 +51,14 @@ describe('T14 WAT generation', () => {
     }
   });
 
+  it('keeps maximum-depth WAT compact without dropping nested controls', () => {
+    const source = 'x=1;' + 'while(x>0){'.repeat(128) + 'x=0;' + '}'.repeat(128);
+    const wat = generateWat(validatedTargetProgram(source));
+    expect(wat.match(/\bloop \$loop\d+/g)).toHaveLength(128);
+    expect(wat.match(/\bblock \$exit\d+/g)).toHaveLength(128);
+    expect(wat.length).toBeLessThan(60_000);
+  });
+
   it('emits signed optimized constants', () => {
     const ast = optimize(validatedTargetProgram('print 2147483647+1;print -1;')).program;
     expect(generateWat(ast)).toContain('i32.const -2147483648');
