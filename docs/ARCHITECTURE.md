@@ -1,6 +1,6 @@
 # Astra Architecture
 
-Proposed v0.1 implementation baseline.
+v0.1 implementation baseline. Stage 02 implements the lexer and its shared contracts; later pipeline modules remain planned.
 
 ```mermaid
 flowchart TD
@@ -22,6 +22,7 @@ flowchart TD
 | Path | Responsibility |
 |---|---|
 | src/core/lexer | Tokenize, spans, lexical diagnostics |
+| src/core/source-span.ts, diagnostic.ts, result.ts | Shared readonly source location, diagnostic and result contracts |
 | src/core/parser | Recursive descent, precedence, AST creation |
 | src/core/ast | Readonly discriminated node types |
 | src/core/semantic | Definite assignment and name collection |

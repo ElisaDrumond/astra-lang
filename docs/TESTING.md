@@ -1,6 +1,6 @@
 # Verification strategy
 
-Language checks T01–T17 remain planned. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
+T01 and T02 are verified for Stage 02; T03–T17 remain planned. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
 
 ## Stage 01 evidence — December 15, 2026
 
@@ -19,6 +19,23 @@ Environment: Windows, Node.js 22.23.2, npm 10.9.8. Exact installed dependencies 
 The smoke test server-renders the actual React entry component and checks its heading and availability message. It does not verify browser interaction or language execution. Vitest and Vite required execution outside the restricted filesystem sandbox to load the bundled configuration.
 
 The unmodified `npm.cmd ci` was interrupted while registry audit requests stalled; clean installation was repeated successfully with audit and funding requests disabled. Security audit is not verified. npm reports ESLint 9.39.5 as unsupported; lint itself passes. Initial installs failed with registry `ETARGET` errors before the documented dependency overrides and clean reinstall. GitHub Actions is configured but has not been run remotely. No language tests, native target checks, compiler artifacts or WASM/browser evidence exist at this stage.
+
+## Stage 02 evidence — December 15, 2026
+
+`tests/lexer.test.ts` verifies T01/T02 with 59 deterministic cases: every token kind, the actual canonical fixture, keyword boundaries/case, decimal limits and leading zeros, separate minus, equality precedence, whitespace/comments, LF/CRLF/lone CR, tabs, UTF-16 offsets, EOF, invalid characters, full diagnostic spans and first-error behavior. Source-size cases cover 99999, 100000 and oversized inputs, including supplementary characters; the source-size part of T11 is verified, while nesting/runtime/worker limits remain planned.
+
+Environment and dependency versions are unchanged from Foundation. Final verification after correcting two strict-lint errors in numeric message interpolation:
+
+| Command | Exit code | Actual result |
+|---|---|---|
+| `npm.cmd run lint` | 0 | No errors or warnings |
+| `npm.cmd run format:check` | 0 | All matched files conform |
+| `npm.cmd run typecheck` | 0 | Strict TypeScript checks pass |
+| `npm.cmd run test` | 0 | 2 files, 60 tests pass: 59 lexer + 1 Foundation |
+| `npm.cmd run build` | 0 | Typecheck and web-only Vite bundle in dist/web; 29 modules transformed |
+| `git diff --check` | 0 | No whitespace errors |
+
+Vitest and Vite ran outside the restricted filesystem sandbox, as in Foundation. No dependency installation or audit was required in Stage 02. The canonical fixture was tokenized, not executed. No parser, AST, semantic validation, interpreter, compiler artifacts, playground integration or browser evidence is implemented by this stage. CI is configured to run these checks but was not run remotely.
 
 | ID | Test | Expected |
 |---|---|---|

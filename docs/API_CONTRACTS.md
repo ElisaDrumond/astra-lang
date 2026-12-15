@@ -1,6 +1,10 @@
 # Internal API contracts
 
-Normative v0.1 design; implementation pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
+Normative v0.1 design. Stage 02 implements the shared Span, Diagnostic and Result types and lexical tokens; subsequent APIs remain pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
+
+Implemented entry point: `tokenize` from `src/core/lexer/tokenize.ts`, returning `Result<readonly Token[]>`. Token types live in `src/core/lexer/token.ts`; shared contracts live in `src/core/source-span.ts`, `src/core/diagnostic.ts` and `src/core/result.ts`. Fields and arrays are readonly in the TypeScript API; only INTEGER tokens carry a numeric value.
+
+The lexer returns one diagnostic with phase `lex` on failure, without a token payload. L001 highlights the unexpected character (including both UTF-16 units for a supplementary character); L002 highlights the full integer lexeme. Source length is checked before scanning: R003 reports the source-wide size violation without a span. Parser nesting checks remain deferred.
 
 ```ts
 type Span = { start: number; end: number; line: number; column: number };
