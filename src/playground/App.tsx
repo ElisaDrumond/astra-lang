@@ -6,7 +6,7 @@ import confused from '../../assets/mascot/individual/daijin-confused.png';
 import rocket from '../../assets/mascot/individual/daijin-rocket.png';
 import success from '../../assets/mascot/individual/daijin-success.png';
 import excited from '../../assets/mascot/individual/daijin-excited.png';
-import { EXAMPLES } from './examples';
+import { EXAMPLES, SAFETY_DEMOS, getSafetyDemo } from './examples';
 import { ArtifactPanel } from './ArtifactPanel';
 import { usePlayground } from './use-playground';
 
@@ -23,7 +23,12 @@ const REACTIONS = {
 export function App() {
   const state = usePlayground();
   const [view, setView] = useState<'playground' | 'guide'>('playground');
-  const [mascot, message] = REACTIONS[state.status];
+  const demo = getSafetyDemo(EXAMPLES[state.example]?.file ?? '', state.source);
+  const safetyPassed = state.status === 'error' && demo !== undefined &&
+    state.diagnostics.some((diagnostic) => diagnostic.code === demo.code);
+  const [mascot, message] = safetyPassed
+    ? [success, 'Your universe is safe!']
+    : REACTIONS[state.status];
   return (
     <div className="app-shell">
       <header className="brand-header">
@@ -50,7 +55,7 @@ export function App() {
               <p className="muted">Choose a tiny program to explore.</p>
               {EXAMPLES.map((item, index) => (
                 <button className="example" key={item.file} aria-pressed={state.example === index} disabled={state.busy} onClick={() => {state.selectExample(index); setView('playground');}}>
-                  <strong>{item.name}</strong><small>{item.description}</small>
+                  <strong>{item.name}</strong>{SAFETY_DEMOS[item.file] && <span className="safety-tag">Safety Demo</span>}<small>{item.description}</small>
                 </button>
               ))}
             </section>
@@ -69,6 +74,7 @@ export function App() {
             ) : (
               <>
                 <div className="panel-heading"><div><p className="eyebrow">02 / CREATE</p><h2>Source Editor</h2></div><span className="file-tag">{EXAMPLES[state.example]?.file}</span></div>
+                {demo && <p className="safety-hint"><strong>Safety Demo · Expected diagnostic</strong><br />{demo.explanation}</p>}
                 <label htmlFor="source" className="sr-only">Astra source code</label>
                 <textarea id="source" spellCheck={false} value={state.source} onChange={(event) => state.invalidate(event.target.value)} />
                 <div className="editor-footer"><span>{state.source.split('\n').length} lines · Astra v0.1</span><span>UTF-8</span></div>
@@ -95,12 +101,13 @@ export function App() {
             )}
           </section>
         <section className="console" aria-label="Cosmic Console">
-          <div className="panel-heading"><h2>✦ Cosmic Console</h2><span role="status">{state.status}</span></div>
+          <div className="panel-heading"><h2>✦ Cosmic Console</h2><span role="status">{safetyPassed ? 'Safety check passed' : state.status}</span></div>
           <div className="console-grid">
-            <div><h3>Interpreter output</h3><pre>{state.artifacts ? state.artifacts.execution.output.join('\n') || '(no output)' : 'Run Astra to begin.'}</pre></div>
-            <div><h3>WebAssembly output</h3><pre>{state.wasmOutput ? state.wasmOutput.join('\n') || '(no output)' : 'Run WASM after building.'}</pre></div>
+            <div><h3>Interpreter output</h3><pre>{state.artifacts ? state.artifacts.execution.output.join('\n') || '(no output)' : state.status === 'error' ? 'Execution stopped. See diagnostic below.' : 'Run Astra to begin.'}</pre></div>
+            <div><h3>WebAssembly output</h3><pre>{state.wasmOutput ? state.wasmOutput.join('\n') || '(no output)' : state.status === 'error' && !state.artifacts ? 'Not executed: build stopped.' : 'Run WASM after building.'}</pre></div>
           </div>
           {state.wasmOutput !== undefined && <p className="equivalence">{state.equivalent ? '✓ Outputs match exactly' : '⚠ Output mismatch'}</p>}
+          {safetyPassed && <p role="status" className="safety-result">✦ {demo.success}</p>}
           {state.diagnostics.length > 0 && <div role="alert" className="diagnostics">{state.diagnostics.map((diagnostic, index) => <p key={index}><strong>{diagnostic.code}</strong>{diagnostic.span && <button onClick={() => {setView('playground'); requestAnimationFrame(() => {const editor = document.querySelector<HTMLTextAreaElement>('#source'); editor?.focus(); editor?.setSelectionRange(diagnostic.span?.start ?? 0, diagnostic.span?.end ?? 0);});}}>Line {diagnostic.span.line}, column {diagnostic.span.column}</button>} — {diagnostic.message}</p>)}</div>}
         </section>
         <ArtifactPanel artifacts={state.artifacts} />

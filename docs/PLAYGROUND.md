@@ -19,6 +19,8 @@ Desktop: header with logo, Playground / Constellations / Star Guide navigation; 
 
 Use a single canonical source state and revision/request ID. On edit, mark previous artifacts stale or clear them; disable WASM run until a successful current build. Disable conflicting actions while busy except Stop. Separate program stdout from diagnostics and UI messages. Never claim C/Python execution in browser; show generated source only unless external execution evidence exists.
 
+Safety demos (Lost Star and Endless Orbit) explicitly advertise intentional diagnostics. A positive safety message is displayed only when the unchanged example returns its expected diagnostic; technical error details remain visible and WASM execution is not attempted after a failed build.
+
 ## States
 Idle → running → success/error/cancelled. WASM execution is a separate running state after assembly. Map Daijin welcome/coding/confused/rocket/success to these actual transitions. No fake progress, no artificial delays. Report errors with code, line, column and message; focus diagnostic or select relevant source span where possible. Announce status via polite live region, error via alert. Console output must preserve ordering.
 

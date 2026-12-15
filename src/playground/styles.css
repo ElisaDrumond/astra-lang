@@ -206,3 +206,29 @@ footer { text-align: center; font-size: 12px; color: #6b5985; padding: 24px 0 6p
     grid-template-columns: 1fr;
   }
 }
+
+.safety-tag {
+  justify-self: start;
+  border-radius: 6px;
+  background: #ffe77a;
+  color: #45316e;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.safety-hint {
+  background: #fff3ca;
+  border: 1px solid #e7d39b;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+.safety-result {
+  background: #dff5e8;
+  color: #254e3b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 12px;
+  font-weight: 700;
+}
