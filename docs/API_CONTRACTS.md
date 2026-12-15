@@ -1,6 +1,6 @@
 # Internal API contracts
 
-Normative v0.1 design. Stages 02–05 implement shared contracts, lexical tokens, readonly AST nodes, parsing, semantic validation and interpreted execution/trace; optimization/generation APIs remain pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
+Normative v0.1 design. Stages 02–06 implement shared contracts, the frontend, semantic validation, interpreted execution/trace and constant folding; generation APIs remain pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
 
 Implemented entry point: `tokenize` from `src/core/lexer/tokenize.ts`, returning `Result<readonly Token[]>`. Token types live in `src/core/lexer/token.ts`; shared contracts live in `src/core/source-span.ts`, `src/core/diagnostic.ts` and `src/core/result.ts`. Fields and arrays are readonly in the TypeScript API; only INTEGER tokens carry a numeric value.
 
@@ -48,7 +48,31 @@ Every assignment, print and condition reserves a step before evaluation. Then tr
 
 Additional fixed host safeguard: MAX_SNAPSHOT_UNITS = 1000000. Each retained snapshot costs one record unit plus one unit per variable entry, including the independently retained final-variable snapshot. Cost is checked before snapshot allocation and exact capacity is permitted. This bounds the quadratic cumulative copying risk from many growing environments, as well as empty snapshot record counts. It is a structural allocation bound, not an exact JavaScript heap-byte measurement (TD-008). Exceeding it returns ASTRA-R001 with phase runtime and current event span; a final-snapshot failure uses Program span. This may reject an execution below the three configurable event/output budgets; it is an explicit host resource limit, not truncation or a grammar change. No failure returns partial successful output/trace. Browser wall-clock timeouts and termination remain deferred to integration.
 
-Reusable arithmetic lives in `src/core/i32.ts`: addI32, subtractI32, multiplyI32, negateI32 and compareI32. Operands are signed i32 numbers; addition/subtraction/negation coerce signed low 32 bits, multiplication uses Math.imul and comparisons use signed numeric operands. Expression and comparison operands are evaluated left to right. No optimizer is implemented yet.
+Reusable arithmetic lives in `src/core/i32.ts`: addI32, subtractI32, multiplyI32, negateI32 and compareI32. Operands are signed i32 numbers; addition/subtraction/negation coerce signed low 32 bits, multiplication uses Math.imul and comparisons use signed numeric operands. Expression and comparison operands are evaluated left to right. Constant folding reuses the arithmetic functions without invoking the interpreter.
+
+## Constant-folding result and records
+
+Stage 06 exports `optimize(program: Program): OptimizationResult` from `src/core/optimizer/optimize.ts`; the readonly result/record types live in `src/core/optimizer/optimization.ts`:
+
+```ts
+type OptimizationRule = 'fold-add-i32' | 'fold-subtract-i32' | 'fold-multiply-i32' | 'fold-negate-i32';
+type OptimizationRecord = {
+  readonly span: Span;
+  readonly before: Binary | Unary;
+  readonly after: Integer;
+  readonly rule: OptimizationRule;
+};
+type OptimizationResult = {
+  readonly program: Program;
+  readonly records: readonly OptimizationRecord[];
+};
+```
+
+Input is a typed, depth-bounded Program from the frontend or an earlier optimization pass. Pipeline callers validate first; optimize is a pure structural transformation, not a validator or executor, and does not return Result or prove control flow. It creates a new Program, nodes, spans and statement/body arrays even when no folds apply, without sharing objects with the input. The returned graph and records use readonly TypeScript contracts; runtime freezing remains the existing TD-004 assessment. Records can share nodes within the newly created result graph.
+
+Traversal is deterministic: statements in source order; each control's comparison left/right operands, then its body; each arithmetic expression's left child before right child (or unary operand), then the parent. A record is appended only when a Unary or Binary becomes an Integer. `before` captures that local operation with its children already folded, not the untouched original parent subtree; `after` is the replacement Integer. All three record/node spans preserve the original operation's span, including grouping delimiters. This makes the ordered records suitable for stepwise before/after views without inventing source text.
+
+Only constant +, -, *, and unary minus fold using i32 semantics. Negative Integer values are valid in optimized ASTs. Variables, statement order/names, Compare operators/nodes and control structure remain intact; constant operands inside comparisons and all control bodies may fold even if a body is unreachable. There is no propagation, substitution, variable algebra, comparison folding, removal or loop transformation. A second pass returns an equal new Program with no records. Original/optimized execution equivalence includes output, final state and the full statement/condition trace with unchanged source spans.
 
 ## Functions
 | Function | Contract |
