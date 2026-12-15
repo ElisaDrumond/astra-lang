@@ -18,7 +18,9 @@ export async function assembleWat(wat: string): Promise<Result<Uint8Array>> {
     const detail = error instanceof Error ? error.message : 'Unknown assembly failure.';
     return {
       ok: false,
-      diagnostics: [{ code: 'ASTRA-W001', phase: 'wasm', message: `WAT assembly failed: ${detail}` }],
+      diagnostics: [
+        { code: 'ASTRA-W001', phase: 'wasm', message: `WAT assembly failed: ${detail}` },
+      ],
     };
   }
 }

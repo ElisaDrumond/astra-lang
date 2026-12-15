@@ -1,6 +1,9 @@
 import type { Compare, Expression, Program, Statement } from '../ast/nodes';
 import { createTargetNames, targetName } from '../transpilers/target-names';
 
+const BINARY_INSTRUCTIONS = { '+': 'i32.add', '-': 'i32.sub', '*': 'i32.mul' } as const;
+const COMPARE_INSTRUCTIONS = { '>': 'i32.gt_s', '<': 'i32.lt_s', '==': 'i32.eq' } as const;
+
 /** Lower a validated Astra program directly to a standalone WAT module. */
 export function generateWat(program: Program): string {
   const names = createTargetNames(program);
@@ -27,10 +30,7 @@ export function generateWat(program: Program): string {
       case 'Binary':
         expression(node.left, depth);
         expression(node.right, depth);
-        emit(
-          depth,
-          node.operator === '+' ? 'i32.add' : node.operator === '-' ? 'i32.sub' : 'i32.mul',
-        );
+        emit(depth, BINARY_INSTRUCTIONS[node.operator]);
         break;
     }
   }
@@ -38,7 +38,7 @@ export function generateWat(program: Program): string {
   function condition(node: Compare, depth: number): void {
     expression(node.left, depth);
     expression(node.right, depth);
-    emit(depth, node.operator === '>' ? 'i32.gt_s' : node.operator === '<' ? 'i32.lt_s' : 'i32.eq');
+    emit(depth, COMPARE_INSTRUCTIONS[node.operator]);
   }
 
   function statements(nodes: readonly Statement[], depth: number): void {

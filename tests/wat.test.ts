@@ -24,9 +24,8 @@ describe('T14 WAT generation', () => {
   });
 
   it('uses stack instructions in operand order with signed comparisons', () => {
-    const wat = generateWat(
-      validatedTargetProgram('x=2+3*4;print -x; if(x>0){} if(x<0){} if(x==0){}'),
-    );
+    const source = 'x=2+3*4;print -x; if(x>0){} if(x<0){} if(x==0){}';
+    const wat = generateWat(validatedTargetProgram(source));
     expect(wat).toContain(
       'i32.const 2\n    i32.const 3\n    i32.const 4\n    i32.mul\n    i32.add\n    local.set $v0',
     );
@@ -59,6 +58,7 @@ describe('T14 WAT generation', () => {
   });
 
   it('rejects unvalidated variable reads', () => {
-    expect(() => generateWat(parseTargetProgram('print missing;'))).toThrow(GenerationContractError);
+    const ast = parseTargetProgram('print missing;');
+    expect(() => generateWat(ast)).toThrow(GenerationContractError);
   });
 });
