@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+package-lock.json
+# Preserve the existing approved documents and artwork.
+README.md
+AGENTS.md
+docs/
+assets/

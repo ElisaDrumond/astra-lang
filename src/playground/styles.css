@@ -1,0 +1,20 @@
+:root {
+  --color-background: #f7edff;
+  --color-text: #45316e;
+  --space-page: 32px;
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  padding: var(--space-page);
+}
+
+h1 {
+  font-family: 'Poppins', system-ui, sans-serif;
+}
