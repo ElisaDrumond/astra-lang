@@ -27,7 +27,10 @@ export function generateWat(program: Program): string {
       case 'Binary':
         expression(node.left, depth);
         expression(node.right, depth);
-        emit(depth, node.operator === '+' ? 'i32.add' : node.operator === '-' ? 'i32.sub' : 'i32.mul');
+        emit(
+          depth,
+          node.operator === '+' ? 'i32.add' : node.operator === '-' ? 'i32.sub' : 'i32.mul',
+        );
         break;
     }
   }

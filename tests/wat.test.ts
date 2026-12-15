@@ -38,7 +38,9 @@ describe('T14 WAT generation', () => {
 
   it('declares mangled locals upfront and uses distinct nested loop labels', () => {
     const wat = generateWat(
-      validatedTargetProgram('constructor=2;while(constructor>0){__proto__=1;while(__proto__>0){__proto__=__proto__-1;}constructor=constructor-1;}'),
+      validatedTargetProgram(
+        'constructor=2;while(constructor>0){__proto__=1;while(__proto__>0){__proto__=__proto__-1;}constructor=constructor-1;}',
+      ),
     );
     expect(wat).toContain('(local $v0 i32)\n    (local $v1 i32)');
     expect(wat).not.toContain('__proto__');
