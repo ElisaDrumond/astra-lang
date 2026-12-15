@@ -45,7 +45,9 @@ export function CodeEditor({ source, diagnostics, onChange }: Props) {
           spellCheck={false}
           wrap="off"
           value={source}
-          onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
+          onScroll={(event) => {
+            setScrollTop(event.currentTarget.scrollTop);
+          }}
           onChange={(event) => {
             setScrollTop(event.currentTarget.scrollTop);
             onChange(event.currentTarget.value);

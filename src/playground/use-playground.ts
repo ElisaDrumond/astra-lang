@@ -15,10 +15,17 @@ export function usePlayground() {
   const [diagnostics, setDiagnostics] = useState<readonly Diagnostic[]>([]);
   const revision = useRef(0);
   const [client] = useState(() =>
-    createWorkerClient(() => new Worker(new URL('./astra.worker.ts', import.meta.url), { type: 'module' })),
+    createWorkerClient(
+      () => new Worker(new URL('./astra.worker.ts', import.meta.url), { type: 'module' }),
+    ),
   );
 
-  useEffect(() => () => client.cancel(), [client]);
+  useEffect(
+    () => () => {
+      client.cancel();
+    },
+    [client],
+  );
 
   function invalidate(next: string): void {
     revision.current += 1;
@@ -101,8 +108,24 @@ export function usePlayground() {
   }
 
   const busy = status === 'building' || status === 'wasm';
-  const equivalent = wasmOutput !== undefined && artifacts !== undefined &&
+  const equivalent =
+    wasmOutput !== undefined &&
+    artifacts !== undefined &&
     wasmOutput.length === artifacts.execution.output.length &&
     wasmOutput.every((value, index) => value === artifacts.execution.output[index]);
-  return { example, source, status, artifacts, wasmOutput, diagnostics, busy, equivalent, invalidate, selectExample, stop, run, runBinary };
+  return {
+    example,
+    source,
+    status,
+    artifacts,
+    wasmOutput,
+    diagnostics,
+    busy,
+    equivalent,
+    invalidate,
+    selectExample,
+    stop,
+    run,
+    runBinary,
+  };
 }

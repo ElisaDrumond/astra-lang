@@ -2,16 +2,16 @@ import type { Diagnostic } from '../core/diagnostic';
 import { WORKER_TIMEOUT_MS } from './worker-protocol';
 import type { WorkerReply, WorkerRequest } from './worker-protocol';
 
-export type WorkerPort = Pick<Worker, 'onmessage' | 'onerror' | 'onmessageerror' | 'postMessage' | 'terminate'>;
+export type WorkerPort = Pick<
+  Worker,
+  'onmessage' | 'onerror' | 'onmessageerror' | 'postMessage' | 'terminate'
+>;
 export type WorkerOutcome =
   | { readonly kind: 'reply'; readonly reply: WorkerReply }
   | { readonly kind: 'error'; readonly diagnostic: Diagnostic }
   | { readonly kind: 'cancelled' };
 
-export function createWorkerClient(
-  create: () => WorkerPort,
-  timeout = WORKER_TIMEOUT_MS,
-) {
+export function createWorkerClient(create: () => WorkerPort, timeout = WORKER_TIMEOUT_MS) {
   let cancelActive: (() => void) | undefined;
 
   function cancel(): void {
