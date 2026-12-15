@@ -75,12 +75,12 @@ WAT module imports env.print with i32 parameter and exports run with no paramete
       end
     end))
 ```
-This is illustrative, not generated evidence. WABT assembles WAT into bytes; browser instantiates with host print callback. Use fresh instance each run and actual ordered output.
+This example is illustrative, not generated evidence. Stage 08 implements direct lowering in wasm/generate-wat.ts, WABT assembly and module cleanup in wasm/assemble-wat.ts, and real fresh-instance execution with a host print cap in wasm/run-wasm.ts. Browser workers must wrap user execution; timeout/cancellation and browser proof remain pending.
 
 ## Safety and equivalence
 `interpreter/evaluate.ts` evaluates expressions left to right using i32.ts. `interpreter/interpret.ts` revalidates the AST, checks limits and runs control flow with fresh Map storage. `interpreter/execution.ts` defines readonly execution/trace contracts and frozen default limits. Trace snapshots and final variables are independently copied null-prototype records; runtime results are frozen. API_CONTRACTS.md documents exact step accounting and the cumulative snapshot safeguard. Core execution remains synchronous; browser isolation is not implemented in this stage.
 
-Interpreter budgets and worker timeout per API_CONTRACTS. WASM has wall-clock worker termination and host print cap; no claim of identical instruction counting across backends. C/Python are generated for local execution, not browser eval. Native verification with timeouts. Compare ordered stdout across all available targets, interpreter final state before/after optimization. Build and test contracts in BUILD and TESTING.
+Interpreter budgets and worker timeout per API_CONTRACTS. WASM has wall-clock worker termination and host print cap; no claim of identical instruction counting across backends. C/Python are generated for local execution, not browser eval. WAT is lowered directly from the AST, not through either native source target. Native verification with timeouts. Compare ordered stdout across all available targets, interpreter final state before/after optimization. Build and test contracts in BUILD and TESTING.
 
 ---
 

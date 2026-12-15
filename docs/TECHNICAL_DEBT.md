@@ -24,6 +24,8 @@ Stage 06 review (December 15, 2026): TD-001–TD-008 remain open; no new non-blo
 
 Stage 07 review (December 15, 2026): TD-001–TD-008 remain open; TD-009 records the new transitive dependency warning. No unrelated dependency, parser or immutability debt was silently remediated. The generator APIs remain strings with an explicit typed contract-error boundary; no source-language feature was added.
 
+Stage 08 implementation review (December 15, 2026): TD-001–TD-009 remain open; no unrelated debt resolved. Browser worker isolation and its timeout evidence remain an explicit integration requirement, not a completed runtime safeguard.
+
 ## Maintenance
 
 Append findings with stable TD identifiers, origin, evidence, priority, status and proposed resolution. Use Open, In progress, Resolved or Deferred. For resolved items, record the implementing commit and actual verification; for deferred items, document the reason and residual risk. Do not duplicate existing entries.

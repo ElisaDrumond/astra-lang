@@ -166,6 +166,12 @@ Environment: Node.js 22.23.2, npm 10.9.8. Added exact @vitest/coverage-v8 3.2.7 
 
 Corrections before final verification: removed an incorrect PRId64 expectation for C programs without print; moved cleanup path validation before finally to satisfy lint; actual Python depth tests exposed redundant-parenthesis and indentation failures. Emission now uses wrapping calls for grouping and static body helpers sharing main's slots, preserving all 128 approved levels. Focused depth runs intentionally filtered unrelated cases; the final complete native run had no skips. TD-009 records the new transitive glob warning; audit/dependency debt was not silently changed. WAT/WASM, CLI distribution, playground integration, browser evidence and security audit remain outside this stage.
 
+## Stage 08 implementation — December 15, 2026
+
+Added 53 standard test cases (20 WAT generation, 4 assembly, 29 WASM runtime), with the 16 shared target fixtures exercised using original and optimized ASTs. Tests assert real binary magic/version, imports/exports, output equivalence, canonical output, fresh execution, invalid WAT/binary, missing run export, linking/traps and output-cap boundaries. No silent infinite loop is executed on the main test thread. Browser worker termination and browser T15 evidence remain pending.
+
+The remote development environment cannot access the npm registry directly. WABT 1.0.39 was pinned and its lock entry was constructed from matching published lockfile metadata; GitHub Actions npm ci successfully verified installation. The first two branch CI attempts found formatting differences; the third increment corrected them. At commit 2bf8cb0, CI confirmed installation, lint, formatting, typecheck and the 35-test native suite; the full standard suite/coverage/build results were pending at the time of this record. No local test execution is claimed. Record final metrics after verification.
+
 | ID | Test | Expected |
 |---|---|---|
 | T01 | Lexer keywords, identifiers, comments, CRLF, EOF | Correct kinds and spans |

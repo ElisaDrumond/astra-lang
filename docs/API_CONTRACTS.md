@@ -1,6 +1,6 @@
 # Internal API contracts
 
-Normative v0.1 design. Stages 02–07 implement shared contracts, the frontend, semantic validation, interpreted execution/trace, constant folding and C/Python generation; WAT/WASM and integrations remain pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
+Normative v0.1 design. Stages 02–07 implement shared contracts, the frontend, semantic validation, interpreted execution/trace, constant folding and C/Python generation; WAT/WASM adapters are implemented in Stage 08; integration and verification remain pending. All APIs are platform-independent except assembly and host adapters. Use strict TypeScript and readonly data.
 
 Implemented entry point: `tokenize` from `src/core/lexer/tokenize.ts`, returning `Result<readonly Token[]>`. Token types live in `src/core/lexer/token.ts`; shared contracts live in `src/core/source-span.ts`, `src/core/diagnostic.ts` and `src/core/result.ts`. Fields and arrays are readonly in the TypeScript API; only INTEGER tokens carry a numeric value.
 
@@ -80,13 +80,21 @@ Stage 07 exports `generateC(program: Program): string` from `src/core/transpiler
 
 Pipeline callers must validate first. Each generator independently calls validate before emitting source, so a stale earlier validation cannot authorize a modified invalid Program. The string-returning API has no Result payload: an invalid generator invocation is a caller contract violation, reported by `GenerationContractError` with unchanged readonly semantic diagnostics (including S001, phase and original span). Expected source errors should be handled from validate's Result before invoking generation; future host adapters must handle the typed contract error if this precondition is violated. No partial source string is returned. Internal name-map inconsistencies remain separate errors.
 
-`transpilers/target-names.ts` shares `createTargetNames(program): ReadonlyMap<string, string>` and `targetName(names, name)`. It reuses collectAssignedNames, mapping unique targets in depth-first first-encounter source order to v0, v1, etc., including body-only targets. All reads/writes use the same map; source keywords, helpers, constructor and __proto__ never become target identifiers. The mapping can be reused by the future WAT stage without implementing it now.
+`transpilers/target-names.ts` shares `createTargetNames(program): ReadonlyMap<string, string>` and `targetName(names, name)`. It reuses collectAssignedNames, mapping unique targets in depth-first first-encounter source order to v0, v1, etc., including body-only targets. All reads/writes use the same map; source keywords, helpers, constructor and __proto__ never become target identifiers. The WAT generator reuses this same mapping.
 
 C output is C11: upfront initialized uint32_t slots, static inline arithmetic helpers using uint64_t intermediates and explicit uint32_t conversion, signed interpretation via int64_t and subtraction of 4294967296 for the high half, signed comparisons and printf with PRId64. Negative optimized literals are emitted as UINT32_C unsigned representations, avoiding unsafe signed conversions. `(void)` slot reads at the end avoid unused/set-only variable warnings without observable output. All control bodies reuse upfront slots; initialization does not authorize source reads rejected by validation.
 
 Python output defines a dependency-free signed wrapping helper and main entry point. Each arithmetic/unary operation wraps independently, comparisons operate on signed values, and control bodies share main's locals. Empty bodies/programs use pass. Neither target folds comparisons, changes control flow or adds execution limits; generated native execution is tested separately with host time/output limits. Only ordered stdout is observed from native targets; final-variable equivalence is checked between original/optimized interpreters.
 
 Python depth compatibility: wrapping calls themselves preserve arithmetic grouping without redundant nested parentheses. At physical indentation depth 12, nonempty body fragments are emitted as static helper functions within main; all target slots are then bound upfront and helpers use nonlocal declarations to share them. This keeps each function below Python's static block/indentation limits while preserving Astra's approved 128-level expressions and controls, condition reevaluation and global storage. It adds no source-language scope or smaller source nesting limit. Original/optimized native fixtures cover maximum binary, unary, if and while depth.
+
+## WebAssembly generation, assembly and execution
+
+Stage 08 exports `generateWat(program: Program): string` from `src/core/wasm/generate-wat.ts`. Like the C/Python generators, it revalidates the typed AST through createTargetNames and throws GenerationContractError for a violated semantic precondition. It emits deterministic, complete WAT with a final newline, upfront i32 locals, native wrapping arithmetic, signed comparisons, structured if/block/loop control and unique loop labels. Both original and optimized ASTs are supported. The module imports env.print(i32) and exports run() with no results.
+
+`assembleWat(wat: string): Promise<Result<Uint8Array>>` uses pinned WABT 1.0.39, resolves names, validates, assembles and copies the binary before destroying the parsed module. Parse/validation/assembly failures return ASTRA-W001 with phase wasm and no partial binary.
+
+`runWasm(bytes: Uint8Array, limits: Pick<Limits, 'maxOutput'> = DEFAULT_LIMITS): Promise<Result<readonly number[]>>` compiles and instantiates a fresh actual WebAssembly module, calls its run function and captures ordered signed output through env.print. The host enforces a nonnegative safe-integer output limit, default 10000. Invalid limits return R004; exceeding the print cap returns R001; compilation, linking, missing entry point or execution failure returns W002. Successful output is frozen; no failed execution returns a successful partial output. This low-level host adapter must be invoked in a terminable worker for user programs: print caps cannot stop silent loops. The browser worker timeout, cancellation, stale-result handling and browser proof are deferred to playground integration; no equivalent WASM instruction/trace counting is claimed.
 
 ## Functions
 | Function | Contract |
@@ -117,7 +125,7 @@ Default limits: 100000 statement/condition steps, 10000 outputs, 100000 trace ev
 | ASTRA-W001 | WAT assembly failure |
 | ASTRA-W002 | WASM instantiation or execution failure |
 | ASTRA-R003 | Source size or nesting limit exceeded |
-| ASTRA-R004 | Invalid interpreter limit configuration |
+| ASTRA-R004 | Invalid execution limit configuration |
 | ASTRA-R005 | Interpreter semantic validation contract violation |
 
 Messages contain actionable text and source location where available. Worker messages carry requestId, operation, and Result payload; ignore stale responses. Reset or edits invalidate prior artifacts. Never reuse a previous success state for new source.
