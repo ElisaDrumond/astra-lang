@@ -42,3 +42,10 @@ No strings, functions, division, arrays, floats, else, break, authentication, da
 
 ## Academic outputs
 Source repository, actual generated code and trace, optimization comparison, WASM browser evidence, build evidence, condensed PDF with code excerpts and technical reflection, English defense of 5–10 minutes. See REQUIREMENTS.md. Status remains planned until evidence exists.
+
+---
+
+<div align="center">
+  <img src="../assets/brand/astra-footer.png" alt="Astra programmer and Daijin in a cozy cosmic coding space" width="100%">
+  <p><em>Powered by logic. Supervised by Daijin.</em></p>
+</div>
