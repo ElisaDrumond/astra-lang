@@ -1,6 +1,6 @@
 # Verification strategy
 
-T01/T02 and T03/T04 syntax structure are verified through Stage 03. Numerical execution for T03 and T05–T17 remain planned except the source-size/parser-nesting portions of T11. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
+T01/T02, T03/T04 syntax structure and T05/T06 semantic validation are verified through Stage 04. Numerical execution for T03 and T07–T17 remain planned except the source-size/parser-nesting portions of T11. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
 
 ## Stage 01 evidence — December 15, 2026
 
@@ -55,6 +55,23 @@ Environment/dependencies are unchanged from Foundation. After correcting one tes
 | `git diff --check` | 0 | No whitespace errors |
 
 Vitest/Vite required the same sandbox exception as prior stages. Existing 60 tests are preserved. CI success for Foundation/Lexer was reported by the user; Stage 03 CI has not run remotely. No semantic validation, execution, compiler artifacts, integration or new browser evidence is claimed.
+
+## Stage 04 evidence — December 15, 2026
+
+`tests/semantic.test.ts` adds 60 deterministic tests for T05/T06: initialization/reassignment, RHS-before-LHS checks, reads in arithmetic/unary/print/conditions, conservative nested bodies, unchanged incoming assignments, first-error order and original spans, empty programs/blocks, prototype-sensitive and target-language names, deterministic target collection, original Program identity, frozen AST preservation and independent calls. The actual canonical fixture passes lexer, parser and semantic validation with collected names `base`, `factor`, `energy`; no execution is claimed. Parser-approved depth 128 and 10000 sibling updates also validate successfully.
+
+Environment/dependencies are unchanged. All final quality gates passed without implementation/test failures:
+
+| Command | Exit code | Actual result |
+|---|---|---|
+| `npm.cmd run lint` | 0 | No errors or warnings |
+| `npm.cmd run format:check` | 0 | All matched files conform |
+| `npm.cmd run typecheck` | 0 | Strict TypeScript checks pass |
+| `npm.cmd run test` | 0 | 4 files, 204 tests pass: 60 semantic + all 144 prior tests |
+| `npm.cmd run build` | 0 | Typecheck and web-only Vite build, 29 modules, dist/web |
+| `git diff --check` | 0 | No whitespace errors |
+
+Vitest/Vite used the same sandbox exception as prior stages. Stage 04 remote CI, security audit, runtime/trace/equivalence checks and browser execution were not run. TD-001–TD-006 were reviewed without unrelated remediation; TD-007 records grouped-read highlighting as a non-blocking limitation of existing AST spans.
 
 | ID | Test | Expected |
 |---|---|---|

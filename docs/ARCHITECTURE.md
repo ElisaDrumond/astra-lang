@@ -1,6 +1,6 @@
 # Astra Architecture
 
-v0.1 implementation baseline. Stages 02–03 implement the lexer, shared contracts, readonly AST and recursive descent parser; later pipeline modules remain planned.
+v0.1 implementation baseline. Stages 02–04 implement the lexer, shared contracts, readonly AST, recursive descent parser and semantic validator; later pipeline modules remain planned.
 
 ```mermaid
 flowchart TD
@@ -41,6 +41,8 @@ Core imports no DOM, React or Node filesystem APIs. Use explicit interfaces/clas
 `ast/nodes.ts` separates arithmetic Expression from Compare conditions. `parser/parse.ts` owns fresh per-call descent state and bounded AST depth bookkeeping; `parser/token-stream.ts` validates the typed input stream before descent. Binary chains are parsed iteratively with left associativity. LANGUAGE.md defines the shared nesting convention; no semantic validation or evaluation occurs in parsing.
 
 ## Backend lowering
+`semantic/validate.ts` checks definite assignment with per-call Sets and independent copies for control bodies. It returns the same Program on success; `semantic/collect-assigned-names.ts` separately collects all targets in deterministic first-encounter source order for future lowering. Neither module evaluates expressions or imports host APIs. The successful Result is the explicit validation boundary described in API_CONTRACTS.md.
+
 Collect variable names deterministically and map to safe generated identifiers v0, v1, etc. Preserve program-global storage; do not accidentally introduce target block scopes. Parenthesize generated expressions. JavaScript uses signed bitwise coercion for addition/subtraction/negation and Math.imul for multiplication. Python wraps every arithmetic operation using signed i32 helper. C stores uint32_t, performs arithmetic using uint64_t intermediates then converts to uint32_t (avoiding signed overflow even on unusual integer-promotion targets); signed interpretation uses int64_t and subtracts 4294967296 for high bit set; compare signed values and print with portable inttypes format macros. Declare locals upfront; validator prevents uninitialized reads.
 
 WAT module imports env.print with i32 parameter and exports run with no parameters/results. Declare i32 locals upfront. Assign via local.set, read local.get; literals i32.const; arithmetic i32.add/sub/mul; unary minus 0 minus operand; comparison i32.gt_s/lt_s/eq. If uses structured if/end. While uses uniquely labeled block/loop, condition then i32.eqz and br_if exit, body then br loop. Example for x=2; while(x>0){print x; x=x-1;}:
