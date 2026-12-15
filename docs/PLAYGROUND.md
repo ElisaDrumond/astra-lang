@@ -21,6 +21,8 @@ Use a single canonical source state and revision/request ID. On edit, mark previ
 
 Safety demos (Lost Star and Endless Orbit) explicitly advertise intentional diagnostics. A positive safety message is displayed only when the unchanged example returns its expected diagnostic; technical error details remain visible and WASM execution is not attempted after a failed build.
 
+Ctrl+Enter (Command+Enter on macOS) invokes Run All anywhere in the active Playground, including the editor and artifact panels. It does not start another execution while busy and is inactive in Star Guide. Repeated key events and input composition are ignored.
+
 ## States
 Idle → running → success/error/cancelled. WASM execution is a separate running state after assembly. Map Daijin welcome/coding/confused/rocket/success to these actual transitions. No fake progress, no artificial delays. Report errors with code, line, column and message; focus diagnostic or select relevant source span where possible. Announce status via polite live region, error via alert. Console output must preserve ordering.
 

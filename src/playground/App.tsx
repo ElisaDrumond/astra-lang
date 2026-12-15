@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import logo from '../../assets/brand/astra-logo.png';
 import welcome from '../../assets/mascot/individual/daijin-welcome.png';
 import coding from '../../assets/mascot/individual/daijin-coding.png';
@@ -11,6 +11,7 @@ import { ArtifactPanel } from './ArtifactPanel';
 import { CodeEditor } from './CodeEditor';
 import { StarGuide } from './StarGuide';
 import { usePlayground } from './use-playground';
+import { isRunShortcut } from './shortcuts';
 
 const REACTIONS = {
   idle: [welcome, 'Ready for a cosmic adventure?'],
@@ -25,6 +26,19 @@ const REACTIONS = {
 export function App() {
   const state = usePlayground();
   const [view, setView] = useState<'playground' | 'guide'>('playground');
+  const { busy, run } = state;
+  useEffect(() => {
+    if (view !== 'playground') return;
+    function handleKey(event: KeyboardEvent): void {
+      if (!isRunShortcut(event)) return;
+      event.preventDefault();
+      if (!busy) void run(true);
+    }
+    window.addEventListener('keydown', handleKey, true);
+    return () => {
+      window.removeEventListener('keydown', handleKey, true);
+    };
+  }, [view, busy, run]);
   const demo = getSafetyDemo(EXAMPLES[state.example]?.file ?? '', state.source);
   const safetyPassed =
     state.status === 'error' &&
@@ -137,9 +151,6 @@ export function App() {
                     source={state.source}
                     diagnostics={state.diagnostics}
                     onChange={state.invalidate}
-                    onRun={() => {
-                      if (!state.busy) void state.run(true);
-                    }}
                   />
                   <div className="editor-footer">
                     <span>{state.source.split('\n').length} lines · Astra v0.1</span>

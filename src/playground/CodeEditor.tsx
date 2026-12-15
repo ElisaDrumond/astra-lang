@@ -6,10 +6,9 @@ type Props = {
   source: string;
   diagnostics: readonly Diagnostic[];
   onChange: (source: string) => void;
-  onRun?: () => void;
 };
 
-export function CodeEditor({ source, diagnostics, onChange, onRun }: Props) {
+export function CodeEditor({ source, diagnostics, onChange }: Props) {
   const [scrollTop, setScrollTop] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
   const highlighted = useMemo(() => highlightSource(source), [source]);
@@ -60,26 +59,20 @@ export function CodeEditor({ source, diagnostics, onChange, onRun }: Props) {
               {'\n'}
             </span>
           </pre>
-        <textarea
-          id="source"
-          spellCheck={false}
-          wrap="off"
-          value={source}
-          onScroll={(event) => {
-            setScrollTop(event.currentTarget.scrollTop);
-            setScrollLeft(event.currentTarget.scrollLeft);
-          }}
-          onKeyDown={(event) => {
-            if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && onRun) {
-              event.preventDefault();
-              onRun();
-            }
-          }}
-          onChange={(event) => {
-            setScrollTop(event.currentTarget.scrollTop);
-            onChange(event.currentTarget.value);
-          }}
-        />
+          <textarea
+            id="source"
+            spellCheck={false}
+            wrap="off"
+            value={source}
+            onScroll={(event) => {
+              setScrollTop(event.currentTarget.scrollTop);
+              setScrollLeft(event.currentTarget.scrollLeft);
+            }}
+            onChange={(event) => {
+              setScrollTop(event.currentTarget.scrollTop);
+              onChange(event.currentTarget.value);
+            }}
+          />
         </div>
       </div>
     </>
