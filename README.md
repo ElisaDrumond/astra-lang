@@ -45,4 +45,9 @@ After implementation: Node.js 22, npm ci, npm run test, npm run build, npm run d
 - [Agent instructions](AGENTS.md)
 - [Assets](assets/README.md)
 
-<div align="center"><img src="assets/characters/astra-girl.png" alt="Astra anime programmer and Daijin" width="420"><p>Powered by logic. Supervised by Daijin.</p></div>
+---
+
+<div align="center">
+  <img src="assets/brand/astra-footer.png" alt="Astra programmer and Daijin in a cozy cosmic coding space" width="100%">
+  <p><em>Powered by logic. Supervised by Daijin.</em></p>
+</div>
