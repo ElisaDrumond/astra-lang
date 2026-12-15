@@ -1,0 +1,83 @@
+import type { Compare, Expression, Program, Statement } from '../ast/nodes';
+import { createTargetNames, targetName } from '../transpilers/target-names';
+
+/** Lower a validated Astra program directly to a standalone WAT module. */
+export function generateWat(program: Program): string {
+  const names = createTargetNames(program);
+  const lines: string[] = [];
+  let nextLoop = 0;
+
+  function emit(depth: number, instruction: string): void {
+    lines.push(`${'  '.repeat(depth)}${instruction}`);
+  }
+
+  function expression(node: Expression, depth: number): void {
+    switch (node.kind) {
+      case 'Integer':
+        emit(depth, `i32.const ${String(node.value)}`);
+        break;
+      case 'Variable':
+        emit(depth, `local.get $${targetName(names, node.name)}`);
+        break;
+      case 'Unary':
+        emit(depth, 'i32.const 0');
+        expression(node.operand, depth);
+        emit(depth, 'i32.sub');
+        break;
+      case 'Binary':
+        expression(node.left, depth);
+        expression(node.right, depth);
+        emit(depth, node.operator === '+' ? 'i32.add' : node.operator === '-' ? 'i32.sub' : 'i32.mul');
+        break;
+    }
+  }
+
+  function condition(node: Compare, depth: number): void {
+    expression(node.left, depth);
+    expression(node.right, depth);
+    emit(depth, node.operator === '>' ? 'i32.gt_s' : node.operator === '<' ? 'i32.lt_s' : 'i32.eq');
+  }
+
+  function statements(nodes: readonly Statement[], depth: number): void {
+    for (const node of nodes) {
+      switch (node.kind) {
+        case 'Assign':
+          expression(node.value, depth);
+          emit(depth, `local.set $${targetName(names, node.name)}`);
+          break;
+        case 'Print':
+          expression(node.value, depth);
+          emit(depth, 'call $print');
+          break;
+        case 'If':
+          condition(node.condition, depth);
+          emit(depth, 'if');
+          statements(node.body, depth + 1);
+          emit(depth, 'end');
+          break;
+        case 'While': {
+          const id = String(nextLoop++);
+          emit(depth, `block $exit${id}`);
+          emit(depth + 1, `loop $loop${id}`);
+          condition(node.condition, depth + 2);
+          emit(depth + 2, 'i32.eqz');
+          emit(depth + 2, `br_if $exit${id}`);
+          statements(node.body, depth + 2);
+          emit(depth + 2, `br $loop${id}`);
+          emit(depth + 1, 'end');
+          emit(depth, 'end');
+          break;
+        }
+      }
+    }
+  }
+
+  emit(0, '(module');
+  emit(1, '(import "env" "print" (func $print (param i32)))');
+  emit(1, '(func (export "run")');
+  for (const name of names.values()) emit(2, `(local $${name} i32)`);
+  statements(program.statements, 2);
+  emit(1, ')');
+  emit(0, ')');
+  return lines.join('\n') + '\n';
+}
