@@ -1,22 +1,25 @@
-# Astra — Technical and Functional Specification
+# Astra — functional and technical specification
 
-Status: proposed implementation baseline (v0.1.0). No implementation or test result is claimed here.
+Proposed v0.1 baseline; no implementation or test results claimed. An educational imperative language with a browser playground and CLI, demonstrating course concepts rather than a production compiler.
 
-## Purpose
-Astra is an educational imperative mini-language demonstrating interpretation, source-to-source translation, optimization, WebAssembly compilation and automated builds. The playground makes the pipeline observable; correctness takes priority over decoration.
+## Functional requirements and acceptance
+| ID | Requirement | Acceptance |
+|---|---|---|
+| F01 | Read .astra source | CLI fixture and editable browser source produce same tokens |
+| F02 | Lexer/parser/AST | All eight language features parse, with spans and diagnostics |
+| F03 | Semantic validation | Unassigned reads rejected before execution or generation |
+| F04 | Interpreter | Correct signed i32 output and final state |
+| F05 | Trace | Ordered assignment, condition and print events with immutable snapshots |
+| F06 | Optimizer | Constant-only arithmetic folds; original AST unchanged; equivalent output/state |
+| F07 | C/Python targets | Complete standalone programs preserving semantics |
+| F08 | WAT/WASM | Complete module, binary assembly and actual browser execution |
+| F09 | Build | One npm build produces toolchain artifacts and web bundle |
+| F10 | Playground | Real source editing, AST, trace, optimization, generated code and separate WASM output |
+| F11 | Errors and limits | Structured diagnostics, cancellation and timeout without UI freeze |
 
-## Functional scope
-- Read .astra source from CLI or editable browser input.
-- Tokenize, parse and validate source into a shared AST with source locations.
-- Support integer variables, assignment, +, -, *, >, <, ==, blocks, if, while and print.
-- Interpret the original AST and expose ordered output and execution trace.
-- Fold constant arithmetic expressions in a separate AST; show before/after and compare outputs.
-- Generate complete C and Python programs from the AST. Both targets address the conflicting target-language wording in the assignment.
-- Generate complete WAT, assemble binary WASM with WABT and instantiate it in the browser using an imported integer print function.
-- Automate interpreter execution, source generation, WASM generation and artifact packaging through npm.
-- Display diagnostics rather than simulated success.
+Both C and Python are included because the assignment requests C/C++ in Part 3 but Python/C# in the deliverable list and rubric. No C-to-WASM dependency: direct WAT generation.
 
-## Acceptance example
+## Canonical fixture
 ```astra
 base = 3;
 factor = 2 + 2;
@@ -29,13 +32,13 @@ if (energy == 0) {
   print 0;
 }
 ```
-Expected output: 12, 10, 8, 6, 4, 2, 0. Expected final state: base=3, factor=4, energy=0. These are predictions, not observed results.
+Expected stdout: 12,10,8,6,4,2,0, one per line. Final variables base=3, factor=4, energy=0. Fold factor expression to 4. Expected results are predictions until executed.
 
-## Playground
-Editor, examples (Constellations), guide, token/AST view (Syntax Universe), trace (Star Trail), optimization (Stardust), C/Python/WAT tabs, Cosmic Console and explicit WASM execution. Include reset and clear error states. Daijin reactions follow actual state transitions.
+## Nonfunctional requirements
+Deterministic output, reproducible installation, no eval or remote code execution, bounded worker resources, keyboard accessibility and responsive readable layout. Use source spans for diagnostics. Never display fabricated success. See API_CONTRACTS, TESTING and BUILD for measurable limits and verification.
 
-## Quality and boundaries
-Deterministic behavior, clear line/column diagnostics, bounded browser execution, keyboard navigation, readable code and reproducible builds. No authentication, persistence, networking, functions, strings, arrays, floating point or professional compiler scope. Animations and dark theme are optional after acceptance criteria pass.
+## Scope exclusions
+No strings, functions, division, arrays, floats, else, break, authentication, database, remote backend or persistent file system. Rich editor, dark mode, elaborate animations and easter eggs optional. The GUI is optional academically except actual WASM browser evidence; the chosen playground is our integration strategy.
 
-## Deliverables
-Source repository, generated artifacts, tests, real terminal/browser screenshots, condensed academic PDF, and English defense (5–10 minutes). See LANGUAGE, ARCHITECTURE and REQUIREMENTS for normative implementation details.
+## Academic outputs
+Source repository, actual generated code and trace, optimization comparison, WASM browser evidence, build evidence, condensed PDF with code excerpts and technical reflection, English defense of 5–10 minutes. See REQUIREMENTS.md. Status remains planned until evidence exists.

@@ -1,8 +1,11 @@
-# Astra Language Reference — v0.1
+# Astra Language — v0.1 normative reference
 
-Status: proposed specification. Inspired by small imperative languages and C-style blocks.
+Inspired by small imperative languages and C-style blocks. Source extension .astra; case sensitive.
 
-## Grammar (EBNF)
+## Lexical rules
+Identifiers match [A-Za-z_][A-Za-z0-9_]*; reserved words if, while, print recognized only as whole identifiers. INTEGER matches [0-9]+, decimal including leading zeros; range 0..2147483647. Minus is a separate token. Ignore spaces, tabs, CR, LF and // comments through end of line. Recognize == before =. Tokens: IDENT, INTEGER, IF, WHILE, PRINT, ASSIGN, PLUS, MINUS, STAR, GT, LT, EQ, LPAREN, RPAREN, LBRACE, RBRACE, SEMICOLON, EOF. Reject all other characters. Span convention and error codes in API_CONTRACTS.md.
+
+## EBNF
 ```ebnf
 program    = { statement } EOF ;
 statement  = IDENT "=" expression ";"
@@ -16,26 +19,17 @@ term       = unary { "*" unary } ;
 unary      = "-" unary | primary ;
 primary    = INTEGER | IDENT | "(" expression ")" ;
 ```
-
-Identifiers: ASCII letters or underscore followed by letters, digits or underscores; case sensitive. Keywords: if, while, print. Decimal integer tokens contain digits only. Ignore whitespace and // line comments. Semicolons required. Multiplication precedes addition/subtraction; binary operators of equal precedence associate left. Comparisons are only conditions; no chained comparisons. Parentheses group arithmetic.
+Empty program/blocks allowed. No standalone block statement. Comparisons only in conditions; exactly one comparison per condition. Parentheses group arithmetic, not comparisons. Binary arithmetic associates left; unary minus binds most tightly. Semicolons mandatory after assignments and print, absent after control blocks.
 
 ## Semantics
-Values are signed 32-bit integers. Arithmetic wraps modulo 2^32 with signed interpretation; comparisons are signed. Literal tokens must fit 0..2147483647; express minimum integer as -2147483647 - 1. Unary minus wraps. Assignment creates or updates a program-global variable; blocks do not create scopes. Evaluate operands left to right. Reading a variable before assignment is rejected by conservative definite-assignment validation: sequential assignments add names; if/while bodies inherit incoming names but do not guarantee new names outside the block. Condition is evaluated before each while iteration. Print emits one decimal signed integer per line. No else, break, functions, division, strings or implicit declarations beyond assignment.
+All values are signed i32. Arithmetic wraps modulo 2^32; compare signed values. Evaluate operands left to right. Minimum integer can be expressed as -2147483647 - 1. Examples: 2+3*4=14; (2+3)*4=20; 8-3-2=3; 2147483647+1=-2147483648; 65536*65536=0; negating minimum wraps to itself.
 
-## AST
-Program(statements); Assign(name, value); Print(value); If(condition, body); While(condition, body); Integer(value); Variable(name); Unary(operator, operand); Binary(operator, left, right); Compare(operator, left, right). Each node has a source span (start/end offset, line and column). Preserve spans during optimization.
+Assignment evaluates RHS before writing LHS; first assignment creates a global variable, later assignment updates it. Blocks share runtime environment. Static definite assignment is conservative: validate sequentially, require every read in incoming assigned set; add LHS after validating RHS; validate condition with incoming set; validate body with copy; discard newly assigned names after if/while. Thus x=x+1 fails if x absent, and if (1==1) { x=1; } print x; fails unless x was initialized before the if. Existing variables may be updated inside blocks. This rule intentionally avoids control-flow proofs.
 
-## Trace and errors
-Record ordered events for assignments, prints and condition evaluations, including source span, variable snapshot, optional output and condition result. Snapshots are copies. Invalid character, invalid syntax and uninitialized variable are distinct diagnostics. Browser runs enforce a configurable execution budget; exceeding it is a host execution error, not a new language feature.
+If executes body once when condition true; while reevaluates condition before each iteration. Print emits signed decimal integer and newline. No truthiness coercion or boolean variables. No strings, functions, division, else, break, arrays or floats.
 
-## Example
-```astra
-stars = 3;
-boost = 2 + 2;
-energy = stars * boost;
-while (energy > 0) {
-  print energy;
-  energy = energy - 2;
-}
-```
-Expected output: 12, 10, 8, 6, 4, 2.
+## AST and optimization
+Program, Assign, Print, If, While, Integer, Variable, Unary, Binary, Compare; fields and spans per API_CONTRACTS. Fold constant arithmetic bottom-up with identical i32 semantics; optimized Integer nodes may be negative even though source INTEGER tokens are nonnegative. Do not fold variable reads, remove statements or alter control flow. Preserve original spans and original AST. Compare outputs and final state, not source expression text.
+
+## Errors and trace
+Fail on invalid characters, range violations, syntax errors and unassigned reads. Runtime resource limits are host errors. Trace every assignment, print and condition evaluation including false loop exit, per API_CONTRACTS. No fabricated partial success.

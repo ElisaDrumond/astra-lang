@@ -1,6 +1,6 @@
-# Stardust UI — Astra Design System
+# Stardust UI
 
-Status: visual baseline. Theme: cozy space girl, kawaii anime, playful pastel technology. Brand: Astra — Where Code Sparkles. Mascot: Daijin, Chief Sparkle Officer.
+Approved direction: cozy space girl, kawaii anime, pastel technology. Astra — Where Code Sparkles. Daijin — Chief Sparkle Officer. Use actual artwork from assets, especially mascot/individual, brand and characters. No generic replacement art.
 
 ## Tokens
 | Token | Value |
@@ -10,24 +10,33 @@ Status: visual baseline. Theme: cozy space girl, kawaii anime, playful pastel te
 | Butter Yellow | #FFE77A |
 | Baby Blue | #9ED9FF |
 | Lavender | #C9A7FF |
-| Deep Purple | #6B4ACB |
+| Deep Purple / primary | #6B4ACB |
+| Surface | #FFF9FC |
+| Background | #F7EDFF |
+| Text | #45316E |
+| Success surface | #DFF5E8 |
+| Warning surface | #FFE77A |
+| Error surface | #FFDBE8 |
+| Primary hover | #5938B5 |
+| Primary pressed | #482A96 |
+| Disabled surface | #CBBDE0 |
 
-Use near-white pink surfaces and dark plum text; pastel colors are accents, not low-contrast body text. Poppins headings, Nunito interface, Fira Code editor with system fallbacks. Rounded cards, subtle shadows, generous spacing, stars and orbit motifs. Use visible focus rings and respect reduced-motion preferences. Optional night theme uses deep purple surfaces rather than gray.
+Use semantic CSS custom properties; dark text on light pastel surfaces. Verify text contrast (target WCAG AA), including syntax colors and disabled controls; no color-only statuses. Poppins headings, Nunito UI, Fira Code monospace with fallbacks. Proposed size scale: 12 metadata, 14 UI/code, 16 body, 20 section, 28 hero (px); code line height 1.6. Spacing 4/8/12/16/24/32/48px; radius 8/12/16/24/32px; subtle lavender shadows. Visible focus outline, hover/pressed/disabled states, minimum 44px touch targets where practical.
 
 ## Components
-AppShell, BrandHeader, Navigation, CodeEditor, PipelineStepper, ArtifactTabs, CosmicConsole, TraceTable, AstTree, OptimizationDiff, DiagnosticPanel, DaijinStatus, ExampleCard. Technical labels remain visible alongside themed names. All controls must work by keyboard; errors include line/column and actionable technical text.
+AppShell and BrandHeader: logo, navigation, pastel gradient accents. CodeEditor: editable monospace surface, line numbers where practical, clear focus; dark plum text, deep pink keywords, deep purple identifiers, blue numeric literals, muted comments; ensure contrast. PipelineStepper: actual stages only. ArtifactTabs: keyboard accessible and selected state. CosmicConsole: deep purple surface, light text, separate diagnostics. TraceTable: scrollable with headers. AstTree: nested expandable nodes. OptimizationDiff: before/after and clear labels. DiagnosticPanel: code, span and technical message. ExampleCard: name and description. DaijinStatus: image, message and actual state. Layout and flows in PLAYGROUND.md.
 
-## Mascot state mapping
-Paths relative to assets/mascot/individual/:
-- daijin-welcome.png: idle — Ready for a cosmic adventure?
-- daijin-coding.png: processing — Reading your little constellation...
-- daijin-confused.png: diagnostic — Oh no! A star is out of place.
-- daijin-rocket.png: WASM generation — Preparing for liftoff!
-- daijin-success.png: successful execution — Purr-fect execution!
-- daijin-excited.png: successful build.
-- daijin-sleeping.png: idle/inactivity.
-- daijin-cool.png: optional easter egg.
-- daijin-love.png: acknowledgments.
-- daijin-hug-star.png and daijin-badge.png: decorative use.
+## Mascot mapping
+Relative to assets/mascot/individual/:
+- daijin-welcome.png — idle; Ready for a cosmic adventure?
+- daijin-coding.png — processing; Reading your little constellation...
+- daijin-confused.png — error; Oh no! A star is out of place.
+- daijin-rocket.png — WASM running; Preparing for liftoff!
+- daijin-success.png — execution success; Purr-fect execution!
+- daijin-excited.png — completed build.
+- daijin-sleeping.png — optional idle.
+- daijin-cool.png — optional easter egg.
+- daijin-love.png — acknowledgement.
+- daijin-hug-star.png, daijin-badge.png — decorations.
 
-Use original brand and character images from assets/brand and assets/characters. See assets/README.md for catalog. Preserve image proportions; use meaningful alt text or empty alt for decorations. Never let animation obscure code or suggest success before execution completes.
+Use original proportions; decorative stickers get empty alt text, meaningful art descriptive alt. Keep code legible, no decoration behind text. Respect prefers-reduced-motion. Optional dark mode uses plum/purple surfaces, not gray; optional animations never block interaction. Footer banner replacement is pending approved file upload; retain current README art until then.

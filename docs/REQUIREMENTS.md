@@ -1,29 +1,25 @@
-# Academic Requirements Traceability
+# Academic requirements traceability
 
-Source: Jala University Programming Languages Capstone Final — MiniLang Toolchain. Due December 16, 2026, 23:59; 200 points. Individual English defense, 5–10 minutes. All rows below are planned, not verified.
+Jala University Programming Languages Capstone Final, MiniLang Toolchain. Due December 16, 2026, 23:59; 200 points. Individual live defense in English, 5–10 minutes. All statuses planned until actual evidence is linked.
 
-| ID | Requirement | Planned implementation | Evidence |
+| ID | Requirement | Implementation / verification | Evidence |
 |---|---|---|---|
-| R01 | Own language, inspiration, syntax and limits | LANGUAGE.md | PDF syntax and example |
-| R02 | At least five language features | All eight listed features | Parser/interpreter tests |
-| R03 | Three variables, arithmetic, comparison, loop, print | Main fixture | Source and output |
-| R04 | Internal representation | Shared AST | AST diagram and actual tree |
-| R05 | Interpreter with state trace | Interpreter | Terminal output and trace |
-| R06 | C/C++ target in Part 3 | C generator | Complete C and execution |
-| R07 | Python/C# target in deliverables and rubric | Python generator | Complete Python and execution |
-| R08 | Optimization before/after, equivalence | Constant folding | AST diff and output comparison |
-| R09 | WAT/WASM locals, initialization, multiplication, loop, subtraction | WAT generator and WABT | WAT and binary |
-| R10 | Execute WASM in browser | Playground worker | Real screenshot and output |
-| R11 | Automated interpreter, transpilation, WASM and packaging | npm scripts | Build log and commands |
-| R12 | Technical reflection | Report | Five questions answered |
-| R13 | PDF with source excerpts, explanation, trace and screenshots | Academic report | Final PDF |
-| R14 | English live defense | Short demo and slides | Rehearsed script |
+| R01 | Own language, inspiration, syntax, limits | LANGUAGE; T01–T06 | PDF syntax |
+| R02 | At least five features | All eight; T03–T08 | Source/tests |
+| R03 | Three variables, arithmetic, loop, comparison, print | Main fixture; T08 | Actual output |
+| R04 | Internal representation | AST; T03–T04 | Actual tree |
+| R05 | Interpreter and trace | T07–T11 | Terminal and trace |
+| R06 | C/C++ in Part 3 | C generator; T13 | Complete generated C |
+| R07 | Python/C# in deliverables/rubric | Python generator; T13 | Complete generated Python |
+| R08 | Optimization before/after, preserved meaning | T12 | Actual diff/equivalence |
+| R09 | WAT/WASM locals, initialization, multiplication, loop, subtraction | T14 | Module/binary |
+| R10 | Browser WASM execution | T15 | Actual browser screenshot |
+| R11 | Automated flow and distribution | T16 | Commands/build log |
+| R12 | Five technical reflection questions | Report | Written answers |
+| R13 | PDF with title/name, source, explanations, trace, screenshots | Academic standard | Final PDF |
+| R14 | English live defense | Demo/script | Rehearsal |
 
-## Rubric priorities
-Interpreter correctness and trace; equivalent target code; coherent WAT; automated build; semantics-preserving optimization; reflection linking OOP, compilers, Babel, WebAssembly, bundlers and paradigms.
+See TESTING.md for test IDs. Link actual evidence and status after implementation. No invented pass counts.
 
-## Verification
-Check arithmetic precedence, reassignment, nested blocks, if false/true, zero and multiple loop iterations, signed comparisons, i32 overflow, invalid syntax, undefined reads, timeout and backend output agreement. Capture only actual executions; keep failed or unavailable checks explicit.
-
-## Reflection prompts
-Compare interpreting, transpiling and WASM compilation; explain the hardest stage; identify AST transformation as analogous to Babel; explain build/bundler roles; propose future improvements. Do not invent personal learning outcomes before implementation.
+## Reflection and rubric
+Explain hardest stage and why; compare advantages/disadvantages of interpreting, transpiling and compiling to WASM; relate AST-based transformation to Babel; explain build automation versus bundling; propose improvements. Connect OOP/module design and imperative paradigm to course concepts. Explain direct WAT lowering rather than imply C was compiled to WASM. Cover both inconsistent target-language requirements. Capture source, trace, before/after optimization, generated C/Python/WAT, actual browser WASM and build execution. PDF is primary submission; repository link is supplementary. Use Brazilian Portuguese academic format, code in monospaced blocks and only real screenshots.

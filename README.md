@@ -1,33 +1,48 @@
 <div align="center">
-  <img src="assets/brand/astra-logo.png" alt="Astra" width="360">
-  <h1>Astra Language</h1>
-  <em>Where Code Sparkles ✦</em>
-  <p>A cozy, playful educational programming language and toolchain.</p>
-  <img src="assets/mascot/individual/daijin-welcome.png" alt="Daijin, our astronaut cat mascot" width="140">
+<img src="assets/brand/astra-logo.png" alt="Astra" width="360">
+<h1>Astra Language</h1>
+<p><em>Where Code Sparkles ✦</em></p>
+<p>A cozy, playful educational language and toolchain.</p>
+<img src="assets/mascot/individual/daijin-welcome.png" alt="Daijin, astronaut cat" width="140">
 </div>
 
 ## About
-Astra explores how source code becomes executable behavior through lexical analysis, parsing, interpretation, optimization, source translation and WebAssembly. Built as an individual Programming Languages capstone at Jala University by Elisa Samara de Jesus Viana Drumond.
+Astra demonstrates lexical analysis, recursive descent parsing, AST interpretation, constant folding, source-to-source translation and WebAssembly. Individual Programming Languages capstone at Jala University by Elisa Samara de Jesus Viana Drumond.
 
-**Status:** design and specification phase. The toolchain and playground are planned; no working compiler or passing tests are claimed yet.
+**Status:** specification phase. Commands and features below are planned, not yet verified.
 
-## Planned features
-- Integer language with arithmetic, comparisons, assignments, if, while and print.
-- Shared AST, interpreter and execution trace.
-- Constant folding, C/Python translation and WAT/WASM generation.
-- Browser playground with Stardust UI and Daijin.
-- Automated npm build and reproducible tests.
+## A little Astra program
+```astra
+base = 3;
+factor = 2 + 2;
+energy = base * factor;
+while (energy > 0) {
+  print energy;
+  energy = energy - 2;
+}
+if (energy == 0) {
+  print 0;
+}
+```
+Expected output: 12, 10, 8, 6, 4, 2, 0 (one value per line).
+
+Source → tokens → AST → validation → interpreter / optimizer → C, Python, WAT → WASM. The browser playground exposes the actual artifacts and execution, with Stardust UI and Daijin.
+
+## Planned workflow
+After implementation: Node.js 22, npm ci, npm run test, npm run build, npm run dev. See [build contract](docs/BUILD.md).
 
 ## Documentation
 - [Specification](docs/SPECIFICATION.md)
 - [Language reference](docs/LANGUAGE.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [API contracts](docs/API_CONTRACTS.md)
+- [Playground](docs/PLAYGROUND.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
+- [Testing](docs/TESTING.md)
+- [Build](docs/BUILD.md)
 - [Academic requirements](docs/REQUIREMENTS.md)
+- [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
 - [Agent instructions](AGENTS.md)
-- [Asset catalog](assets/README.md)
-
-## Getting started
-Implementation and runnable commands will be added as the toolchain is built. The intended workflow is npm install, npm run test, npm run build and npm run dev.
+- [Assets](assets/README.md)
 
 <div align="center"><img src="assets/characters/astra-girl.png" alt="Astra anime programmer and Daijin" width="420"><p>Powered by logic. Supervised by Daijin.</p></div>

@@ -1,43 +1,70 @@
 # Astra Architecture
 
-Status: proposed baseline.
+Proposed v0.1 implementation baseline.
 
-## Pipeline
 ```mermaid
 flowchart TD
-  S[Source] --> L[Lexer]
-  L --> P[Parser]
-  P --> A[AST]
-  A --> V[Semantic validation]
-  V --> I[Interpreter and trace]
-  V --> O[Constant folding]
-  O --> C[C generator]
-  O --> PY[Python generator]
-  O --> W[WAT generator]
-  O --> J[Optimized interpreter]
-  W --> B[WABT assembler]
-  B --> R[Browser WASM runtime]
+ S[Source] --> L[Lexer]
+ L --> P[Parser]
+ P --> A[AST]
+ A --> V[Semantic validation]
+ V --> I[Interpreter and trace]
+ V --> O[Constant folding]
+ O --> J[Optimized interpreter]
+ O --> C[C generator]
+ O --> PY[Python generator]
+ O --> W[WAT generator]
+ W --> B[WABT assembler]
+ B --> R[WASM runtime]
 ```
 
-## Layout
-- src/core/lexer, parser, ast, semantic, interpreter, optimizer, diagnostics
-- src/core/transpilers/c and python; src/core/wasm
-- src/core/toolchain.ts: orchestration facade
-- src/cli/: Node filesystem and CLI adapters
-- src/playground/: React views, components, workers and styles
-- assets/: original artwork and individual PNGs
-- examples/, tests/, scripts/, docs/, dist/ (generated, ignored)
+## Modules
+| Path | Responsibility |
+|---|---|
+| src/core/lexer | Tokenize, spans, lexical diagnostics |
+| src/core/parser | Recursive descent, precedence, AST creation |
+| src/core/ast | Readonly discriminated node types |
+| src/core/semantic | Definite assignment and name collection |
+| src/core/interpreter | Environment, i32 arithmetic, trace, budgets |
+| src/core/optimizer | Pure bottom-up constant folding and records |
+| src/core/transpilers/c | Standalone C generation |
+| src/core/transpilers/python | Standalone Python generation |
+| src/core/wasm | WAT generation and separate WABT adapter |
+| src/core/toolchain.ts | Orchestrate pipeline; no UI or filesystem |
+| src/cli | Node input/output and exit codes |
+| src/playground | React UI, workers, state and styles |
+| examples, tests, scripts, assets, docs | Fixtures, verification, automation, artwork, specifications |
 
-Core code must not import React, DOM or Node filesystem APIs. Use TypeScript discriminated unions for AST and classes or explicit interfaces for lexer, parser, interpreter and generators. Keep state per invocation, no shared mutable globals.
+Core imports no DOM, React or Node filesystem APIs. Use explicit interfaces/classes where they clarify responsibilities and OOP concepts, not unnecessary inheritance. No global mutable execution state. API_CONTRACTS.md defines data contracts.
 
-## Contracts
-parse(source) returns AST and tokens or structured diagnostics; validate(ast) checks definite assignment; interpret(ast, options) returns output, final variables and trace; optimize(ast) returns a new AST and transformation records; generateC/Python/Wat(ast) return complete text; assembleWat(wat) returns bytes. Toolchain facade coordinates these and never fabricates output.
+## Backend lowering
+Collect variable names deterministically and map to safe generated identifiers v0, v1, etc. Preserve program-global storage; do not accidentally introduce target block scopes. Parenthesize generated expressions. JavaScript uses signed bitwise coercion for addition/subtraction/negation and Math.imul for multiplication. Python wraps every arithmetic operation using signed i32 helper. C stores uint32_t, performs arithmetic using uint64_t intermediates then converts to uint32_t (avoiding signed overflow even on unusual integer-promotion targets); signed interpretation uses int64_t and subtracts 4294967296 for high bit set; compare signed values and print with portable inttypes format macros. Declare locals upfront; validator prevents uninitialized reads.
 
-## Backend equivalence
-Use Math.imul and signed bitwise coercion for JavaScript arithmetic. Python emits an i32 helper and wraps every arithmetic expression. C must avoid signed overflow and implementation-defined unsigned-to-signed casts: use uint32_t storage/arithmetic and an int64_t signed conversion helper (subtract 4294967296 for high-bit values), signed comparisons and portable formatted output. Mangle identifiers consistently to avoid target keywords. WASM uses i32 locals, i32.add/sub/mul, signed comparisons, structured block/loop/br_if and imported env.print(i32); export run. Declare all locals before instructions; validation ensures initialized reads.
+WAT module imports env.print with i32 parameter and exports run with no parameters/results. Declare i32 locals upfront. Assign via local.set, read local.get; literals i32.const; arithmetic i32.add/sub/mul; unary minus 0 minus operand; comparison i32.gt_s/lt_s/eq. If uses structured if/end. While uses uniquely labeled block/loop, condition then i32.eqz and br_if exit, body then br loop. Example for x=2; while(x>0){print x; x=x-1;}:
+```wat
+(module
+  (import "env" "print" (func $print (param i32)))
+  (func (export "run") (local $v0 i32)
+    i32.const 2
+    local.set $v0
+    block $exit0
+      loop $loop0
+        local.get $v0
+        i32.const 0
+        i32.gt_s
+        i32.eqz
+        br_if $exit0
+        local.get $v0
+        call $print
+        local.get $v0
+        i32.const 1
+        i32.sub
+        local.set $v0
+        br $loop0
+      end
+    end))
+```
+This is illustrative, not generated evidence. WABT assembles WAT into bytes; browser instantiates with host print callback. Use fresh instance each run and actual ordered output.
 
-## Execution safety
-Run browser interpretation and WASM in terminable workers; cap trace/output and execution steps, with wall-clock timeout for WASM. Never eval source or generated JS. Native C/Python execution is local verification only, with timeouts. No remote arbitrary code execution.
-
-## Build contract
-npm install (or npm ci once lockfile exists); npm run test; npm run toolchain generates trace, C, Python, WAT and WASM under dist/toolchain; npm run build runs toolchain and Vite production build, keeping outputs in separate directories; npm run dev starts playground. Document actual commands once implemented. Include a deterministic fixture and compare original/optimized interpreter, Python, C and browser WASM outputs; external compiler availability must be explicitly reported.
+## Safety and equivalence
+Interpreter budgets and worker timeout per API_CONTRACTS. WASM has wall-clock worker termination and host print cap; no claim of identical instruction counting across backends. C/Python are generated for local execution, not browser eval. Native verification with timeouts. Compare ordered stdout across all available targets, interpreter final state before/after optimization. Build and test contracts in BUILD and TESTING.

@@ -1,14 +1,9 @@
-# Agent Instructions — Astra
+# Agent instructions — Astra
 
-Read docs/SPECIFICATION.md, LANGUAGE.md, ARCHITECTURE.md, DESIGN_SYSTEM.md and REQUIREMENTS.md before changing code. This is an individual educational capstone; keep solutions understandable and explain decisions. Documentation and source identifiers in English; academic report in Brazilian Portuguese; defense in English.
+Read README.md and every document in docs/ before implementation, plus assets/README.md. Use LANGUAGE.md as authority for semantics, API_CONTRACTS.md for interfaces, BUILD.md for commands, DESIGN_SYSTEM.md and PLAYGROUND.md for UI, TESTING.md for verification and REQUIREMENTS.md for academic coverage. SPECIFICATION.md defines scope; IMPLEMENTATION_PLAN.md defines gates. If documents conflict, report the conflict rather than silently inventing behavior.
 
-## Priorities
-1. Correct lexer/parser/AST and semantic validation.
-2. Interpreter and accurate trace.
-3. Constant folding, C/Python generators and complete WAT/WASM.
-4. Reproducible build and tests.
-5. Real playground integration and visual polish.
+Work one gate at a time. Inspect existing files and git status; preserve user work and artwork. Create a short plan, implement, run checks and report exact commands/results, changed files, limitations and suggested conventional commit. Do not push automatically, rewrite history or modify unrelated files. English code/docs; Portuguese academic report; English defense.
 
-Follow specified signed i32 semantics across targets. Use small modules, strict TypeScript, explicit types, deterministic tests and meaningful diagnostics. Core stays independent of platform adapters. Do not use eval. Bound browser execution. Preserve user artwork and visual tokens. Never replace real execution with hardcoded results; label mockups clearly. Do not claim tests passed unless executed. Do not commit secrets, node_modules or generated dist files. Keep changes scoped; document deviations and update tests/specs when behavior changes.
+Use strict TypeScript, small modules, discriminated unions, immutable AST/trace, explicit diagnostics and deterministic tests. Core imports no React, DOM or Node filesystem APIs. Use i32 semantics consistently, safe identifier mangling and definite assignment. Never eval source. Browser runs in terminable workers with resource limits. No simulated execution or invented screenshots. Do not claim tests passed if unrun. Do not commit secrets, node_modules or dist. Commit lockfile.
 
-Before completion, run available checks, report commands/results and unresolved limitations. Use conventional commits. Do not push unrelated changes or rewrite history. Prioritize rubric requirements over optional features.
+Prioritize interpreter, trace, constant folding, both source targets, real WASM, automated build and academic evidence. Preserve approved pastel anime design; no placeholder mascot or generic dark IDE. Defer optional rich editor, animation, dark mode and easter eggs if deadline threatens. No accounts, database, backend or extra language features. If changing a normative rule, update associated specs and tests together.
