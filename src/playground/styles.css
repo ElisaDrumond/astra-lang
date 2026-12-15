@@ -909,3 +909,154 @@ footer {
   fill: #fff0bd;
   stroke: #ccb567;
 }
+
+/* Midnight Stardust: plum surfaces with bright pastel syntax accents. */
+.app-shell {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--ink);
+}
+.theme-toggle {
+  white-space: nowrap;
+}
+.app-shell[data-theme='midnight'] {
+  --background: #21182f;
+  --surface: #30223f;
+  --ink: #f5e9ff;
+  --border: #574269;
+  --primary: #7955ca;
+  color-scheme: dark;
+}
+[data-theme='midnight'] button {
+  background: #433154;
+  color: var(--ink);
+}
+[data-theme='midnight'] button:hover:not(:disabled) {
+  background: #58416d;
+}
+[data-theme='midnight'] button[aria-pressed='true'] {
+  background: #594076;
+  border-color: #c9a7ff;
+}
+[data-theme='midnight'] .primary {
+  background: #7955ca;
+  border-color: #a78bfa;
+  color: #fff9fc;
+}
+[data-theme='midnight'] .wasm-button {
+  background: #29465d;
+  border-color: #648dab;
+}
+[data-theme='midnight'] .hero,
+[data-theme='midnight'] .guide-hero,
+[data-theme='midnight'] .mascot {
+  background: linear-gradient(115deg, #50304c, #392850 55%, #263b54);
+  border-color: var(--border);
+}
+[data-theme='midnight'] .eyebrow,
+[data-theme='midnight'] .hero-sticker,
+[data-theme='midnight'] .guide-nav nav button span,
+[data-theme='midnight'] .stage span {
+  color: #d3b5ff;
+}
+[data-theme='midnight'] .muted,
+[data-theme='midnight'] .empty,
+[data-theme='midnight'] footer,
+[data-theme='midnight'] .editor-actions small {
+  color: #cbb8df;
+}
+[data-theme='midnight'] .file-tag,
+[data-theme='midnight'] .metrics div,
+[data-theme='midnight'] .guide-note,
+[data-theme='midnight'] th {
+  background: #433154;
+}
+[data-theme='midnight'] .metrics div:nth-child(2n) {
+  background: #513149;
+}
+[data-theme='midnight'] .stage {
+  border-color: var(--border);
+}
+[data-theme='midnight'] .code-editor,
+[data-theme='midnight'] .artifact-content pre,
+[data-theme='midnight'] .ast-scroll {
+  background-color: #261b36;
+  border-color: var(--border);
+}
+[data-theme='midnight'] .line-gutter {
+  background: #39294c;
+  border-color: var(--border);
+  color: #c3a9e6;
+}
+[data-theme='midnight'] .syntax-keyword {
+  color: #ff91c3;
+}
+[data-theme='midnight'] .syntax-number {
+  color: #9ed9ff;
+}
+[data-theme='midnight'] .syntax-operator {
+  color: #d3b5ff;
+}
+[data-theme='midnight'] .syntax-comment {
+  color: #b4a2cb;
+}
+[data-theme='midnight'] .syntax-preview {
+  color: var(--ink);
+}
+[data-theme='midnight'] .console {
+  background: #392651;
+  border: 1px solid var(--border);
+}
+[data-theme='midnight'] .console-grid > div,
+[data-theme='midnight'] .guide-article pre {
+  background: #21182f;
+}
+[data-theme='midnight'] .diagnostics {
+  background: #583049;
+  color: #ffe3ef;
+}
+[data-theme='midnight'] .safety-hint {
+  background: #493b29;
+  color: #ffe7a8;
+  border-color: #867044;
+}
+[data-theme='midnight'] .safety-result {
+  background: #25463d;
+  color: #dff5e8;
+}
+[data-theme='midnight'] .line-number.has-diagnostic {
+  background: #62344e;
+  color: #ffbfdb;
+}
+[data-theme='midnight'] .ast-node rect {
+  fill: #493564;
+  stroke: #b59bdf;
+}
+[data-theme='midnight'] .ast-node text {
+  fill: #fff0ff;
+}
+[data-theme='midnight'] .ast-integer rect,
+[data-theme='midnight'] .ast-variable rect {
+  fill: #28465e;
+  stroke: #8ac3eb;
+}
+[data-theme='midnight'] .ast-if rect,
+[data-theme='midnight'] .ast-while rect,
+[data-theme='midnight'] .ast-compare rect {
+  fill: #583049;
+  stroke: #e79cc2;
+}
+[data-theme='midnight'] .ast-binary rect,
+[data-theme='midnight'] .ast-unary rect {
+  fill: #4c3c2b;
+  stroke: #e0c16f;
+}
+[data-theme='midnight'] .ast-edge {
+  stroke: #b69adf;
+}
+[data-theme='midnight'] :focus-visible {
+  outline-color: #c9a7ff;
+}
+[data-theme='midnight'] .code-editor:focus-within {
+  outline-color: #c9a7ff;
+}

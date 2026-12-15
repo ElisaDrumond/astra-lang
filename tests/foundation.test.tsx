@@ -8,6 +8,8 @@ describe('Stardust shell', () => {
     expect(markup).toContain('<h1>Astra Language</h1>');
     expect(markup).toContain('Daijin, astronaut cat');
     expect(markup).toContain('Run All');
+    expect(markup).toContain('data-theme="daydream"');
+    expect(markup).toContain('Midnight Stardust dark theme');
     expect(markup).toContain('Safety Demo');
     expect(markup).toContain('Build, interpret, execute WASM and compare outputs.');
     expect(markup).toContain('Run Astra');

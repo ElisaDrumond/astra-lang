@@ -39,7 +39,7 @@ Relative to assets/mascot/individual/:
 - daijin-love.png — acknowledgement.
 - daijin-hug-star.png, daijin-badge.png — decorations.
 
-Use original proportions; decorative stickers get empty alt text, meaningful art descriptive alt. Keep code legible, no decoration behind text. Respect prefers-reduced-motion. Optional dark mode uses plum/purple surfaces, not gray; optional animations never block interaction. Use assets/brand/astra-footer.png as the panoramic documentation footer; preserve the original character artwork for other uses.
+Use original proportions; decorative stickers get empty alt text, meaningful art descriptive alt. Keep code legible, no decoration behind text. Respect prefers-reduced-motion. Daydream Stardust is the default light theme. Midnight Stardust is selectable in the header and uses plum surfaces (#21182F background, #30223F panels), bright pink keywords (#FF91C3), baby blue numbers (#9ED9FF) and lavender operators. Theme state is session-local and does not modify source or results; optional animations never block interaction. Use assets/brand/astra-footer.png as the panoramic documentation footer; preserve the original character artwork for other uses.
 
 ---
 

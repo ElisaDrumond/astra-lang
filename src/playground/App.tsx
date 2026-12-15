@@ -26,6 +26,7 @@ const REACTIONS = {
 export function App() {
   const state = usePlayground();
   const [view, setView] = useState<'playground' | 'guide'>('playground');
+  const [midnight, setMidnight] = useState(false);
   const { busy, run } = state;
   useEffect(() => {
     if (view !== 'playground') return;
@@ -48,7 +49,7 @@ export function App() {
     ? [success, 'Your universe is safe!']
     : REACTIONS[state.status];
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-theme={midnight ? 'midnight' : 'daydream'}>
       <header className="brand-header">
         <a href="#main" className="brand">
           <img src={logo} alt="Astra" />
@@ -81,6 +82,16 @@ export function App() {
             Star Guide
           </button>
         </nav>
+        <button
+          className="theme-toggle"
+          aria-label="Midnight Stardust dark theme"
+          aria-pressed={midnight}
+          onClick={() => {
+            setMidnight((previous) => !previous);
+          }}
+        >
+          {midnight ? '☀ Daydream' : '☾ Midnight'}
+        </button>
         <span className="version">v0.1 · MiniLang</span>
       </header>
       <main id="main">
