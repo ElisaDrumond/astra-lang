@@ -96,9 +96,14 @@ Stage 08 exports `generateWat(program: Program): string` from `src/core/wasm/gen
 
 `runWasm(bytes: Uint8Array, limits: Pick<Limits, 'maxOutput'> = DEFAULT_LIMITS): Promise<Result<readonly number[]>>` compiles and instantiates a fresh actual WebAssembly module, calls its run function and captures ordered signed output through env.print. The host enforces a nonnegative safe-integer output limit, default 10000. Invalid limits return R004; exceeding the print cap returns R001; compilation, linking, missing entry point or execution failure returns W002. Successful output is frozen; no failed execution returns a successful partial output. This low-level host adapter must be invoked in a terminable worker for user programs: print caps cannot stop silent loops. The browser worker timeout, cancellation, stale-result handling and browser proof are deferred to playground integration; no equivalent WASM instruction/trace counting is claimed.
 
+## Integrated toolchain
+
+Stage 09 adds `buildToolchain(source: string): Promise<Result<ToolchainArtifacts>>` in src/core/toolchain.ts. It performs tokenization, parsing, validation, bounded original interpretation, optimization, optimized target generation and WAT assembly. The result contains tokens, ast, optimizedAst, optimization, execution, c, python, wat and wasm. Expected failures short-circuit with the original diagnostic and no successful artifact payload. The core does not access the filesystem or execute the WASM artifact; hosts execute WASM separately under the required isolation policy.
+
 ## Functions
 | Function | Contract |
 |---|---|
+| buildToolchain(source) | Result of integrated artifacts and original execution |
 | tokenize(source) | Result of token array including EOF |
 | parse(tokens) | Result of Program; consumes EOF |
 | validate(program) | Result of validated Program; no mutation |

@@ -28,6 +28,8 @@ Stage 08 implementation review (December 15, 2026): TD-001–TD-009 remain open;
 
 Stage 08 final review (December 15, 2026): the deep-control assembly blocker was corrected and verified by 454 passing local tests and CI #24. TD-001–TD-009 remain open; no unrelated debt was marked resolved. Browser isolation and actual browser evidence remain required integration work.
 
+Stage 09 implementation review: TD-001–TD-009 remain open. CLI uses the already locked vite-node runner instead of adding tsx; no unrelated dependency upgrade was made. Verification remains pending.
+
 ## Maintenance
 
 Append findings with stable TD identifiers, origin, evidence, priority, status and proposed resolution. Use Open, In progress, Resolved or Deferred. For resolved items, record the implementing commit and actual verification; for deferred items, document the reason and residual risk. Do not duplicate existing entries.

@@ -33,8 +33,8 @@ flowchart TD
 | src/core/transpilers/python | Standalone Python generation |
 | src/core/transpilers/target-names.ts | Revalidation boundary and shared deterministic name mapping |
 | src/core/wasm | WAT generation, WABT assembly and bounded-output WASM host adapter |
-| src/core/toolchain.ts | Orchestrate pipeline; no UI or filesystem |
-| src/cli | Node input/output and exit codes |
+| src/core/toolchain.ts | Integrated frontend, interpretation, optimization and target generation |
+| src/cli | Node CLI, owned-directory cleanup and complete artifact publication |
 | src/playground | React UI, workers, state and styles |
 | examples, tests, scripts, assets, docs | Fixtures, verification, automation, artwork, specifications |
 

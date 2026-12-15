@@ -196,6 +196,10 @@ Remote verification: [Astra quality #24](https://github.com/ElisaDrumond/astra-l
 
 T14 is verified in the Node host. Browser worker termination, cancellation, stale-result handling, actual browser execution evidence (T15), CLI distribution (T16), and dependency security audit remain pending. No silent infinite loop is executed on the main test thread.
 
+## Stage 09 implementation — December 15, 2026
+
+Added integration tests for the canonical toolchain artifacts, real WASM output, diagnostic propagation, empty programs, deterministic generation, CLI artifact publication, stale-output removal and preservation of unrelated directories. Ten new standard tests are implemented; final results and coverage await CI/local verification. Build now invokes the CLI before Vite. The CLI uses the existing pinned vite-node 3.2.4 dependency as a direct development dependency instead of introducing a second TypeScript runner. No browser execution evidence is claimed.
+
 | ID | Test | Expected |
 |---|---|---|
 | T01 | Lexer keywords, identifiers, comments, CRLF, EOF | Correct kinds and spans |

@@ -9,7 +9,7 @@
 ## About
 Astra demonstrates lexical analysis, recursive descent parsing, AST interpretation, constant folding, source-to-source translation and WebAssembly. Individual Programming Languages capstone at Jala University by Elisa Samara de Jesus Viana Drumond.
 
-**Status:** Stage 08 adds direct WAT generation, WABT binary assembly and WebAssembly execution to the previously verified frontend, interpreter, optimizer and C/Python generators. Stage 08 is verified locally and in CI (454 distinct tests passed; 99.08% core line coverage). CLI distribution and browser playground remain planned.
+**Status:** Stage 08 adds direct WAT generation, WABT binary assembly and WebAssembly execution to the previously verified frontend, interpreter, optimizer and C/Python generators. Stage 08 is verified locally and in CI (454 distinct tests passed; 99.08% core line coverage). Stage 09 adds CLI distribution and automated build; verification is pending. Browser playground remains planned.
 
 ## A little Astra program
 ```astra
@@ -29,7 +29,7 @@ Expected output: 12, 10, 8, 6, 4, 2, 0 (one value per line).
 Source → tokens → AST → validation → interpreter / optimizer → C, Python, WAT → WASM. The browser playground exposes the actual artifacts and execution, with Stardust UI and Daijin.
 
 ## Foundation workflow
-Use Node.js 22 and npm 10: `npm ci`, `npm run test`, `npm run build`, `npm run dev`. On PowerShell systems that block `npm.ps1`, use `npm.cmd`. The current build produces only the web bundle; the final toolchain contract remains in [BUILD.md](docs/BUILD.md).
+Use Node.js 22 and npm 10: `npm ci`, `npm run test`, `npm run build`, `npm run dev`. On PowerShell systems that block `npm.ps1`, use `npm.cmd`. The build now generates ten toolchain artifacts in dist/toolchain and the web bundle in dist/web. Use `npm run toolchain -- [source.astra] [output-directory]` for a custom source and destination. See [BUILD.md](docs/BUILD.md).
 
 ## Documentation
 - [Specification](docs/SPECIFICATION.md)

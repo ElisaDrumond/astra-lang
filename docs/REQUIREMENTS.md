@@ -16,7 +16,7 @@ Stage 01 (December 15, 2026): the canonical source for R03 exists in `examples/m
 | R08 | Optimization before/after, preserved meaning | T12 folding and full execution/trace equivalence verified | tests/optimizer.test.ts; visual/report evidence planned |
 | R09 | WAT/WASM locals, initialization, multiplication, loop, subtraction | T14 verified in Node host | tests/wat.test.ts, tests/wasm-assembly.test.ts, tests/wasm-runtime.test.ts |
 | R10 | Browser WASM execution | T15 | Actual browser screenshot |
-| R11 | Automated flow and distribution | T16 | Commands/build log |
+| R11 | Automated flow and distribution | T16 implementation; verification pending | tests/toolchain.test.ts, tests/cli.test.ts; build log pending |
 | R12 | Five technical reflection questions | Report | Written answers |
 | R13 | PDF with title/name, source, explanations, trace, screenshots | Academic standard | Final PDF |
 | R14 | English live defense | Demo/script | Rehearsal |
