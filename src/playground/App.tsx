@@ -72,11 +72,24 @@ export function App() {
                 <label htmlFor="source" className="sr-only">Astra source code</label>
                 <textarea id="source" spellCheck={false} value={state.source} onChange={(event) => state.invalidate(event.target.value)} />
                 <div className="editor-footer"><span>{state.source.split('\n').length} lines · Astra v0.1</span><span>UTF-8</span></div>
-                <div className="controls">
-                  <button className="primary" disabled={state.busy} onClick={() => void state.run()}>▶ Run Astra</button>
-                  <button className="wasm-button" disabled={state.busy || !state.artifacts} onClick={() => void state.runBinary()}>Run WASM ↗</button>
+                <div className="execution-options" aria-label="Execution modes">
+                  <button className="primary execution-mode" disabled={state.busy} onClick={() => void state.run(true)}>
+                    <strong>✦ Run All</strong>
+                    <small>Build, interpret, execute WASM and compare outputs.</small>
+                  </button>
+                  <button className="execution-mode" disabled={state.busy} onClick={() => void state.run()}>
+                    <strong>▶ Run Astra</strong>
+                    <small>Interpret source and generate compiler artifacts.</small>
+                  </button>
+                  <button className="wasm-button execution-mode" disabled={state.busy || !state.artifacts} onClick={() => void state.runBinary()}>
+                    <strong>Run WASM ↗</strong>
+                    <small>Execute the compiled binary from the current build.</small>
+                  </button>
+                </div>
+                <div className="controls editor-actions">
                   <button disabled={state.busy} onClick={() => state.selectExample(state.example)}>Reset</button>
                   <button disabled={!state.busy} onClick={state.stop}>Stop ■</button>
+                  {!state.artifacts && <small>Run Astra first to unlock standalone WASM execution.</small>}
                 </div>
               </>
             )}

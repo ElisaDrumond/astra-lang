@@ -43,7 +43,7 @@ export function usePlayground() {
     setStatus('cancelled');
   }
 
-  async function run(): Promise<void> {
+  async function run(all = false): Promise<void> {
     const id = ++revision.current;
     setArtifacts(undefined);
     setWasmOutput(undefined);
@@ -60,7 +60,11 @@ export function usePlayground() {
       const result = outcome.reply.result;
       if (result.ok) {
         setArtifacts(result.value);
-        setStatus('ready');
+        if (all) {
+          await executeBinary(result.value);
+        } else {
+          setStatus('ready');
+        }
       } else {
         setDiagnostics(result.diagnostics);
         setStatus('error');
@@ -69,12 +73,15 @@ export function usePlayground() {
   }
 
   async function runBinary(): Promise<void> {
-    if (!artifacts) return;
+    if (artifacts) await executeBinary(artifacts);
+  }
+
+  async function executeBinary(current: ToolchainArtifacts): Promise<void> {
     const id = ++revision.current;
     setWasmOutput(undefined);
     setDiagnostics([]);
     setStatus('wasm');
-    const outcome = await client.run({ id, kind: 'wasm', bytes: artifacts.wasm });
+    const outcome = await client.run({ id, kind: 'wasm', bytes: current.wasm });
     if (id !== revision.current) return;
     if (outcome.kind === 'error') {
       setDiagnostics([outcome.diagnostic]);

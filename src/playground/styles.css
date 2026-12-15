@@ -174,3 +174,35 @@ footer { text-align: center; font-size: 12px; color: #6b5985; padding: 24px 0 6p
   .sidebar { grid-column: 1; grid-row: 3; }
   .editor-stack textarea { height: 240px; }
 }
+
+.execution-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.execution-mode {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  text-align: left;
+  padding: 10px;
+}
+.execution-mode small {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.editor-actions {
+  margin-top: 8px;
+  align-items: center;
+}
+.editor-actions small {
+  flex: 1;
+  font-size: 11px;
+  color: #6b5985;
+}
+@media (max-width: 680px) {
+  .execution-options {
+    grid-template-columns: 1fr;
+  }
+}

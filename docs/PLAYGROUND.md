@@ -8,6 +8,7 @@ Desktop: header with logo, Playground / Constellations / Star Guide navigation; 
 ## Controls and data
 | Control | Behavior |
 |---|---|
+| Run All | Primary action: build and interpret current source, then execute its binary in a separate worker and compare outputs; stop on build failure or cancellation |
 | Run Astra | Validate current source, interpret original, show real output and trace, optimize and generate artifacts |
 | Run WASM | Assemble current valid WAT and execute bytes in worker, show separate output and equivalence status |
 | Reset | Restore selected example, invalidate results and cancel pending run |
