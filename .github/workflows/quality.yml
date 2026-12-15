@@ -1,4 +1,4 @@
-name: Foundation quality
+name: Astra quality
 
 on:
   push:
@@ -22,4 +22,25 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm run test
+      - run: npm run test:coverage
+      - name: Summarize core coverage
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import { existsSync, readFileSync, appendFileSync } from 'node:fs';
+          const file = 'coverage/coverage-summary.json';
+          if (existsSync(file)) {
+            const { total } = JSON.parse(readFileSync(file, 'utf8'));
+            const rows = ['statements', 'branches', 'functions', 'lines']
+              .map(key => `| ${key} | ${total[key].pct}% |`).join('\n');
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+              `## Core coverage\n\n| Metric | Coverage |\n| --- | --- |\n${rows}\n\nThresholds: statements 90%, branches 85%, functions 90%, lines 90%.\n`);
+          }
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-coverage
+          path: coverage/
+          retention-days: 14
       - run: npm run build

@@ -4,6 +4,8 @@ Use Node.js 22 LTS and npm 10. Foundation provides strict TypeScript, React, Vit
 
 ## Foundation command availability
 
+Stage 07 coverage adds `npm run test:coverage` using @vitest/coverage-v8 3.2.7, matching Vitest 3.2.7. It enforces statements/lines/functions 90% and branches 85% and writes text, HTML, LCOV and JSON-summary reports to ignored `coverage/`. CI verifies thresholds, uploads the reports and summarizes actual metrics. See TESTING.md for measurement scope and evidence.
+
 Stage 01 provides `dev`, `lint`, `format`, `format:check`, `typecheck`, `test`, `build` and `preview`. Its build runs typechecking and the production web build into `dist/web` only. `toolchain` is intentionally unavailable until Stage 08; no compiler artifacts are generated yet. The table below preserves the final command contract, including the eventual toolchain step in `build`.
 
 Formatting commands cover the new workspace files. Existing documentation and artwork are excluded to preserve approved content; format changed documentation explicitly when appropriate.

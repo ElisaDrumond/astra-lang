@@ -24,6 +24,7 @@ Prioritize interpreter, trace, constant folding, both source targets, real WASM,
 - Group related changes across multiple files into a single logical commit. Commit boundaries must reflect intent, not file count. Never create one commit per file when all changes belong to the same task (for example, applying the same footer to multiple documents).
 - Use small, atomic local Conventional Commits (feat, fix, refactor, test, docs, style, perf, build, ci, chore), with English imperative subjects and meaningful scopes where useful. Include relevant tests with functional changes where practical. Inspect staged files; never stage unrelated user changes or secrets.
 - Run relevant checks before each commit; do not commit known broken increments as successful. Local intermediate commits for the authorized task are permitted without repeated approval. Never push, merge, force-push, delete branches or rewrite history without explicit permission.
+- Maintain V8 core coverage with `npm run test:coverage` alongside test counts at each gate. All executable src/core TypeScript files, including untested/new modules, must remain included. Exclude only documented type-only files; do not suppress executable lines to improve metrics. Enforce statements 90%, branches 85%, functions 90% and lines 90%; record actual metrics, exclusions and any explicitly justified threshold change. Preserve CI coverage reports and summary.
 
 ## Quality gates and evidence
 

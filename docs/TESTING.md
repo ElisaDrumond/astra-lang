@@ -1,5 +1,11 @@
 # Verification strategy
 
+## Core coverage contract
+
+`npm run test:coverage` measures all production `src/core/**/*.ts` with V8, including untested/new modules. Thresholds are statements 90%, branches 85%, functions 90%, lines 90%. Text, HTML, LCOV and JSON-summary reports go to ignored `coverage/`, outside lint/format inputs. The six exact type-only exclusions are `ast/nodes.ts`, `diagnostic.ts`, `source-span.ts`, `result.ts`, `lexer/token.ts` and `optimizer/optimization.ts` (all relative to src/core). `interpreter/execution.ts` remains included because it exports runtime constants. New executable modules must not be excluded. CI enforces thresholds and retains reports and a job summary.
+
+Stage 07 initial baseline, before target generation: all 322 existing tests passed; statements/lines 98.67%, branches 98.09%, functions 100%. The requested targets were met without lowering thresholds or adding artificial coverage tests.
+
 T01–T10 and T12 constant folding are verified through Stage 06. T11 source-size, parser-nesting and interpreter budgets are verified; browser responsiveness/termination and T13–T17 remain planned. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
 
 ## Stage 01 evidence — December 15, 2026
