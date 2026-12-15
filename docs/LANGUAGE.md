@@ -29,6 +29,10 @@ Assignment evaluates RHS before writing LHS; first assignment creates a global v
 If executes body once when condition true; while reevaluates condition before each iteration. Print emits signed decimal integer and newline. No truthiness coercion or boolean variables. No strings, functions, division, else, break, arrays or floats.
 
 ## AST and optimization
+Stage 03 clarifies the existing 128-level resource limit with two independent bounds. Active syntax depth starts at zero: entering a control body block, any arithmetic/condition parentheses, or a unary minus adds one until that construct closes. Program, assignment/print wrappers and precedence grammar functions add no syntax level. Condition parentheses close before the following body block opens.
+
+Recursive AST depth is also at most 128: Integer/Variable have depth zero; Unary/Binary/If/While add one to the maximum child depth; Compare, Assign, Print and Program forward the maximum child depth without adding a level (empty lists have depth zero). Parentheses create no extra node. This explicitly includes long left-associated binary chains in the nesting budget, preventing shallow-looking source from producing an unbounded recursive AST. Either bound exceeding 128 reports ASTRA-R003; it does not rebalance operators or change grammar/associativity. Sibling statement count and tree width are not nesting depth. Execution/resource budgets for later stages are unchanged.
+
 Program, Assign, Print, If, While, Integer, Variable, Unary, Binary, Compare; fields and spans per API_CONTRACTS. Fold constant arithmetic bottom-up with identical i32 semantics; optimized Integer nodes may be negative even though source INTEGER tokens are nonnegative. Do not fold variable reads, remove statements or alter control flow. Preserve original spans and original AST. Compare outputs and final state, not source expression text.
 
 ## Errors and trace
