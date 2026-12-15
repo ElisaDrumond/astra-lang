@@ -12,6 +12,7 @@ import { CodeEditor } from './CodeEditor';
 import { StarGuide } from './StarGuide';
 import { usePlayground } from './use-playground';
 import { isRunShortcut } from './shortcuts';
+import { readTheme, saveTheme } from './theme';
 
 const REACTIONS = {
   idle: [welcome, 'Ready for a cosmic adventure?'],
@@ -26,7 +27,10 @@ const REACTIONS = {
 export function App() {
   const state = usePlayground();
   const [view, setView] = useState<'playground' | 'guide'>('playground');
-  const [midnight, setMidnight] = useState(false);
+  const [midnight, setMidnight] = useState(() => readTheme() === 'midnight');
+  useEffect(() => {
+    saveTheme(midnight ? 'midnight' : 'daydream');
+  }, [midnight]);
   const { busy, run } = state;
   useEffect(() => {
     if (view !== 'playground') return;

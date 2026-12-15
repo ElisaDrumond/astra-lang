@@ -76,3 +76,14 @@ export function layoutAst(root: AstNode, maxNodes = 180, maxDepth = 18) {
     truncated,
   };
 }
+
+/** Fit the entire displayed graph within the available viewport. */
+export function fitAstZoom(
+  width: number,
+  height: number,
+  viewportWidth: number,
+  viewportHeight: number,
+): number {
+  if (width <= 0 || height <= 0 || viewportWidth <= 0 || viewportHeight <= 0) return 0.8;
+  return Math.min(1.6, viewportWidth / width, viewportHeight / height);
+}
