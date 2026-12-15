@@ -38,7 +38,7 @@ Program, Assign, Print, If, While, Integer, Variable, Unary, Binary, Compare; fi
 ## Errors and trace
 Fail on invalid characters, range violations, syntax errors and unassigned reads. Runtime resource limits are host errors. Trace every assignment, print and condition evaluation including false loop exit, per API_CONTRACTS. No fabricated partial success.
 
-Stage 05 implements signed i32 arithmetic, comparisons and interpreter execution. The canonical fixture produces output 12,10,8,6,4,2,0, final variables base=3/factor=4/energy=0, and 24 trace events. Stage 06 folds constant arithmetic only; its single canonical fold replaces factor's 2+2 with Integer 4, preserving all execution results and trace events. No target generation is implemented.
+Stage 05 implements signed i32 arithmetic, comparisons and interpreter execution. The canonical fixture produces output 12,10,8,6,4,2,0, final variables base=3/factor=4/energy=0, and 24 trace events. Stage 06 folds constant arithmetic only; its single canonical fold replaces factor's 2+2 with Integer 4, preserving all execution results and trace events. Stage 07 generates standalone C11 and Python 3 with the same i32 semantics and safe generated identifiers; WAT/WASM remains planned.
 
 Host resource clarification: in addition to step/output/trace budgets, cumulative snapshots are limited to 1000000 units (one per record plus one per variable entry, including final variables). Exact completion at any budget is allowed; excess returns ASTRA-R001 without successful partial output. Configuration and semantic execution-boundary errors are ASTRA-R004/R005 respectively. See API_CONTRACTS.md for accounting, spans and validation behavior. Browser timeout enforcement remains a later integration task.
 
