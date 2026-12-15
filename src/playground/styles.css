@@ -852,3 +852,60 @@ footer {
 .syntax-comment {
   color: #706383;
 }
+
+.ast-view-controls {
+  margin-bottom: 12px;
+}
+.ast-view-controls button[aria-pressed='true'] {
+  border-color: #c9a7ff;
+  background: #e8d8ff;
+}
+.ast-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.ast-scroll {
+  overflow: auto;
+  max-height: 440px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: #faf3ff;
+  background-image: radial-gradient(#c9a7ff66 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.ast-edge {
+  fill: none;
+  stroke: #9472be;
+  stroke-width: 1.5;
+}
+.ast-node rect {
+  fill: #e9daff;
+  stroke: #aa89d8;
+}
+.ast-node text {
+  fill: #45316e;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ast-node .ast-value {
+  font-size: 12px;
+  font-family: monospace;
+  font-weight: 400;
+}
+.ast-integer rect, .ast-variable rect {
+  fill: #dceeff;
+  stroke: #80b4db;
+}
+.ast-if rect, .ast-while rect, .ast-compare rect {
+  fill: #ffdfed;
+  stroke: #db92b5;
+}
+.ast-binary rect, .ast-unary rect {
+  fill: #fff0bd;
+  stroke: #ccb567;
+}

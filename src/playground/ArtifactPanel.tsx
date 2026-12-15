@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ToolchainArtifacts } from '../core/toolchain';
 import { archiveArtifacts } from './artifact-archive';
+import { AstDiagram } from './AstDiagram';
 
 const TABS = [
   'Tokens',
@@ -76,6 +77,7 @@ const FILENAMES: Record<Tab, string> = {
 export function ArtifactPanel({ artifacts }: { artifacts: ToolchainArtifacts | undefined }) {
   const [tab, setTab] = useState<Tab>('AST');
   const [notice, setNotice] = useState('');
+  const [astView, setAstView] = useState<'diagram' | 'details'>('diagram');
   const text = artifacts ? artifactText(tab, artifacts) : '';
   function download(): void {
     if (!artifacts) return;
@@ -159,7 +161,17 @@ export function ArtifactPanel({ artifacts }: { artifacts: ToolchainArtifacts | u
       ) : (
         <div className="artifact-content">
           {tab === 'AST' || tab === 'Optimized AST' ? (
-            <Tree name="Program" value={tab === 'AST' ? artifacts.ast : artifacts.optimizedAst} />
+            <>
+              <div className="controls ast-view-controls">
+                <button aria-pressed={astView === 'diagram'} onClick={() => { setAstView('diagram'); }}>Constellation map</button>
+                <button aria-pressed={astView === 'details'} onClick={() => { setAstView('details'); }}>Node details</button>
+              </div>
+              {astView === 'diagram' ? (
+                <AstDiagram program={tab === 'AST' ? artifacts.ast : artifacts.optimizedAst} />
+              ) : (
+                <Tree name="Program" value={tab === 'AST' ? artifacts.ast : artifacts.optimizedAst} />
+              )}
+            </>
           ) : tab === 'Trace' ? (
             <table>
               <thead>
