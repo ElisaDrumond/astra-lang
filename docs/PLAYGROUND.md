@@ -15,6 +15,7 @@ Desktop: header with logo, Playground / Constellations / Star Guide navigation; 
 | Stop | Terminate active worker and show cancelled state |
 | Example selection | Replace editor source and clear previous results |
 | Artifact tabs | Display actual tokens, AST, trace, optimization, C, Python, WAT and WASM output |
+| Download All | Export the ten current toolchain artifacts as a deterministic ZIP archive using STORE (uncompressed), preserving binary WASM bytes |
 | Copy/download | Copy displayed text or download actual generated artifact; disable when unavailable |
 
 Use a single canonical source state and revision/request ID. On edit, mark previous artifacts stale or clear them; disable WASM run until a successful current build. Disable conflicting actions while busy except Stop. Separate program stdout from diagnostics and UI messages. Never claim C/Python execution in browser; show generated source only unless external execution evidence exists.

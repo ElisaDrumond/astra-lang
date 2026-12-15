@@ -840,10 +840,11 @@ footer {
   background: #c9a7ff66;
 }
 .syntax-keyword {
-  color: #a72d70;
+  color: #b00058;
+  text-shadow: 0.25px 0 currentColor, -0.25px 0 currentColor;
 }
 .syntax-number {
-  color: #176e9b;
+  color: #075985;
 }
 .syntax-operator {
   color: #6b4acb;

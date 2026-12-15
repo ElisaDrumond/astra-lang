@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { ToolchainArtifacts } from '../core/toolchain';
+import { archiveArtifacts } from './artifact-archive';
 
 const TABS = [
   'Tokens',
@@ -91,6 +92,24 @@ export function ArtifactPanel({ artifacts }: { artifacts: ToolchainArtifacts | u
       URL.revokeObjectURL(url);
     }, 1000);
   }
+  function downloadAll(): void {
+    if (!artifacts) return;
+    try {
+      const zip = archiveArtifacts(artifacts);
+      const url = URL.createObjectURL(new Blob([Uint8Array.from(zip)], { type: 'application/zip' }));
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = 'astra-artifacts.zip';
+      anchor.click();
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+      }, 1000);
+      setNotice('Archive prepared: 10 artifacts.');
+    } catch {
+      setNotice('Unable to prepare the archive. Try downloading individual artifacts.');
+    }
+  }
+
   async function copy(): Promise<void> {
     try {
       await navigator.clipboard.writeText(text);
@@ -112,6 +131,9 @@ export function ArtifactPanel({ artifacts }: { artifacts: ToolchainArtifacts | u
           </button>
           <button disabled={!artifacts} onClick={download}>
             Download
+          </button>
+          <button className="primary" disabled={!artifacts} onClick={downloadAll}>
+            Download All · ZIP
           </button>
         </div>
       </div>
