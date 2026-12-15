@@ -31,3 +31,11 @@ Prioritize interpreter, trace, constant folding, both source targets, real WASM,
 - Add deterministic unit/integration tests alongside implementation, including negative and boundary cases, regression tests and cross-target equivalence per TESTING.md. Run applicable checks at each gate and the full available suite before reporting the gate complete. Configure GitHub Actions for clean installation and applicable quality checks once scripts are ready.
 - Maintain requirement-to-test/evidence traceability in REQUIREMENTS.md as features are verified. Distinguish planned, implemented and verified behavior. Record actual commands, exit codes, test counts and skipped checks; do not fabricate evidence. Update relevant docs only when behavior or contracts change.
 - End each session with a concise summary of completed scope, checks/results, commit hashes, blockers and the next recommended gate. Do not implement that next gate until asked.
+
+## Technical debt and final integration
+
+- Consult docs/TECHNICAL_DEBT.md at the start of each gate. Record newly identified non-blocking defects, risks, limitations and deferred improvements there before ending the session, using stable IDs and concise evidence, priority, status and proposed resolution. Avoid duplicate entries.
+- Fix blockers affecting correctness, security, required academic functionality or applicable quality gates within the current authorized scope; if blocked, report the issue explicitly. Never defer a known blocker merely to keep the schedule.
+- Defer non-blocking improvements to the final integration and quality review unless explicitly authorized earlier. Do not expand the current gate to resolve unrelated debt.
+- At final integration, review every open item, resolve or explicitly justify deferral, and record actual verification evidence before marking an item resolved. Never claim an unverified fix.
+- Group related debt-register updates with the relevant implementation/evidence commit; do not create a commit per entry.
