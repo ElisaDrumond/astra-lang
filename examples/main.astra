@@ -1,0 +1,10 @@
+base = 3;
+factor = 2 + 2;
+energy = base * factor;
+while (energy > 0) {
+  print energy;
+  energy = energy - 2;
+}
+if (energy == 0) {
+  print 0;
+}
