@@ -1,6 +1,6 @@
 # Astra Architecture
 
-v0.1 implementation baseline. Stage 02 implements the lexer and its shared contracts; later pipeline modules remain planned.
+v0.1 implementation baseline. Stages 02–03 implement the lexer, shared contracts, readonly AST and recursive descent parser; later pipeline modules remain planned.
 
 ```mermaid
 flowchart TD
@@ -37,6 +37,8 @@ flowchart TD
 | examples, tests, scripts, assets, docs | Fixtures, verification, automation, artwork, specifications |
 
 Core imports no DOM, React or Node filesystem APIs. Use explicit interfaces/classes where they clarify responsibilities and OOP concepts, not unnecessary inheritance. No global mutable execution state. API_CONTRACTS.md defines data contracts.
+
+`ast/nodes.ts` separates arithmetic Expression from Compare conditions. `parser/parse.ts` owns fresh per-call descent state and bounded AST depth bookkeeping; `parser/token-stream.ts` validates the typed input stream before descent. Binary chains are parsed iteratively with left associativity. LANGUAGE.md defines the shared nesting convention; no semantic validation or evaluation occurs in parsing.
 
 ## Backend lowering
 Collect variable names deterministically and map to safe generated identifiers v0, v1, etc. Preserve program-global storage; do not accidentally introduce target block scopes. Parenthesize generated expressions. JavaScript uses signed bitwise coercion for addition/subtraction/negation and Math.imul for multiplication. Python wraps every arithmetic operation using signed i32 helper. C stores uint32_t, performs arithmetic using uint64_t intermediates then converts to uint32_t (avoiding signed overflow even on unusual integer-promotion targets); signed interpretation uses int64_t and subtracts 4294967296 for high bit set; compare signed values and print with portable inttypes format macros. Declare locals upfront; validator prevents uninitialized reads.

@@ -6,10 +6,10 @@ Stage 01 (December 15, 2026): the canonical source for R03 exists in `examples/m
 
 | ID | Requirement | Implementation / verification | Evidence |
 |---|---|---|---|
-| R01 | Own language, inspiration, syntax, limits | Lexer T01–T02 verified; T03–T06 planned | tests/lexer.test.ts; PDF syntax planned |
+| R01 | Own language, inspiration, syntax, limits | T01–T04 syntax verified; T05–T06 and execution planned | tests/lexer.test.ts, tests/parser.test.ts; PDF planned |
 | R02 | At least five features | All eight; T03–T08 | Source/tests |
 | R03 | Three variables, arithmetic, loop, comparison, print | Main fixture; T08 | Actual output |
-| R04 | Internal representation | AST; T03–T04 | Actual tree |
+| R04 | Internal representation | Readonly AST and T03–T04 syntax verified | tests/parser.test.ts; report/tree UI planned |
 | R05 | Interpreter and trace | T07–T11 | Terminal and trace |
 | R06 | C/C++ in Part 3 | C generator; T13 | Complete generated C |
 | R07 | Python/C# in deliverables/rubric | Python generator; T13 | Complete generated Python |
@@ -24,6 +24,7 @@ Stage 01 (December 15, 2026): the canonical source for R03 exists in `examples/m
 Stage 02 (December 15, 2026): R01 has verified lexical rules and the source-size limit through 59 lexer tests (T01/T02 and the source-size portion of T11). R03's canonical fixture is tokenized but has not been executed. Parsing, semantic checks, runtime limits and all complete academic deliverables remain planned. See [Stage 02 verification](TESTING.md#stage-02-evidence--december-15-2026) for commands and results.
 
 See TESTING.md for test IDs. Link actual evidence and status after implementation. No invented pass counts.
+Stage 03 (December 15, 2026): R01 syntax and parser nesting safety and R04's internal AST representation are implemented and verified by 84 parser/AST tests (144 total). R02/R03 have canonical program parsing evidence, without semantic or execution verification. No complete academic deliverable is marked done. See [Stage 03 evidence](TESTING.md#stage-03-evidence--december-15-2026); interpreter-based T03 numerical assertions and T08 execution remain pending.
 
 ## Reflection and rubric
 Explain hardest stage and why; compare advantages/disadvantages of interpreting, transpiling and compiling to WASM; relate AST-based transformation to Babel; explain build automation versus bundling; propose improvements. Connect OOP/module design and imperative paradigm to course concepts. Explain direct WAT lowering rather than imply C was compiled to WASM. Cover both inconsistent target-language requirements. Capture source, trace, before/after optimization, generated C/Python/WAT, actual browser WASM and build execution. PDF is primary submission; repository link is supplementary. Use Brazilian Portuguese academic format, code in monospaced blocks and only real screenshots.

@@ -1,6 +1,6 @@
 # Verification strategy
 
-T01 and T02 are verified for Stage 02; T03–T17 remain planned. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
+T01/T02 and T03/T04 syntax structure are verified through Stage 03. Numerical execution for T03 and T05–T17 remain planned except the source-size/parser-nesting portions of T11. Use Vitest for unit and integration tests; real browser verification is mandatory for WASM. Use a deterministic fixture and report actual commands, exit codes, counts and any skipped external checks.
 
 ## Stage 01 evidence — December 15, 2026
 
@@ -37,11 +37,30 @@ Environment and dependency versions are unchanged from Foundation. Final verific
 
 Vitest and Vite ran outside the restricted filesystem sandbox, as in Foundation. No dependency installation or audit was required in Stage 02. The canonical fixture was tokenized, not executed. No parser, AST, semantic validation, interpreter, compiler artifacts, playground integration or browser evidence is implemented by this stage. CI is configured to run these checks but was not run remotely.
 
+## Stage 03 evidence — December 15, 2026
+
+`tests/parser.test.ts` adds 84 deterministic tests for readonly/type-separated AST contracts, all node kinds, the canonical fixture through the actual lexer, precedence and left associativity, unary/grouped expressions, control nesting, empty programs/bodies, comparisons, spans, first-error diagnostics and malformed token streams. T03 checks AST structure only; its numerical predictions have not been executed.
+
+T11 parser cases accept 127/128 syntax levels and exactly 128 binary levels, and reject 129 or combined excess with R003. Inputs with 10000 parentheses/unaries and 20000 arithmetic operands return diagnostics without stack overflow; a balanced 4096-leaf expression and 10000 sibling print statements parse successfully. Mixed syntax and recursive AST depth boundaries are tested. Runtime/worker/output budgets remain pending.
+
+Environment/dependencies are unchanged from Foundation. After correcting one test's off-by-one span expectation and expanding malformed-stream validation, final checks produced:
+
+| Command | Exit code | Actual result |
+|---|---|---|
+| `npm.cmd run lint` | 0 | No errors or warnings |
+| `npm.cmd run format:check` | 0 | All matched files conform |
+| `npm.cmd run typecheck` | 0 | Strict checks, including AST type assertions, pass |
+| `npm.cmd run test` | 0 | 3 files, 144 tests pass: 84 parser/AST + 59 lexer + 1 Foundation |
+| `npm.cmd run build` | 0 | Typecheck and web-only Vite build, 29 modules, dist/web |
+| `git diff --check` | 0 | No whitespace errors |
+
+Vitest/Vite required the same sandbox exception as prior stages. Existing 60 tests are preserved. CI success for Foundation/Lexer was reported by the user; Stage 03 CI has not run remotely. No semantic validation, execution, compiler artifacts, integration or new browser evidence is claimed.
+
 | ID | Test | Expected |
 |---|---|---|
 | T01 | Lexer keywords, identifiers, comments, CRLF, EOF | Correct kinds and spans |
 | T02 | Invalid character and 2147483648 | L001/L002 |
-| T03 | 2+3*4; (2+3)*4; 8-3-2; -2*3 | 14,20,3,-6 |
+| T03 | 2+3*4; (2+3)*4; 8-3-2; -2*3 | AST grouping verified; execution predictions 14,20,3,-6 pending |
 | T04 | Missing semicolon, brace, chained comparison | Parser diagnostic |
 | T05 | Read before assignment, self assignment on new name | S001 |
 | T06 | Assignment inside if/while then read outside | Reject unless initialized before block |
