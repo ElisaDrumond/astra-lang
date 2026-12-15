@@ -17,3 +17,10 @@ CLI accepts source path and output directory, defaults to examples/main.astra an
 Vite output is dist/web; configure outDir explicitly so it does not erase dist/toolchain. Import original assets through Vite or explicit static copy; verify paths in production preview. Browser WABT assembly runs in worker with bundler-compatible import; release WABT module resources after assembly. Serve via HTTP, not file://.
 
 Native verification examples (when tools installed): cc -std=c11 -Wall -Wextra dist/toolchain/program.c -o astra-demo; run executable; python3 dist/toolchain/program.py. Document Windows equivalents. No native compiler required for npm build. Ignore node_modules, dist, local logs and secrets; keep source, fixtures, lockfile and documentation committed.
+
+---
+
+<div align="center">
+  <img src="../assets/brand/astra-footer.png" alt="Astra programmer and Daijin in a cozy cosmic coding space" width="100%">
+  <p><em>Powered by logic. Supervised by Daijin.</em></p>
+</div>
