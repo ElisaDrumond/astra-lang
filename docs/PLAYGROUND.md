@@ -15,7 +15,7 @@ Desktop: header with logo, Playground / Constellations / Star Guide navigation; 
 | Stop | Terminate active worker and show cancelled state |
 | Example selection | Replace editor source and clear previous results |
 | Artifact tabs | Display actual tokens, AST, trace, optimization, C, Python, WAT and WASM output |
-| Download All | Export the ten current toolchain artifacts as a deterministic ZIP archive using STORE (uncompressed), preserving binary WASM bytes |
+| Download All | Export the ten current toolchain artifacts as a ZIP archive using STORE (uncompressed) and the local export timestamp, preserving binary WASM bytes |
 | Copy/download | Copy displayed text or download actual generated artifact; disable when unavailable |
 
 Use a single canonical source state and revision/request ID. On edit, mark previous artifacts stale or clear them; disable WASM run until a successful current build. Disable conflicting actions while busy except Stop. Separate program stdout from diagnostics and UI messages. Never claim C/Python execution in browser; show generated source only unless external execution evidence exists.
@@ -35,7 +35,7 @@ A user can load the main fixture, run it, see 12,10,8,6,4,2,0, inspect the trace
 
 ## Final polish
 
-The native editor overlays a tolerant presentation-only syntax scanner and preserves incomplete/invalid source. Ctrl/Command+Enter triggers Run All across the workspace. Executable guide examples can be loaded into the editor; grammar/architecture illustrations and combined safety examples are not executable actions. Both AST tabs support a constellation diagram and node details, with bounded graphical previews. Download All produces a deterministic uncompressed ZIP of ten complete current artifacts; individual downloads remain available. Daydream and Midnight apply to both workspaces, with storage-backed theme preference and safe fallback when storage is blocked.
+The native editor overlays a tolerant presentation-only syntax scanner and preserves incomplete/invalid source. Ctrl/Command+Enter triggers Run All across the workspace. Executable guide examples can be loaded into the editor; grammar/architecture illustrations and combined safety examples are not executable actions. Both AST tabs support a constellation diagram and node details, with bounded graphical previews. Download All produces an uncompressed ZIP of ten complete current artifacts with a shared local export timestamp (DOS format, two-second precision); individual downloads remain available. Artifact contents remain deterministic for the same source; ZIP metadata changes with export time. Daydream and Midnight apply to both workspaces, with storage-backed theme preference and safe fallback when storage is blocked.
 
 Manual release checklist: verify production-preview canonical output and equivalence, intentional safety diagnostics, edit/reset invalidation, Stop, keyboard shortcut, guide navigation, ZIP extraction (including binary WASM), theme restoration on reload, and narrow viewport. Automated tests cover selected model/worker/SSR behavior, not the entire browser interaction matrix.
 

@@ -18,7 +18,19 @@ function json(value: unknown): string {
 }
 
 /** Standard ZIP STORE archive, no compression or external dependency. */
-export function archiveArtifacts(data: ToolchainArtifacts): Uint8Array {
+export function archiveArtifacts(
+  data: ToolchainArtifacts,
+  exportedAt = new Date(),
+): Uint8Array {
+  const year = exportedAt.getFullYear();
+  if (!Number.isFinite(year) || year < 1980 || year > 2107) {
+    throw new Error('Export date outside ZIP timestamp range.');
+  }
+  const dosDate = ((year - 1980) << 9) | ((exportedAt.getMonth() + 1) << 5) | exportedAt.getDate();
+  const dosTime =
+    (exportedAt.getHours() << 11) |
+    (exportedAt.getMinutes() << 5) |
+    Math.floor(exportedAt.getSeconds() / 2);
   const files: Record<string, string | Uint8Array> = {
     'tokens.json': json(data.tokens),
     'ast.json': json(data.ast),
@@ -56,7 +68,8 @@ export function archiveArtifacts(data: ToolchainArtifacts): Uint8Array {
     u32(local, 0x04034b50);
     u16(local + 4, 20);
     u16(local + 6, 0x0800);
-    u16(local + 12, 33);
+    u16(local + 10, dosTime);
+    u16(local + 12, dosDate);
     u32(local + 14, crc);
     u32(local + 18, bytes.length);
     u32(local + 22, bytes.length);
@@ -68,7 +81,8 @@ export function archiveArtifacts(data: ToolchainArtifacts): Uint8Array {
     u16(central + 4, 20);
     u16(central + 6, 20);
     u16(central + 8, 0x0800);
-    u16(central + 14, 33);
+    u16(central + 12, dosTime);
+    u16(central + 14, dosDate);
     u32(central + 16, crc);
     u32(central + 20, bytes.length);
     u32(central + 24, bytes.length);
