@@ -232,3 +232,66 @@ footer { text-align: center; font-size: 12px; color: #6b5985; padding: 24px 0 6p
   margin-top: 12px;
   font-weight: 700;
 }
+
+/* The gutter shares the textarea's font, line height and vertical padding. */
+.code-editor {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #ddcaef;
+  border-radius: 12px;
+  background: #faf3ff;
+}
+.code-editor:focus-within {
+  outline: 3px solid #6b4acb;
+  outline-offset: 3px;
+}
+.code-editor .line-gutter {
+  position: relative;
+  flex: 0 0 4.75ch;
+  box-sizing: content-box;
+  padding: 0 8px;
+  border-right: 1px solid #ddcaef;
+  border-radius: 11px 0 0 11px;
+  background: #eee3fa;
+  overflow: hidden;
+  font-family: 'Fira Code', Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #6b5985;
+  user-select: none;
+}
+.line-gutter-content {
+  position: absolute;
+  inset: 16px 4px auto;
+  text-align: right;
+  pointer-events: none;
+}
+.line-number {
+  height: 1.7em;
+  padding-right: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.line-number.has-diagnostic {
+  background: #ffdbE8;
+  color: #8e2855;
+  font-weight: 700;
+  border-right: 3px solid #b43d72;
+}
+.editor-stack .code-editor textarea {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 0 11px 11px 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 16px;
+  white-space: pre;
+  overflow-wrap: normal;
+  resize: vertical;
+}
+.code-editor textarea:focus-visible {
+  outline: none;
+}

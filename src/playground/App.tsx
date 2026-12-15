@@ -8,6 +8,7 @@ import success from '../../assets/mascot/individual/daijin-success.png';
 import excited from '../../assets/mascot/individual/daijin-excited.png';
 import { EXAMPLES, SAFETY_DEMOS, getSafetyDemo } from './examples';
 import { ArtifactPanel } from './ArtifactPanel';
+import { CodeEditor } from './CodeEditor';
 import { usePlayground } from './use-playground';
 
 const REACTIONS = {
@@ -75,8 +76,7 @@ export function App() {
               <>
                 <div className="panel-heading"><div><p className="eyebrow">02 / CREATE</p><h2>Source Editor</h2></div><span className="file-tag">{EXAMPLES[state.example]?.file}</span></div>
                 {demo && <p className="safety-hint"><strong>Safety Demo · Expected diagnostic</strong><br />{demo.explanation}</p>}
-                <label htmlFor="source" className="sr-only">Astra source code</label>
-                <textarea id="source" spellCheck={false} value={state.source} onChange={(event) => state.invalidate(event.target.value)} />
+                <CodeEditor source={state.source} diagnostics={state.diagnostics} onChange={state.invalidate} />
                 <div className="editor-footer"><span>{state.source.split('\n').length} lines · Astra v0.1</span><span>UTF-8</span></div>
                 <div className="execution-options" aria-label="Execution modes">
                   <button className="primary execution-mode" disabled={state.busy} onClick={() => void state.run(true)}>

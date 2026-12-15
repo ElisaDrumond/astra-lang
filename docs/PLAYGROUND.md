@@ -3,7 +3,7 @@
 Status: planned. Browser-only React application; no backend or accounts. Preserve the approved cozy anime identity and use existing assets, not placeholder emoji as the main mascot.
 
 ## Layout
-Desktop: header with logo, Playground / Constellations / Star Guide navigation; left explorer and Daijin status, main editable source panel, right analysis panel, bottom Cosmic Console and artifact tabs. At narrow widths stack panels, keep run controls visible, let code scroll within its own pane. Use a simple editor textarea with line numbers if richer editor threatens deadline. The original source is always editable and never overwritten by optimization.
+Desktop: header with logo, Playground / Constellations / Star Guide navigation; left explorer and Daijin status, main editable source panel, right analysis panel, bottom Cosmic Console and artifact tabs. At narrow widths stack panels, keep run controls visible, let code scroll within its own pane. The editor uses a native textarea with a synchronized line-number gutter, no wrapping, and diagnostic markers on the relevant line numbers. The original source is always editable and never overwritten by optimization.
 
 ## Controls and data
 | Control | Behavior |
