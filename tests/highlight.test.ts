@@ -4,7 +4,11 @@ import { highlightSource } from '../src/playground/highlight';
 describe('Editor syntax highlighting', () => {
   it('preserves invalid and incomplete source exactly', () => {
     const source = 'print @;\nwhile (x == 2) {\n// hi\n';
-    expect(highlightSource(source).map((part) => part.text).join('')).toBe(source);
+    expect(
+      highlightSource(source)
+        .map((part) => part.text)
+        .join(''),
+    ).toBe(source);
   });
 
   it('distinguishes whole keywords, integers, operators and comments', () => {

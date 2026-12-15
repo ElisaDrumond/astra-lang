@@ -9,10 +9,20 @@ describe('AST constellation map', () => {
     const original = layoutAst(result.value.ast);
     const optimized = layoutAst(result.value.optimizedAst);
     expect(original.nodes.map(({ node }) => node.kind)).toEqual([
-      'Program', 'Assign', 'Binary', 'Integer', 'Integer', 'Print', 'Variable',
+      'Program',
+      'Assign',
+      'Binary',
+      'Integer',
+      'Integer',
+      'Print',
+      'Variable',
     ]);
     expect(optimized.nodes.map(({ node }) => node.kind)).toEqual([
-      'Program', 'Assign', 'Integer', 'Print', 'Variable',
+      'Program',
+      'Assign',
+      'Integer',
+      'Print',
+      'Variable',
     ]);
     expect(optimized.nodes.map(({ node }) => astLabel(node))).toContain('4');
     expect(original.nodes[2]?.parent).toBe(1);

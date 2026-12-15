@@ -819,7 +819,10 @@ footer {
   margin: 0;
   padding: 16px;
   pointer-events: none;
-  font: 14px/1.7 'Fira Code', Consolas, monospace;
+  font:
+    14px/1.7 'Fira Code',
+    Consolas,
+    monospace;
   white-space: pre;
   tab-size: 2;
   color: var(--ink);
@@ -834,14 +837,19 @@ footer {
   color: transparent;
   background: transparent;
   caret-color: var(--ink);
-  font: 14px/1.7 'Fira Code', Consolas, monospace;
+  font:
+    14px/1.7 'Fira Code',
+    Consolas,
+    monospace;
 }
 .editor-text-layer textarea::selection {
   background: #c9a7ff66;
 }
 .syntax-keyword {
   color: #b00058;
-  text-shadow: 0.25px 0 currentColor, -0.25px 0 currentColor;
+  text-shadow:
+    0.25px 0 currentColor,
+    -0.25px 0 currentColor;
 }
 .syntax-number {
   color: #075985;
@@ -897,15 +905,19 @@ footer {
   font-family: monospace;
   font-weight: 400;
 }
-.ast-integer rect, .ast-variable rect {
+.ast-integer rect,
+.ast-variable rect {
   fill: #dceeff;
   stroke: #80b4db;
 }
-.ast-if rect, .ast-while rect, .ast-compare rect {
+.ast-if rect,
+.ast-while rect,
+.ast-compare rect {
   fill: #ffdfed;
   stroke: #db92b5;
 }
-.ast-binary rect, .ast-unary rect {
+.ast-binary rect,
+.ast-unary rect {
   fill: #fff0bd;
   stroke: #ccb567;
 }
@@ -1080,14 +1092,34 @@ footer {
   border-radius: 4px;
   border: 1px solid #aa89d8;
 }
-.legend-structure { background: #e9daff; }
-.legend-control { background: #ffdfed; }
-.legend-operator { background: #fff0bd; }
-.legend-value { background: #dceeff; }
-[data-theme='midnight'] .legend-structure { background: #493564; border-color: #b59bdf; }
-[data-theme='midnight'] .legend-control { background: #583049; border-color: #e79cc2; }
-[data-theme='midnight'] .legend-operator { background: #4c3c2b; border-color: #e0c16f; }
-[data-theme='midnight'] .legend-value { background: #28465e; border-color: #8ac3eb; }
+.legend-structure {
+  background: #e9daff;
+}
+.legend-control {
+  background: #ffdfed;
+}
+.legend-operator {
+  background: #fff0bd;
+}
+.legend-value {
+  background: #dceeff;
+}
+[data-theme='midnight'] .legend-structure {
+  background: #493564;
+  border-color: #b59bdf;
+}
+[data-theme='midnight'] .legend-control {
+  background: #583049;
+  border-color: #e79cc2;
+}
+[data-theme='midnight'] .legend-operator {
+  background: #4c3c2b;
+  border-color: #e0c16f;
+}
+[data-theme='midnight'] .legend-value {
+  background: #28465e;
+  border-color: #8ac3eb;
+}
 .ast-scroll svg {
   display: block;
   margin-inline: auto;

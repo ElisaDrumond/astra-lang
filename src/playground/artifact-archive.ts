@@ -35,7 +35,10 @@ export function archiveArtifacts(data: ToolchainArtifacts): Uint8Array {
     name: encoder.encode(name),
     bytes: typeof value === 'string' ? encoder.encode(value) : value,
   }));
-  const localSize = entries.reduce((sum, entry) => sum + 30 + entry.name.length + entry.bytes.length, 0);
+  const localSize = entries.reduce(
+    (sum, entry) => sum + 30 + entry.name.length + entry.bytes.length,
+    0,
+  );
   const centralSize = entries.reduce((sum, entry) => sum + 46 + entry.name.length, 0);
   if (localSize + centralSize + 22 > 0xffffffff) throw new Error('Archive too large.');
   const result = new Uint8Array(localSize + centralSize + 22);

@@ -98,7 +98,9 @@ export function ArtifactPanel({ artifacts }: { artifacts: ToolchainArtifacts | u
     if (!artifacts) return;
     try {
       const zip = archiveArtifacts(artifacts);
-      const url = URL.createObjectURL(new Blob([Uint8Array.from(zip)], { type: 'application/zip' }));
+      const url = URL.createObjectURL(
+        new Blob([Uint8Array.from(zip)], { type: 'application/zip' }),
+      );
       const anchor = document.createElement('a');
       anchor.href = url;
       anchor.download = 'astra-artifacts.zip';
@@ -163,13 +165,30 @@ export function ArtifactPanel({ artifacts }: { artifacts: ToolchainArtifacts | u
           {tab === 'AST' || tab === 'Optimized AST' ? (
             <>
               <div className="controls ast-view-controls">
-                <button aria-pressed={astView === 'diagram'} onClick={() => { setAstView('diagram'); }}>Constellation map</button>
-                <button aria-pressed={astView === 'details'} onClick={() => { setAstView('details'); }}>Node details</button>
+                <button
+                  aria-pressed={astView === 'diagram'}
+                  onClick={() => {
+                    setAstView('diagram');
+                  }}
+                >
+                  Constellation map
+                </button>
+                <button
+                  aria-pressed={astView === 'details'}
+                  onClick={() => {
+                    setAstView('details');
+                  }}
+                >
+                  Node details
+                </button>
               </div>
               {astView === 'diagram' ? (
                 <AstDiagram program={tab === 'AST' ? artifacts.ast : artifacts.optimizedAst} />
               ) : (
-                <Tree name="Program" value={tab === 'AST' ? artifacts.ast : artifacts.optimizedAst} />
+                <Tree
+                  name="Program"
+                  value={tab === 'AST' ? artifacts.ast : artifacts.optimizedAst}
+                />
               )}
             </>
           ) : tab === 'Trace' ? (
